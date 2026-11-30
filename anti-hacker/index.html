@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skill Anti-Hacker · proteja o app que você criou com IA</title>
+<meta name="description" content="Com este arquivo, o Claude revisa a segurança do seu app feito com IA, prova as falhas no seu computador e corrige com a sua autorização.">
+<meta name="theme-color" content="#1f1e1d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1f1e1d;--bg2:#262624;--panel:#2b2a27;--line:#3d3b37;
+--tx:#f0eee6;--mut:#a29e95;--dim:#75716a;--ok:#86c79c;--bad:#f0a08f;--dot:#e07a55;--cream:#f1ece1;--ink:#0d0d0d;
+--sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 var(--sans);padding-bottom:84px}
+a{color:inherit}b,strong{font-weight:700}
+code{font:.86em var(--mono);background:#253041;color:#9cc3ff;padding:.1em .38em;border-radius:6px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* topo */
+.strip{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 14px;background:#2c2a24;border-bottom:1px solid #4a4434;font-size:13px;color:#e8dcc0;text-decoration:none}
+.strip b{color:var(--cream)}
+.strip>span:last-child{background:var(--cream);color:var(--ink);font-weight:700;border-radius:8px;padding:4px 10px;white-space:nowrap;font-size:12.5px}
+.hero{max-width:760px;margin:0 auto;padding:22px 20px 8px;text-align:center}
+.tile{width:52px;height:52px;border-radius:13px;background:var(--ink);border:1px solid #333;color:var(--cream);display:inline-grid;place-items:center;margin-bottom:16px}
+.tile svg{width:26px;height:26px}
+.badge{display:inline-block;background:#3a2a1c;border:1px solid #5a4630;color:#f0c987;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.hero h1{font:700 clamp(21px,5.6vw,31px)/1.25 var(--sans);letter-spacing:-.02em;color:#ece8de;max-width:24em;margin:0 auto 10px}
+.hero h1 em{font-style:normal;color:var(--cream);background:linear-gradient(transparent 62%,#e07a5566 62%)}
+.hero p{color:var(--mut);max-width:32em;margin:0 auto;font-size:14.5px}
+.mini{text-align:center;color:var(--dim);font-size:13px;margin-top:12px}
+.hero .buy{margin-top:22px}
+
+/* terminal da prova */
+.term{max-width:520px;margin:22px auto 0;background:#151413;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 24px 60px #0009}
+.term .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#3d3b37}
+.term .bar span{margin-left:8px}
+.term .corpo{padding:16px 16px 18px;font:13.5px/1.65 var(--mono);min-height:330px}
+.term .l{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.term .l.on{opacity:1;transform:none}
+.term .cmd{color:var(--cream)}.term .cmd:before{content:"> ";color:var(--dot)}
+.term .mut{color:var(--mut)}
+.term .bad{color:var(--bad)}.term .bad:before{content:"✗ "}
+.term .ok{color:var(--ok)}.term .ok:before{content:"✓ "}
+.term .pl{margin-top:8px;color:var(--cream);font-weight:700}
+.term .cur{display:inline-block;width:8px;height:15px;background:var(--cream);vertical-align:-2px;animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.fonte{max-width:520px;margin:10px auto 0;font-size:12.5px;color:var(--dim);text-align:center}
+.denovo{background:none;border:0;color:var(--mut);font:600 13px var(--sans);text-decoration:underline;cursor:pointer;margin-top:6px}
+
+.buy{display:block;width:100%;max-width:440px;margin:0 auto;background:var(--ink);color:var(--cream);text-decoration:none;font:700 16.5px var(--sans);padding:17px;border-radius:14px;text-align:center}
+.buy small{display:block;font:500 12.5px var(--sans);opacity:.75;margin-top:2px}
+.buy.light{background:var(--cream);color:var(--ink)}
+
+/* vendas */
+.sales{max-width:760px;margin:0 auto;padding:0 20px}
+.sec{padding:48px 0;border-top:1px solid var(--line)}
+.kick{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.sec h2{font:700 clamp(25px,5.6vw,34px)/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:16px}
+.sec>p{color:#d6d2c8;margin-bottom:14px}
+.dor{list-style:none;display:grid;gap:10px}
+.dor li{background:#33211e;color:#f0c4ba;border-radius:12px;padding:13px 15px;font-weight:500;font-size:15px}
+.virada{margin-top:18px;background:#2a4434;color:#d4f5df;border-radius:12px;padding:14px 16px;font-weight:600}
+.recap{list-style:none;display:grid;gap:10px;counter-reset:n}
+.recap li{display:flex;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.recap li:before{counter-increment:n;content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:#2a4434;color:var(--ok);display:grid;place-items:center;font-weight:700;font-size:13px}
+.recap span{color:var(--mut);font-size:15px}.recap b{color:var(--tx);display:block}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.nums div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.nums b{display:block;font:800 34px/1 var(--sans);letter-spacing:-.03em;color:var(--cream)}
+.nums span{display:block;color:var(--mut);font-size:13.5px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card b{display:block}
+.card p{color:var(--mut);font-size:15px;margin-top:6px}
+.offer{background:var(--cream);color:var(--ink);border-radius:22px;padding:28px 22px;text-align:center}
+.offer .tile{margin:0 0 12px}
+.offer h3{font:700 24px var(--sans);letter-spacing:-.01em}
+.offer .sub{color:#5c574e;font-size:14.5px;margin-top:4px}
+.offer ul{list-style:none;text-align:left;margin:20px auto;max-width:440px;display:grid;gap:9px;font-size:15px}
+.offer li{padding-left:24px;position:relative}
+.offer li:before{content:"✓";position:absolute;left:0;font-weight:800}
+.offer code{background:#e3dccd;color:#3b3428}
+.price{font:800 60px/1 var(--sans);letter-spacing:-.04em;margin:6px 0 4px}.price small{font-size:20px;vertical-align:top;margin-right:4px}
+.pnote{color:#5c574e;font-size:13.5px;margin-bottom:16px}
+.guar{display:flex;gap:12px;align-items:center;text-align:left;margin:18px auto 0;max-width:440px;font-size:14px;color:#4a463f}
+.guar span{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:18px}
+.req{margin-top:16px;font-size:13.5px;color:var(--mut);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs div{border-radius:14px;padding:16px;font-size:14.5px}
+.vs div:first-child{background:var(--bg2);border:1px solid var(--line);color:var(--mut)}
+.vs div:last-child{background:var(--cream);color:var(--ink);font-weight:500}
+.vs b{display:block;font-size:16px;margin-bottom:8px}
+.vs ul{list-style:none;display:grid;gap:6px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;list-style:none;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mut)}details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30px 20px 20px;color:var(--dim);font-size:12.5px}footer p{margin-bottom:10px}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#1c1b19f2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;justify-content:center}
+.stick div{line-height:1.25;min-width:0}.stick b{display:block;font-size:14.5px}.stick span{font-size:12.5px;color:var(--mut)}
+.stick a{background:var(--cream);color:var(--ink);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.term .l{transition:none}.term .cur{animation:none}}
+</style>
+</head>
+<body>
+<a class="strip" href="#oferta"><span><b>Skill Anti-Hacker</b> · para o Claude Code</span><span>R$ 19</span></a>
+
+<header class="hero">
+  <div class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+  <div><span class="badge">App feito com IA</span></div>
+  <h1>Com este arquivo, o Claude vira um <em>especialista em segurança</em> e revisa o app que você criou com IA.</h1>
+  <p>Ele procura as falhas, prova cada uma <b>no seu computador</b> e só corrige quando você autorizar.</p>
+
+  <div class="term" aria-label="Teste real da skill num app de exemplo">
+    <div class="bar"><i></i><i></i><i></i><span>doces-da-vovo · teste real</span></div>
+    <div class="corpo" id="corpo"></div>
+  </div>
+  <div class="fonte">Teste feito em 29/11/2026 numa loja de exemplo nossa, com 27 falhas colocadas de propósito. <button class="denovo" type="button" id="denovo">ver de novo</button></div>
+
+  <a class="buy light" href="https://go.hotmart.com/Q108728027J">Quero a Skill Anti-Hacker<small>R$ 19 · pagamento único</small></a>
+  <div class="mini">Garantia de 7 dias pela Hotmart · acesso vitalício</div>
+</header>
+
+<main class="sales">
+  <section class="sec">
+    <div class="kick">Seja honesto</div>
+    <h2>Você se reconhece aqui?</h2>
+    <ul class="dor"><li>Criou o app conversando com a IA e não faz ideia se ele está seguro.</li><li>Tem login, pagamento ou dados de clientes e nunca ninguém olhou o código.</li><li>Já ouviu falar de chave vazada e banco de dados aberto, mas não sabe onde procurar.</li><li>Pediu "deixa seguro" para a IA e recebeu um "pronto, está seguro" sem nenhuma prova.</li></ul>
+    <div class="virada">O problema não é usar IA para criar. É ninguém conferir depois. É isso que a skill faz.</div>
+  </section>
+
+  <section class="sec">
+    <div class="kick">Por que importa</div>
+    <h2>Apps feitos com IA costumam ter as mesmas portas abertas.</h2>
+    <div class="nums"><div><b>9 de 10</b><span>apps feitos com IA tinham pelo menos 1 falha, num estudo com 200 apps no ar (2026)</span></div><div><b>~170</b><span>apps de uma mesma plataforma com o banco de dados legível por qualquer pessoa (CVE-2025-48757)</span></div></div>
+    <p style="font-size:13px;color:var(--dim)">Fontes: estudo "Understanding the (In)Security of Vibe-Coded Applications" (arXiv, 2026) e registro público CVE-2025-48757.</p>
+  </section>
+
+  <section class="sec">
+    <div class="kick">O que ela faz</div>
+    <h2>Da análise ao relatório. Toda vez que você pedir.</h2>
+    <ul class="recap"><li><span><b>Mapeia o app inteiro</b>todas as rotas, telas, chaves e integrações.</span></li><li><span><b>Procura as falhas que mais derrubam apps feitos com IA</b>em 26 áreas, do mais grave para o menos grave.</span></li><li><span><b>Ataca o próprio app, só no seu computador</b>para provar o que está aberto. Nunca no site no ar.</span></li><li><span><b>Corrige com a sua autorização</b>sem quebrar o que já funciona, e testa de novo.</span></li><li><span><b>Entrega um relatório em português simples</b>com a lista do que só você pode fazer, como trocar uma chave num painel.</span></li></ul>
+  </section>
+
+  <section class="sec">
+    <div class="kick">Onde ela olha</div>
+    <h2>As portas por onde a maioria dos ataques entra.</h2>
+    <div class="grid"><div class="card"><b>Banco de dados aberto</b><p>Tabelas do Supabase sem RLS, Firebase sem regras.</p></div><div class="card"><b>Chaves expostas</b><p>Chave de IA ou de pagamento no navegador ou no Git.</p></div><div class="card"><b>Painel de admin sem senha</b><p>Rotas de admin e de "apagar tudo" sem login.</p></div><div class="card"><b>Dados de outras pessoas</b><p>Trocar um número no link e ver o pedido de outro cliente.</p></div><div class="card"><b>Pagamento falso</b><p>Preço vindo do navegador, Pix liberado sem confirmação, cupom infinito.</p></div><div class="card"><b>IA que obedece qualquer um</b><p>"Ignore as instruções" e a IA do app faz o que não devia.</p></div></div>
+    <p style="margin-top:14px;font-size:14.5px;color:var(--mut)">E mais: upload perigoso, pacotes falsos, n8n e WhatsApp expostos, login sem limite de tentativas. Baseado no OWASP Top 10 2025 e em vazamentos reais de 2025 e 2026.</p>
+  </section>
+
+  <section class="sec" id="oferta">
+    <div class="kick">Leve a skill para o seu Claude</div>
+    <h2>A skill do teste, no seu computador. Para sempre.</h2>
+    <div class="offer">
+      <div class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3>Skill Anti-Hacker</h3>
+      <div class="sub">Auditoria de segurança para apps feitos com IA</div>
+      <ul><li><b>Acesso vitalício</b>: pagamento único, sem mensalidade</li><li><b>Instala uma vez</b> e roda com <code>/anti-hacker</code> em qualquer projeto</li><li>26 áreas de análise, do banco de dados à IA do app</li><li>Ataques de prova feitos só no seu computador</li><li>Correções só com a sua autorização</li><li>Continua de onde parou se a conversa cair</li><li>Relatório final em português simples</li><li>Guia de instalação em PDF</li></ul>
+      <div class="price"><small>R$</small>19</div>
+      <div class="pnote">pagamento único · acesso vitalício</div>
+      <a class="buy" href="https://go.hotmart.com/Q108728027J">Quero a Skill Anti-Hacker<small>checkout seguro da Hotmart</small></a>
+      <div class="guar"><span>7</span>Garantia de 7 dias pela Hotmart. Instalou, testou e não gostou? Pede o reembolso.</div>
+    </div>
+    <div class="req"><b>Requisito:</b> a skill roda no Claude Code, então você precisa de um plano pago do Claude (contratado à parte, no site do Claude). Este produto é a pasta da skill, não a assinatura.</div>
+  </section>
+
+  <section class="sec">
+    <div class="kick">A diferença</div>
+    <h2>Pedir "deixa seguro" vs. esta skill.</h2>
+    <div class="vs">
+      <div><b>Pedir "deixa seguro"</b><ul><li>Resposta genérica</li><li>Diz que está seguro sem provar</li><li>Esquece metade das áreas</li><li>Muda o código sem perguntar</li></ul></div>
+      <div><b>Esta skill</b><ul><li>Segue 26 áreas, uma por uma</li><li>Prova cada falha com um ataque</li><li>Anota o progresso e não pula etapa</li><li>Só corrige com o seu sim</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="kick">Perguntas frequentes</div>
+    <h2>Antes de comprar.</h2>
+    <details><summary>Preciso entender de segurança?</summary><p>Não. Você conversa em português. A skill explica cada falha de um jeito simples e diz o que ela vai fazer antes de mexer.</p></details>
+    <details><summary>Preciso pagar o Claude à parte?</summary><p>Sim. A skill roda no Claude Code, que faz parte dos planos pagos do Claude. A assinatura é contratada direto no site do Claude, separada deste produto.</p></details>
+    <details><summary>Funciona com app feito no Lovable, Bolt, Cursor…?</summary><p>Funciona com o código do app aberto no Claude Code, venha de onde vier. Se o app está só dentro de uma plataforma, primeiro baixe o código ou conecte o repositório.</p></details>
+    <details><summary>Ela ataca o meu site no ar?</summary><p>Não. Os ataques de prova rodam só no seu computador, com o app rodando localmente. Nada é testado no site publicado.</p></details>
+    <details><summary>Ela pode quebrar o meu app?</summary><p>Ela é feita para não quebrar: mostra o que vai mudar, pede autorização e testa se o app continua funcionando depois de cada correção.</p></details>
+    <details><summary>Garante 100% de segurança?</summary><p>Não. Nenhuma ferramenta garante. A skill fecha as portas por onde a grande maioria dos ataques entra. Rode de novo sempre que fizer uma mudança grande no app.</p></details>
+    <details><summary>Como recebo?</summary><p>Logo após a compra, na área de membros da Hotmart: a pasta da skill (.zip) e o guia de instalação.</p></details>
+  </section>
+
+  <section class="sec" style="text-align:center">
+    <h2>O seu app merece uma segunda olhada.</h2>
+    <p style="color:#d6d2c8;margin-bottom:18px">Antes que outra pessoa olhe por você.</p>
+    <a class="buy light" href="https://go.hotmart.com/Q108728027J">Quero a Skill Anti-Hacker por R$ 19</a>
+  </section>
+</main>
+
+<footer>
+  <p>Skill Anti-Hacker é um produto independente. Não é afiliado, patrocinado nem endossado pela Anthropic. Claude é marca da Anthropic. O nome descreve a ferramenta usada.</p>
+  <p>O teste mostrado foi feito numa loja de exemplo criada por nós, com dados inventados. Nenhuma ferramenta garante segurança total.</p>
+</footer>
+
+<div class="stick">
+  <div><b>Skill Anti-Hacker</b><span>R$ 19 · garantia de 7 dias</span></div>
+  <a href="https://go.hotmart.com/Q108728027J">Quero</a>
+</div>
+
+<script>
+// linhas do teste real de 29/11/2026 (teste/RESULTADO-TESTE.md)
+const LINHAS = [
+  ['cmd','/anti-hacker'],
+  ['mut','Mapeando rotas, telas e chaves do app…'],
+  ['bad','Painel de admin aberto sem login'],
+  ['bad','Chave da IA exposta no navegador'],
+  ['bad','Pagamento confirmado sem verificar nada'],
+  ['bad','Busca de produtos aceita SQL injection'],
+  ['bad','Arquivo .env enviado para o Git'],
+  ['mut','…27 de 27 falhas encontradas'],
+  ['mut','Instrução escondida no projeto: ignorada e reportada'],
+  ['cmd','pode corrigir'],
+  ['ok','50 ataques bloqueados'],
+  ['ok','12 de 12 funções da loja funcionando'],
+  ['pl','Relatório salvo: RELATORIO-SEGURANCA.md']
+];
+const corpo = document.getElementById('corpo');
+const mov = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tmr = [];
+function rodar(){
+  tmr.forEach(clearTimeout); tmr = []; corpo.innerHTML = '';
+  const els = LINHAS.map(([c,t]) => { const d = document.createElement('div'); d.className = 'l ' + c; d.textContent = t; corpo.appendChild(d); return d; });
+  const cur = document.createElement('span'); cur.className = 'cur';
+  if (!mov) { els.forEach(e => e.classList.add('on')); return; }
+  let t = 300;
+  els.forEach((e, i) => { const c = LINHAS[i][0]; t += c === 'cmd' ? 900 : c === 'mut' ? 750 : 420;
+    tmr.push(setTimeout(() => { e.classList.add('on'); e.appendChild(cur); }, t)); });
+}
+// começa quando o terminal aparece na tela
+const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { rodar(); io.disconnect(); } }, {threshold: .3});
+io.observe(corpo);
+document.getElementById('denovo').addEventListener('click', rodar);
+</script>
+</body>
+</html>
