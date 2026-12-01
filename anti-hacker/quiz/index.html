@@ -222,6 +222,8 @@ h2{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.015em}
 .fatura .ft-normal{font-size:13px;color:var(--cinza);margin-top:8px}
 .fatura .ft-normal b{color:var(--texto)}
 .numgrande.menor{font-size:40px;margin-top:22px}
+.numgrande.multa{font-size:clamp(34px,11.5vw,54px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.numgrande.multa small{white-space:normal}
 .casos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .cs{background:var(--card);border-radius:12px;padding:14px;opacity:0;transform:scale(.94);transition:all .4s ease}
 .cs.vis{opacity:1;transform:none}
@@ -733,7 +735,7 @@ function pgIA(){
 function pgLGPD(){
   tela(`<div class="rotulo v">E tem a lei</div>
     <h1>Vazou dado de cliente? <em class="v">A culpa é sua</em>.</h1>
-    <div class="numgrande"><span id="multa">R$ 0</span><small>é a multa máxima da LGPD por infração.</small></div>
+    <div class="numgrande multa"><span id="multa">R$ 0</span><small>é a multa máxima da LGPD por infração.</small></div>
     <div class="lista">
       <div class="item">${ic('recibo')}<span>Até 2% do faturamento</span></div>
       <div class="item">${ic('conversa')}<span>O cliente pode te processar</span></div>
