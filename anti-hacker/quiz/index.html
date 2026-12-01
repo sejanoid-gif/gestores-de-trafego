@@ -176,6 +176,60 @@ h2{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.015em}
 .tab tr.nossa td{border-bottom:0;font-weight:700}
 .tab tr.nossa td:last-child{color:var(--cor)}
 
+/* páginas de medo (v9) */
+.medidor{position:relative;margin:8px auto 0;width:100%;max-width:300px}
+.medidor svg{width:100%;display:block}
+.agulha{transform-origin:100px 104px;transform:rotate(-90deg);transition:transform 1.6s cubic-bezier(.3,1.6,.5,1)}
+.medidor-txt{text-align:center;font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.medidor-txt.v{color:var(--verm);text-shadow:0 0 24px rgba(255,77,61,.45)}
+.contagem{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 16px;background:var(--verm-fundo);border-radius:12px}
+.contagem b{font-size:44px;font-weight:700;color:var(--verm);line-height:1}
+.contagem span{font-size:14px;font-weight:600;line-height:1.35}
+.item.porta-ab{opacity:0;transform:translateX(-12px);transition:all .4s ease}
+.item.porta-ab.vis{opacity:1;transform:none}
+.item span{flex:1}
+.item i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--verm);background:var(--verm-fundo);padding:4px 7px;border-radius:5px}
+.simul{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:11px;color:var(--apagado);margin-top:8px}
+.simul svg.ic{width:13px;height:13px}
+.terminal{margin-top:22px;background:#0f0f0f;border:1px solid var(--linha);border-radius:12px;padding:12px 14px;font-size:14px;display:grid;gap:2px}
+.tl{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #1c1c1c;opacity:0;transform:translateY(6px);transition:all .4s ease;line-height:1.35}
+.tl:last-child{border-bottom:0}
+.tl.vis{opacity:1;transform:none}
+.tl span{flex:none;width:42px;color:var(--apagado);font-weight:600;font-variant-numeric:tabular-nums}
+.tl.v{color:var(--verm)}
+.tl.b{color:var(--texto);font-weight:700}
+.mock .lin.cli{align-items:center;opacity:.35;transition:opacity .3s}
+.mock .lin.cli.vis{opacity:1}
+.mock .lin.cli b{flex:1}
+.mock .lin.cli em{font-style:normal;font-size:10px;font-weight:700;color:var(--verm);background:var(--verm-fundo);padding:3px 7px;border-radius:5px;opacity:0;transition:opacity .3s}
+.mock .lin.cli.vis em{opacity:1}
+.baixa{padding:12px;border-top:1px solid var(--linha);background:var(--verm-fundo)}
+.baixa .bt{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--verm)}
+.baixa .trilho{height:6px;border-radius:3px;background:#3a1a16;margin-top:8px;overflow:hidden}
+.baixa .trilho span{display:block;height:100%;width:0;background:var(--verm)}
+.pedidos{margin-top:22px;display:grid;gap:6px}
+.pd{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;padding:11px 12px;background:var(--card);border-radius:10px;font-size:13px;opacity:0;transform:translateY(8px);transition:all .35s ease}
+.pd.vis{opacity:1;transform:none}
+.pd s{color:var(--apagado)}
+.pd b{color:var(--verm);font-weight:700}
+.pd i{font-style:normal;font-size:10px;font-weight:700;background:var(--verde);color:#08210f;padding:3px 7px;border-radius:5px}
+.prejuizo{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:16px;border-radius:12px;background:var(--verm-fundo)}
+.prejuizo span{font-size:14px;font-weight:600}
+.prejuizo b{font-size:32px;font-weight:700;color:var(--verm);font-variant-numeric:tabular-nums}
+.fatura{margin-top:20px;background:var(--card);border-radius:14px;padding:18px;border:1px solid #3a1a16}
+.fatura .ft{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--cinza)}
+.fatura .ft-valor{font-size:46px;font-weight:700;color:var(--verm);letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
+.fatura .ft-normal{font-size:13px;color:var(--cinza);margin-top:8px}
+.fatura .ft-normal b{color:var(--texto)}
+.numgrande.menor{font-size:40px;margin-top:22px}
+.casos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.cs{background:var(--card);border-radius:12px;padding:14px;opacity:0;transform:scale(.94);transition:all .4s ease}
+.cs.vis{opacity:1;transform:none}
+.cs b{display:block;font-size:24px;font-weight:700;color:var(--verm);letter-spacing:-.02em;line-height:1.05}
+.cs span{display:block;font-size:12px;color:var(--cinza);margin-top:6px;line-height:1.35}
+.nove{margin-top:10px;padding:14px 16px;background:var(--card);border-radius:12px;font-size:14px;line-height:1.4}
+.nove b{color:var(--verm)}
+
 /* baú (última página) */
 .cena{position:relative;height:380px;margin:34px -20px 0;perspective:900px}
 .raios{position:absolute;left:50%;top:200px;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;
@@ -285,7 +339,8 @@ const IC = {
   teste:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',
   escudo:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  conversa:'<path d="M4 5h16v11H9l-5 4z"/>'
+  conversa:'<path d="M4 5h16v11H9l-5 4z"/>',
+  alerta:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>'
 };
 const ic = (k,c='') => `<svg class="ic ${c}" viewBox="0 0 24 24">${IC[k]}</svg>`;
 
@@ -562,84 +617,145 @@ function montarFim(){
   ].filter(g=>g.tem).sort((x,y)=>(y.dor===dor)-(x.dor===dor));
   PAGS = [ pgResultado, ...grupos.map(g=>g.pg) ];
   if(grupos.some(g=>g.k==='dados')) PAGS.push(pgLGPD);
-  PAGS.push(pgSolucao, pgComparar, pgBau);
+  PAGS.push(pgCasos, pgSolucao, pgComparar, pgBau);
 }
 
-function pgResultado(){
-  const n = N(), r = calcular(), q = r.abertas.length, vermelho = r.nivel>=2;
-  tela(`<div class="rotulo ${vermelho?'v':''}">Seu resultado</div>
-    <h1>Risco <em class="${vermelho?'v':''}">${NIVEIS[r.nivel].toLowerCase()}</em></h1>
-    <p class="sub">${q
-      ? `Em criações como a sua, ${q===1?'esta porta costuma ficar aberta':'estas <b>'+q+' portas</b> costumam ficar abertas'}:`
-      : `${cap(n.seu)} não guarda nada de ninguém. Ótimo sinal.`}</p>
-    <div class="nivel-barra">
-      <div class="voce" style="left:${12.5+r.nivel*25}%">Você</div>
-      <div class="faixa">${[0,1,2,3].map(i=>`<span class="${i<=r.nivel?'on':''}${r.nivel===3?' max':''}"></span>`).join('')}</div>
-      <div class="rot">${NIVEIS.map((t,i)=>i===r.nivel?`<b>${t}</b>`:`<span>${t}</span>`).join('')}</div>
-    </div>
-    ${q?`<div class="lista">${r.abertas.map(k=>`<div class="item">${ic(PORTAS[k].ic)}${PORTAS[k].nome}</div>`).join('')}</div>`:''}
-    ${botao(q?'Ver o que pode acontecer':'Continuar')}`);
+/* conta um número de "de" até "ate" (formato brasileiro) */
+function contar(el, ate, dur=1800, prefixo='', sufixo=''){
+  const t0 = performance.now(), dono = palco.firstElementChild;
+  (function passo(agora){
+    if(palco.firstElementChild!==dono) return;
+    const x = Math.min(1,(agora-t0)/dur), v = Math.round(ate*(1-Math.pow(1-x,3)));
+    el.textContent = prefixo + v.toLocaleString('pt-BR') + sufixo;
+    if(x<1) requestAnimationFrame(passo);
+  })(t0);
 }
-
-const passos = lista => `<div class="passos-at">${lista.map((t,i)=>`<div class="pa"><div class="n"><b>${i+1}</b><i></i></div><p>${t}</p></div>`).join('')}</div>`;
+const depois = (ms, f) => { const dono = palco.firstElementChild; setTimeout(()=>{ if(palco.firstElementChild===dono) f(); }, ms); };
+const simul = t => `<div class="simul">${ic('alerta')}${t}</div>`;
 const pesa = p => `<div class="consequencia">${p}</div>`;
 
+/* ----------------------------- resultado ----------------------------- */
+function pgResultado(){
+  const n = N(), r = calcular(), q = r.abertas.length, vermelho = r.nivel>=2;
+  const angulo = [-62,-22,22,64][r.nivel];
+  tela(`<div class="rotulo ${vermelho?'v':''}">Seu resultado</div>
+    <div class="medidor">
+      <svg viewBox="0 0 200 112"><defs><linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#3ccf7a"/><stop offset=".45" stop-color="#f2c14e"/><stop offset=".75" stop-color="#e07a55"/><stop offset="1" stop-color="#ff4d3d"/></linearGradient></defs>
+        <path d="M14 104 A86 86 0 0 1 186 104" fill="none" stroke="#222" stroke-width="16" stroke-linecap="round"/>
+        <path d="M14 104 A86 86 0 0 1 186 104" fill="none" stroke="url(#gm)" stroke-width="16" stroke-linecap="round"/>
+        <g class="agulha" id="agulha"><path d="M100 104 L97 40 L100 30 L103 40 Z" fill="#f4f4f4"/><circle cx="100" cy="104" r="8" fill="#f4f4f4"/></g></svg>
+      <div class="medidor-txt ${vermelho?'v':''}">Risco ${NIVEIS[r.nivel].toLowerCase()}</div>
+    </div>
+    ${q?`<div class="contagem"><b id="qtd">0</b><span>${q===1?'porta aberta':'portas abertas'} em criações<br>como ${n.o==='a loja'?'a sua loja':n.seu}</span></div>
+    <div class="lista">${r.abertas.map(k=>`<div class="item porta-ab">${ic(PORTAS[k].ic)}<span>${PORTAS[k].nome}</span><i>ABERTA</i></div>`).join('')}</div>
+    ${pesa(`Robôs testam sites e apps o dia inteiro atrás dessas portas. ${cap(n.o)} não precisa ser famos${n.o.startsWith('a ')?'a':'o'} para virar alvo.`)}`
+    : `<p class="sub">${cap(n.seu)} não guarda nada de ninguém. Ótimo sinal.</p>`}
+    ${botao(q?'Ver o que pode acontecer':'Continuar')}`, ()=>{
+      depois(250, ()=>$('#agulha').style.transform = `rotate(${angulo}deg)`);
+      if(q){ depois(500, ()=>contar($('#qtd'), q, 900)); aparecer('.porta-ab', 260, 900); }
+    });
+}
+
+/* ------------------- invasão da área do dono (simulação) ------------------- */
 function pgAcesso(){
   const n = N(), a = new Set(calcular().abertas);
+  const log = [
+    ['02:14', a.has('P6') ? 'Alguém cria uma conta e vira dono' : 'Alguém digita /admin no seu link', ''],
+    ['02:14', 'O painel abre. Sem pedir senha', 'v'],
+    ['02:16', 'Preço: R$ 200,00 → R$ 1,00', 'v'],
+    ['02:17', '32 pedidos apagados', 'v'],
+    ['02:19', 'Uma conta de dono nova é criada', 'v'],
+    ['08:03', 'Você acorda.', 'b']
+  ];
   tela(`<div class="rotulo v">Pode acontecer ${n.no}</div>
-    <h1>Alguém entra <em class="v">como se fosse você</em>.</h1>
-    ${passos([
-      a.has('P6') ? 'Cria uma conta normal e vira dono.' : 'Digita /admin no fim do endereço.',
-      'Entra sem a sua senha.',
-      'Muda preços e apaga pedidos.'
-    ])}
-    ${pesa('Você só descobre quando um cliente reclama.')}
-    ${botao()}`, ()=>aparecer('.pa',600));
+    <h1>Às 2 da manhã, alguém entra <em class="v">como se fosse você</em>.</h1>
+    <div class="terminal">${log.map(([h,t,c])=>`<div class="tl ${c}"><span>${h}</span>${t}</div>`).join('')}</div>
+    ${simul('Simulação do que essa porta permite')}
+    ${pesa('Quando você abre o painel, já foi. E você nem sabe por onde ele entrou.')}
+    ${botao()}`, ()=>aparecer('.tl', 650, 300));
 }
 
+/* ------------------- dados dos clientes saindo (simulação) ------------------- */
 function pgDados(){
   const n = N();
+  const cli = [['Mariana Souza','(11) 98742-3315'],['Carlos Mendes','(21) 99613-0482'],['Juliana Prado','(31) 98175-6620'],['Rafael Lima','(41) 99288-1407'],['Patrícia Alves','(85) 98864-2391']];
   tela(`<div class="rotulo v">Pode acontecer ${n.no}</div>
-    <h1>Os dados dos seus clientes <em class="v">à mostra</em>.</h1>
-    <p class="sub">Basta trocar um número no endereço:</p>
-    <div class="mock"><div class="bar"><i></i><i></i><i></i><span>.../pedido/1042</span></div>
-      <div class="lin"><span>Cliente</span><b>Mariana Souza</b></div>
-      <div class="lin"><span>Telefone</span><b>(11) 98742-3315</b></div>
-      <div class="lin"><span>Endereço</span><b>Rua das Acácias, 218</b></div></div>
-    <p class="ilustra">Exemplo ilustrativo</p>
-    ${pesa('Seu cliente recebe golpe com o próprio nome.')}
-    ${botao()}`);
+    <h1>Os dados dos seus clientes <em class="v">saindo, um por um</em>.</h1>
+    <div class="mock">
+      <div class="bar"><i></i><i></i><i></i><span>.../clientes?pagina=1</span></div>
+      ${cli.map(([nome,tel])=>`<div class="lin cli"><b>${nome}</b><span>${tel}</span><em>copiado</em></div>`).join('')}
+      <div class="baixa"><div class="bt"><span>clientes.csv</span><span id="pct">0%</span></div><div class="trilho"><span id="trilho"></span></div></div>
+    </div>
+    ${simul('Simulação com nomes e números inventados')}
+    <div class="lista">
+      <div class="item">${ic('conversa')}<span>Golpe no WhatsApp usando o nome ${n.do}</span></div>
+      <div class="item">${ic('olho')}<span>Cliente te expondo nas redes</span></div>
+      <div class="item">${ic('recibo')}<span>Processo e multa da LGPD</span></div>
+    </div>
+    ${botao()}`, ()=>{
+      aparecer('.cli', 380, 300);
+      depois(2300, ()=>{ const t0=performance.now(); (function p(ag){ const x=Math.min(1,(ag-t0)/1600); if(!$('#trilho')) return; $('#trilho').style.width=(x*100)+'%'; $('#pct').textContent=Math.round(x*100)+'%'; if(x<1) requestAnimationFrame(p); else $('#pct').textContent='baixado'; })(t0); });
+    });
 }
 
+/* ------------------- pedidos pagos sem dinheiro (simulação) ------------------- */
 function pgDinheiro(){
-  const n = N();
+  const n = N(), ped = [2291,2292,2293,2294,2295,2296];
   tela(`<div class="rotulo v">Pode acontecer ${n.no}</div>
-    <h1>Você vende <em class="v">e não recebe</em>.</h1>
-    <div class="mock"><div class="bar"><i></i><i></i><i></i><span>pedido #2291</span></div>
-      <div class="lin risc"><span>Produto</span><b>R$ 200,00</b></div>
-      <div class="lin"><span>Cobrado</span><span class="r">R$ 1,00</span></div>
-      <div class="lin"><span>Status</span><span class="selo-ok">Pago</span></div></div>
-    <p class="ilustra">Exemplo ilustrativo</p>
-    ${pesa('O pedido aparece pago. O dinheiro não entra.')}
-    ${botao()}`);
+    <h1>Você entrega. <em class="v">O dinheiro não entra</em>.</h1>
+    <div class="pedidos">${ped.map(p=>`<div class="pd"><span>Pedido #${p}</span><s>R$ 200,00</s><b>R$ 1,00</b><i>Pago</i></div>`).join('')}</div>
+    <div class="prejuizo"><span>Seu prejuízo</span><b id="prej">R$ 0</b></div>
+    ${simul('Simulação: 6 pedidos de um produto de R$ 200')}
+    ${pesa('E quem descobre o truque conta para os amigos.')}
+    ${botao()}`, ()=>{
+      aparecer('.pd', 420, 300);
+      depois(300, ()=>contar($('#prej'), 1194, 2600, '−R$ '));
+    });
 }
 
+/* ------------------- conta da IA (caso real) ------------------- */
 function pgIA(){
   const n = N();
-  tela(`<div class="rotulo v">Pode acontecer ${n.no}</div>
-    <h1>A conta da IA <em class="v">explode</em> no seu nome.</h1>
-    <p class="sub">Roubaram a chave da IA de um desenvolvedor:</p>
-    <div class="barras"><div><b>US$ 180</b><span data-h="3"></span></div><div><b>US$ 82.314</b><span data-h="100"></span></div></div>
-    <div class="legenda-barras"><small>Por mês, antes</small><small>Em 48 horas</small></div>
-    ${pesa('Quem pagou foi ele.')}
-    ${botao()}`, ()=>setTimeout(()=>palco.querySelectorAll('.barras span').forEach(s=>s.style.height=s.dataset.h+'%'),300));
+  tela(`<div class="rotulo v">Já aconteceu</div>
+    <h1>A conta da IA explode. <em class="v">No seu cartão</em>.</h1>
+    <p class="sub">Roubaram a chave da IA de um desenvolvedor. Em 48 horas:</p>
+    <div class="fatura">
+      <div class="ft"><span>Fatura · uso de IA</span><span>48 horas</span></div>
+      <div class="ft-valor" id="fat">US$ 0</div>
+      <div class="ft-normal">Conta normal dele: <b>US$ 180 por mês</b></div>
+    </div>
+    <div class="numgrande menor">457 meses<small>de conta em 2 dias. E quem pagou foi ele.</small></div>
+    ${pesa(`Se a chave da IA fica à mostra ${n.no}, qualquer um usa. A cobrança vai para o seu cartão.`)}
+    ${botao()}`, ()=>depois(300, ()=>contar($('#fat'), 82314, 2600, 'US$ ')));
 }
 
+/* ------------------- LGPD ------------------- */
 function pgLGPD(){
   tela(`<div class="rotulo v">E tem a lei</div>
     <h1>Vazou dado de cliente? <em class="v">A culpa é sua</em>.</h1>
-    <div class="numgrande">R$ 50 mi<small>é a multa máxima da LGPD por infração.</small></div>
-    ${botao()}`);
+    <div class="numgrande"><span id="multa">R$ 0</span><small>é a multa máxima da LGPD por infração.</small></div>
+    <div class="lista">
+      <div class="item">${ic('recibo')}<span>Até 2% do faturamento</span></div>
+      <div class="item">${ic('conversa')}<span>O cliente pode te processar</span></div>
+      <div class="item">${ic('lixo')}<span>E a confiança não volta</span></div>
+    </div>
+    ${botao()}`, ()=>depois(250, ()=>contar($('#multa'), 50000000, 2200, 'R$ ')));
+}
+
+/* ------------------- casos reais em números ------------------- */
+function pgCasos(){
+  const casos = [
+    ['2 dias','até um fundador fechar o app que fez com IA, depois de divulgar'],
+    ['US$ 82 mil','na conta de IA de um desenvolvedor, em 48 horas'],
+    ['72 mil','fotos e documentos de usuárias vazados de um app'],
+    ['35 mil','e-mails expostos numa rede social feita com IA']
+  ];
+  tela(`<div class="rotulo v">Já aconteceu</div>
+    <h1>Eles também achavam que <em class="v">estava tudo certo</em>.</h1>
+    <div class="casos">${casos.map(([n,t])=>`<div class="cs"><b>${n}</b><span>${t}</span></div>`).join('')}</div>
+    <div class="nove"><b>9 em cada 10</b> apps feitos com IA tinham pelo menos uma porta aberta.</div>
+    ${pesa('A diferença entre eles e você: eles descobriram tarde demais.')}
+    ${botao('Como fechar as minhas portas')}`, ()=>aparecer('.cs', 350, 250));
 }
 
 function pgSolucao(){
