@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alguém consegue mexer no que você criou com IA?</title>
+<meta name="description" content="Teste de 1 minuto para quem criou um site, app ou loja com IA.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap">
+<style>
+:root{
+  --fundo:#0b0b0b; --texto:#f4f4f4; --cinza:#a3a3a3; --apagado:#6f6f6f;
+  --card:#171717; --card2:#222222; --linha:#2c2c2c;
+  --cor:#e07a55; --cor-fundo:#2a1a13; --verm:#ff6a5c; --verm-fundo:#2a1412; --verde:#3ccf7a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--fundo);color:var(--texto);overflow-x:hidden}
+body{font-family:'Montserrat','MontLocal',system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.app{max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:14px 20px 28px;display:flex;flex-direction:column}
+#palco{flex:1;display:flex;flex-direction:column}
+a{color:inherit}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* topo: barra de XP */
+.topo{display:flex;align-items:center;gap:12px;height:40px}
+.voltar{width:34px;height:34px;border:0;background:var(--card);border-radius:50%;color:var(--texto);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.voltar svg{width:18px;height:18px}
+.barra{flex:1;height:8px;border-radius:4px;background:var(--card2);overflow:hidden}
+.barra span{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#c9582f,var(--cor) 60%,#ffb08f);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.xp{position:relative;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--cor);min-width:62px;justify-content:flex-end}
+.xp svg{width:15px;height:15px;fill:var(--cor);stroke:none}
+.xp-mais{position:absolute;right:0;top:26px;font-size:12px;font-weight:700;color:var(--cor);white-space:nowrap;animation:sobe 1.1s ease forwards;pointer-events:none}
+@keyframes sobe{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+.xp.pulsa{animation:pulsa .5s ease}
+@keyframes pulsa{50%{transform:scale(1.18)}}
+
+/* tipografia */
+.tela{flex:1;display:flex;flex-direction:column;padding-top:22px;animation:entra .4s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rotulo{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza);margin-bottom:12px}
+.rotulo.v{color:var(--verm)}
+h1{font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+h1 em,h2 em{font-style:normal;color:var(--cor)}
+h1 em.v,h2 em.v{color:var(--verm)}
+h2{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.015em}
+.sub{font-size:16px;color:var(--cinza);margin-top:12px;line-height:1.5}
+.sub b{color:var(--texto);font-weight:700}
+.nota{font-size:12px;color:var(--apagado);margin-top:14px;line-height:1.5;text-align:center}
+.espaco{height:24px;flex:none}
+
+/* opções */
+.opcoes{display:grid;gap:8px;margin-top:24px}
+.opcoes.grade{grid-template-columns:1fr 1fr}
+.op{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:14px 16px;background:var(--card);border:0;border-radius:12px;font:inherit;font-size:16px;font-weight:600;color:var(--texto);text-align:left;cursor:pointer;transition:background .18s,box-shadow .18s,transform .18s}
+.op:active{transform:scale(.985)}
+.op .k{flex:none;width:28px;height:28px;border-radius:8px;background:var(--card2);color:var(--cinza);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.op.sel{background:var(--cor-fundo);box-shadow:inset 0 0 0 1.5px var(--cor)}
+.op.sel .k{background:var(--cor);color:#111}
+.grade .op{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:122px;padding:16px;gap:18px}
+.grade .op svg.ic{width:30px;height:30px;stroke-width:1.8;color:var(--cinza)}
+.grade .op.sel svg.ic{color:var(--cor)}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:auto;border:0;border-radius:12px;background:var(--cor);color:#111;font:inherit;font-size:17px;font-weight:700;padding:19px;text-align:center;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn svg.ic{width:20px;height:20px}
+.btn:disabled{background:var(--card2);color:var(--apagado);cursor:default}
+
+/* abertura: a janela do app com um cursor que não é seu */
+.janela{margin-top:30px;background:var(--card);border-radius:16px;overflow:hidden;position:relative}
+.janela .bar{display:flex;gap:6px;align-items:center;padding:11px 14px;background:var(--card2)}
+.janela .bar i{width:8px;height:8px;border-radius:50%;background:#444}
+.janela .bar span{margin-left:8px;font-size:11px;font-weight:600;color:var(--cinza)}
+.janela .corpo{padding:18px 16px 22px;display:grid;gap:10px}
+.janela .lin{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:var(--card2);font-size:14px;font-weight:600;transition:background .4s,color .4s}
+.janela .lin b{font-weight:700;transition:color .4s}
+.janela .lin.mexeu{background:var(--verm-fundo)}
+.janela .lin.mexeu b{color:var(--verm)}
+.cursor{position:absolute;width:26px;height:26px;left:110%;top:60%;transition:left 1.4s cubic-bezier(.5,0,.2,1),top 1.4s cubic-bezier(.5,0,.2,1)}
+.cursor svg{width:26px;height:26px;fill:var(--verm);stroke:#fff;stroke-width:1.4;stroke-linejoin:round}
+.cursor small{position:absolute;left:22px;top:22px;background:var(--verm);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.chips{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.chips span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--cinza);background:var(--card);padding:8px 12px;border-radius:99px}
+.chips svg{width:14px;height:14px}
+
+/* desenhos */
+.pontos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%;margin:28px 0 0}
+.pontos i{aspect-ratio:1;border-radius:10px;background:var(--verm);opacity:0;transform:scale(.5);transition:all .35s ease;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:700;font-size:18px}
+.pontos i.ok{background:var(--card2);color:var(--cinza)}
+.pontos i.vis{opacity:1;transform:none}
+.celular{width:250px;margin:24px auto 0;background:#000;border:1.5px solid #333;border-radius:34px;padding:12px}
+.celular .tela-cel{background:#1d2a25;border-radius:24px;padding:16px 12px 22px;min-height:170px}
+.celular .quem{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--texto);margin-bottom:14px}
+.celular .quem i{width:26px;height:26px;border-radius:50%;background:#4a5a53}
+.balao{background:#2d3a35;color:var(--texto);border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:13px;line-height:1.4;margin-bottom:8px;max-width:92%;opacity:0;transform:translateY(6px);transition:all .4s ease}
+.balao.vis{opacity:1;transform:none}
+.balao small{display:block;text-align:right;font-size:10px;color:var(--cinza);margin-top:4px}
+.numgrande{margin-top:30px;font-size:60px;font-weight:700;letter-spacing:-.04em;color:var(--verm);line-height:.95}
+.numgrande small{display:block;font-size:15px;font-weight:600;color:var(--cinza);letter-spacing:0;margin-top:12px;line-height:1.4}
+
+/* passo a passo do ataque */
+.passos-at{margin-top:26px;display:grid}
+.pa{display:flex;gap:14px;opacity:0;transform:translateX(-10px);transition:all .5s ease}
+.pa.vis{opacity:1;transform:none}
+.pa .n{flex:none;width:30px;display:flex;flex-direction:column;align-items:center}
+.pa .n b{width:30px;height:30px;border-radius:50%;background:var(--card2);color:var(--texto);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pa:last-child .n b{background:var(--verm);color:#fff}
+.pa .n i{flex:1;width:2px;background:var(--linha);min-height:14px}
+.pa:last-child .n i{display:none}
+.pa p{font-size:16px;line-height:1.45;padding:4px 0 18px;color:var(--texto)}
+.consequencia{margin-top:auto;background:var(--verm-fundo);color:var(--texto);padding:16px 18px;border-radius:12px;font-size:16px;font-weight:600;line-height:1.4}
+.consequencia + .espaco{height:16px}
+.tela > .consequencia{margin-top:22px}
+
+/* mini-telas ilustrativas */
+.mock{margin-top:24px;border-radius:12px;background:var(--card);overflow:hidden;font-size:14px}
+.mock .bar{background:var(--card2);color:var(--cinza);padding:9px 12px;font-size:11px;font-weight:600;display:flex;gap:6px;align-items:center}
+.mock .bar i{width:7px;height:7px;border-radius:50%;background:#444}
+.mock .bar span{margin-left:6px}
+.mock .lin{display:flex;justify-content:space-between;gap:10px;padding:12px;border-top:1px solid var(--linha);color:var(--cinza)}
+.mock .lin:first-of-type{border-top:0}
+.mock .lin b{font-weight:600;color:var(--texto)}
+.mock .lin .r{color:var(--verm);font-weight:700}
+.mock .lin.risc b{text-decoration:line-through;color:var(--cinza)}
+.mock .selo-ok{display:inline-block;background:var(--verde);color:#08210f;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px}
+.ilustra{font-size:11px;color:var(--apagado);margin-top:6px;text-align:right}
+.barras{margin-top:28px;display:flex;align-items:flex-end;gap:18px;height:180px;border-bottom:1px solid var(--linha);padding:0 10px}
+.barras div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%}
+.barras span{display:block;width:100%;border-radius:6px 6px 0 0;background:#3a3a3a;height:0;transition:height 1.4s cubic-bezier(.2,.7,.2,1)}
+.barras div:last-child span{background:var(--verm)}
+.barras b{font-size:15px;font-weight:700}
+.barras div:last-child b{color:var(--verm)}
+.legenda-barras{display:flex;gap:18px;padding:10px 10px 0}
+.legenda-barras small{flex:1;text-align:center;font-size:12px;font-weight:600;color:var(--cinza)}
+
+/* análise */
+.anel{position:relative;width:150px;height:150px;margin:34px auto 0}
+.anel svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anel .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+.checks{display:grid;gap:12px;margin:30px 0 0}
+.ck{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--apagado);transition:color .3s}
+.ck .mk{flex:none;width:22px;height:22px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.ck.feito{color:var(--texto)}
+.ck.feito .mk{background:var(--cor)}
+.ck.feito .mk::after{content:"";width:5px;height:9px;border:solid #111;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+
+/* resultado */
+.nivel-barra{margin:46px 0 4px;position:relative}
+.nivel-barra .faixa{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nivel-barra .faixa span{height:10px;border-radius:5px;background:var(--card2)}
+.nivel-barra .faixa span.on{background:var(--cor)}
+.nivel-barra .faixa span.on.max{background:var(--verm)}
+.nivel-barra .rot{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;font-size:12px;font-weight:600;color:var(--apagado);text-align:center}
+.nivel-barra .rot b{color:var(--texto);font-weight:700}
+.voce{position:absolute;top:-32px;transform:translateX(-50%);background:var(--texto);color:#111;font-size:11px;font-weight:700;padding:5px 9px;border-radius:6px;white-space:nowrap}
+.voce::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--texto)}
+.lista{display:grid;gap:8px;margin-top:22px}
+.item{display:flex;gap:14px;align-items:center;padding:14px 15px;background:var(--card);border-radius:12px;font-size:15px;font-weight:600;line-height:1.3}
+.item svg.ic{color:var(--verm)}
+
+/* solução */
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.tres div{background:var(--card);padding:14px 10px;border-radius:12px;font-size:13px;font-weight:600;line-height:1.3;color:var(--texto)}
+.tres div svg.ic{display:block;width:24px;height:24px;color:var(--cor);margin-bottom:10px}
+.troca{display:grid;gap:8px;margin-top:22px}
+.troca .tr{display:grid;grid-template-columns:1fr 18px 1fr;align-items:stretch;gap:8px;opacity:0;transform:translateY(8px);transition:all .45s ease}
+.troca .tr.vis{opacity:1;transform:none}
+.troca .de,.troca .para{font-size:13px;line-height:1.35;padding:12px;border-radius:10px;display:flex;align-items:center}
+.troca .de{background:var(--verm-fundo);color:#ffb3aa;font-weight:600}
+.troca .para{background:var(--cor-fundo);color:var(--texto);font-weight:600}
+.troca svg.ic{width:18px;height:18px;color:var(--cinza);align-self:center}
+.tab{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
+.tab td{padding:15px 2px;border-bottom:1px solid var(--linha);vertical-align:top;color:var(--texto)}
+.tab td:first-child{font-weight:600}
+.tab td:last-child{text-align:right;color:var(--cinza);font-weight:500}
+.tab tr.nossa td{border-bottom:0;font-weight:700}
+.tab tr.nossa td:last-child{color:var(--cor)}
+
+/* baú (última página) */
+.cena{position:relative;height:380px;margin:34px -20px 0;perspective:900px}
+.raios{position:absolute;left:50%;top:200px;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,190,140,.0) 0deg 9deg,rgba(255,170,110,.55) 11deg 13deg,rgba(255,190,140,0) 15deg 24deg);
+  -webkit-mask:radial-gradient(circle,#000 0 12%,rgba(0,0,0,.55) 28%,rgba(0,0,0,.18) 40%,transparent 49%);mask:radial-gradient(circle,#000 0 12%,rgba(0,0,0,.55) 28%,rgba(0,0,0,.18) 40%,transparent 49%);
+  opacity:0;transform:scale(.4);transition:opacity 1s ease,transform 1.4s ease;animation:gira 14s linear infinite;pointer-events:none}
+@keyframes gira{to{rotate:360deg}}
+.brilho{position:absolute;left:50%;top:200px;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,170,.9),rgba(224,122,85,.38) 32%,rgba(224,122,85,.12) 52%,transparent 70%);opacity:0;transform:scale(.3);transition:opacity .8s ease,transform 1s ease;pointer-events:none}
+.cena.carregando .raios{opacity:.45;transform:scale(.75)}
+.cena.carregando .brilho{opacity:.45;transform:scale(.6)}
+.cena.aberto .raios{opacity:1;transform:scale(1.15)}
+.cena.aberto .brilho{opacity:1;transform:scale(1.25)}
+.faisca{position:absolute;left:50%;top:205px;width:5px;height:5px;border-radius:50%;background:#ffd2ad;box-shadow:0 0 8px #ffb68a;opacity:0;pointer-events:none}
+.cena.carregando .faisca,.cena.aberto .faisca{animation:faisca 1.8s ease-out infinite}
+@keyframes faisca{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-170px) scale(1.2)}}
+
+.bau{position:absolute;left:50%;top:170px;width:210px;margin-left:-105px;transform-style:preserve-3d;cursor:pointer;animation:boia 2.6s ease-in-out infinite}
+@keyframes boia{50%{transform:translateY(-6px)}}
+.cena.carregando .bau{animation:treme .32s linear infinite}
+.cena.aberto .bau{animation:none}
+@keyframes treme{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1.2deg)}75%{transform:translateX(3px) rotate(1.2deg)}}
+.bau .tampa{position:relative;height:74px;border-radius:70px 70px 8px 8px;background:linear-gradient(180deg,#5a3624,#3b2318);
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),inset 0 4px 0 rgba(255,255,255,.06);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.3,1.4,.5,1);z-index:2}
+.cena.aberto .bau .tampa{transform:rotateX(108deg)}
+.bau .corpo{position:relative;height:112px;margin-top:-2px;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,#4a2c1e,#2c1a12);
+  box-shadow:inset 0 6px 0 rgba(0,0,0,.35),0 24px 40px rgba(0,0,0,.6);z-index:1}
+.bau .faixa{position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(180deg,#f0a070,var(--cor) 50%,#b8552f)}
+.bau .faixa.e{left:26px}.bau .faixa.d{right:26px}
+.bau .tampa .faixa{border-radius:8px 8px 0 0}
+.bau .borda{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#b8552f,var(--cor),#b8552f)}
+.bau .fecho{position:absolute;left:50%;top:-14px;width:40px;height:46px;margin-left:-20px;border-radius:8px;background:linear-gradient(180deg,#ffc29c,var(--cor));
+  box-shadow:0 4px 10px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:3;transition:opacity .3s}
+.bau .fecho i{width:9px;height:14px;border-radius:5px 5px 2px 2px;background:#3b2318}
+.cena.aberto .bau .fecho{opacity:0}
+.toque{position:absolute;left:0;right:0;top:120px;text-align:center;font-size:13px;font-weight:600;color:var(--cinza);transition:opacity .3s}
+.cena.carregando .toque,.cena.aberto .toque{opacity:0}
+
+/* o arquivo .md em 3D que sai do baú */
+.arquivo{position:absolute;left:50%;top:150px;width:118px;height:150px;margin-left:-59px;transform-style:preserve-3d;opacity:0;
+  transform:translateY(40px) scale(.25);transition:transform 1.3s cubic-bezier(.2,.9,.25,1.1),opacity .4s ease;z-index:5;pointer-events:none}
+.cena.saiu .arquivo{opacity:1;transform:translateY(-112px) scale(.92)}
+.arquivo .gira{position:absolute;inset:0;transform-style:preserve-3d;animation:balanca 5s ease-in-out infinite}
+@keyframes balanca{0%,100%{transform:rotateY(-24deg) rotateX(8deg)}50%{transform:rotateY(24deg) rotateX(-4deg)}}
+.arquivo .face{position:absolute;inset:0;border-radius:6px 22px 6px 6px;backface-visibility:hidden}
+.arquivo .frente{background:linear-gradient(160deg,#ffffff,#e9e4dc);transform:translateZ(7px);padding:16px 12px;color:#1a1a1a;box-shadow:0 0 40px rgba(255,190,140,.55)}
+.arquivo .frente::after{content:"";position:absolute;right:0;top:0;width:22px;height:22px;background:linear-gradient(225deg,#0b0b0b 50%,#cfc8bd 50%);border-radius:0 6px 0 4px}
+.arquivo .frente b{display:block;font-size:12px;font-weight:700;margin-top:6px}
+.arquivo .frente .l{height:5px;border-radius:3px;background:#d8d1c6;margin-top:7px}
+.arquivo .frente .tag{position:absolute;left:12px;bottom:14px;background:var(--cor);color:#111;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px}
+.arquivo .tras{background:linear-gradient(160deg,#d9d2c6,#b9b1a4);transform:rotateY(180deg) translateZ(7px)}
+.arquivo .lado{position:absolute;top:22px;bottom:0;right:-7px;width:14px;background:#a99f91;transform:rotateY(90deg)}
+.arquivo .camada{position:absolute;inset:0;border-radius:6px 22px 6px 6px;background:#cfc7ba}
+
+.status{min-height:52px;margin-top:4px;text-align:center}
+.status p{font-size:15px;font-weight:600;color:var(--texto);min-height:22px}
+.status .carga{height:6px;border-radius:3px;background:var(--card2);overflow:hidden;margin:12px auto 0;max-width:260px;opacity:0;transition:opacity .3s}
+.status .carga span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9582f,var(--cor),#ffd2ad)}
+.status.vis .carga{opacity:1}
+.preco{opacity:0;transform:translateY(16px);transition:all .7s ease;text-align:center;pointer-events:none}
+.preco.vis{opacity:1;transform:none;pointer-events:auto}
+.preco .rot{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cor)}
+.preco .valor{font-size:58px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:8px}
+.preco .valor small{font-size:22px;vertical-align:top;margin-right:4px;line-height:1.7}
+.preco .forma{font-size:14px;color:var(--cinza);margin:6px 0 20px}
+.gar{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px;font-size:13px;color:var(--cinza)}
+.gar svg.ic{width:18px;height:18px;color:var(--cor)}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="topo" id="topo">
+    <button class="voltar" id="voltar" aria-label="Voltar"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="barra"><span id="barra"></span></div>
+    <div class="xp" id="xp"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span id="xpn">0</span> XP</div>
+  </div>
+  <div id="palco"></div>
+</main>
+
+<script>
+/* =====================================================================
+   PÚBLICO: leigo, não sabe que o problema existe e não quer aprender
+   segurança. As perguntas são sobre o que ELE sabe responder e o quiz
+   deduz as portas que costumam ficar abertas nesses casos.
+   Fim: resultado → o que pode acontecer (só o que as respostas indicaram)
+   → solução → comparação → baú (preço) → checkout.
+   Fontes dos casos (não aparecem na tela): ver CASOS e quiz-revisao.md.
+   ===================================================================== */
+
+const PRODUTO = { nome:'Skill Anti-Hacker', preco:'19', checkout:'https://pay.hotmart.com/Q108728027J' };
+
+/* ícones de traço */
+const IC = {
+  site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+  app:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  loja:'<path d="M4 7h16l-1.5 12.5H5.5z"/><path d="M9 7V5.5a3 3 0 016 0V7"/>',
+  sistema:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6"/>',
+  seta:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  cadeado:'<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 018 0"/>',
+  olho:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  moeda:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.4-2.5-1.2M12 6.5v1.5M12 16v1.5"/>',
+  etiqueta:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.3"/>',
+  recibo:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  coroa:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+  lixo:'<path d="M4 7h16M10 7V4h4v3M6 7l1 14h10l1-14"/>',
+  lupa:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  teste:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',
+  escudo:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  conversa:'<path d="M4 5h16v11H9l-5 4z"/>'
+};
+const ic = (k,c='') => `<svg class="ic ${c}" viewBox="0 0 24 24">${IC[k]}</svg>`;
+
+/* A palavra que a pessoa escolheu na 1ª pergunta */
+const CRIACAO = {
+  site:    { seu:'seu site',    no:'no seu site',    o:'o site',    do:'do seu site' },
+  app:     { seu:'seu app',     no:'no seu app',     o:'o app',     do:'do seu app' },
+  loja:    { seu:'sua loja',    no:'na sua loja',    o:'a loja',    do:'da sua loja' },
+  sistema: { seu:'seu sistema', no:'no seu sistema', o:'o sistema', do:'do seu sistema' }
+};
+const N = () => CRIACAO[TELAS[0].opcoes[resp.tipo]?.k || 'app'];
+const cap = s => s[0].toUpperCase()+s.slice(1);
+
+/* As 7 portas: nome curto, o problema e como a skill fecha */
+const PORTAS = {
+  P1:{ ic:'cadeado',  nome:'Entram na sua área de dono',      curto:'Área do dono aberta',      fecha:'Só abre com o seu login' },
+  P2:{ ic:'olho',     nome:'Um cliente vê os dados de outro', curto:'Dados de clientes à mostra', fecha:'Cada um vê só o seu' },
+  P3:{ ic:'moeda',    nome:'Usam a sua IA e você paga',       curto:'Chave da IA à mostra',     fecha:'Chave escondida' },
+  P4:{ ic:'etiqueta', nome:'Compram pelo preço que quiserem', curto:'Preço mudado na compra',   fecha:'Preço vem da sua tabela' },
+  P5:{ ic:'recibo',   nome:'Levam sem pagar',                 curto:'Pagamento fingido',        fecha:'Só vira pago quando o dinheiro cai' },
+  P6:{ ic:'coroa',    nome:'Viram dono no seu lugar',         curto:'Virar dono pelo cadastro', fecha:'Cadastro não dá poder de dono' },
+  P7:{ ic:'lixo',     nome:'Leem ou apagam tudo',             curto:'Banco de dados exposto',   fecha:'Campos não aceitam comandos' }
+};
+
+/* Casos reais (fonte guardada aqui; não aparece na tela) */
+const CASOS = {
+  conta:  { f:'The Register, mar/2026', u:'https://www.theregister.com/2026/03/03/gemini_api_key_82314_dollar_charge/' },
+  fechou: { f:'Vibe Graveyard, mar/2025', u:'https://vibegraveyard.ai/story/enrichlead-vibe-coded-saas-shutdown/' },
+  lgpd:   { f:'LGPD, art. 52', u:'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm' },
+  estudo: { f:'arXiv 2606.23130 (2026)', u:'https://arxiv.org/abs/2606.23130' }
+};
+
+/* =====================================================================
+   PERGUNTAS
+   ctx   = pontos do quanto a pessoa tem a perder (no ar, divulga, dados...)
+   portas= portas que costumam ficar abertas quando o app tem aquilo
+   peso  = (pergunta "quem conferiu") muda o peso de cada porta
+   ===================================================================== */
+const TELAS = [
+  { id:'tipo', tipo:'grade', titulo:()=>'O que você <em>criou</em> com IA?',
+    opcoes:[ {ic:'site',t:'Site',k:'site'}, {ic:'app',t:'App',k:'app'}, {ic:'loja',t:'Loja virtual',k:'loja'}, {ic:'sistema',t:'Sistema ou painel',k:'sistema'} ] },
+
+  { id:'como', titulo:n=>`Como você criou ${n.o}?`,
+    opcoes:[ {t:'Conversando com uma IA'}, {t:'Num site que cria apps com IA'}, {t:'Alguém fez para mim com IA'}, {t:'Eu programo e a IA me ajudou'} ] },
+
+  { id:'codigo', titulo:()=>'Você entende o <em>código</em> que a IA escreveu?',
+    opcoes:[ {t:'Nunca nem abri'}, {t:'Já abri, mas não entendo'}, {t:'Entendo uma parte'}, {t:'Entendo bem', k:'entende'} ] },
+
+  { id:'normal', tipo:'info' },
+
+  { id:'noar', titulo:n=>`${cap(n.seu)} já está <em>no ar</em>?`,
+    opcoes:[ {t:'Sim, com gente usando', ctx:2},    // +2: já exposto hoje
+             {t:'Sim, mas pouca gente', ctx:1},     // +1
+             {t:'Ainda estou terminando', ctx:0} ] },
+
+  { id:'divulga', titulo:()=>'Você divulga o <em>link</em> nas redes ou no WhatsApp?',
+    opcoes:[ {t:'Sim, divulgo', ctx:1},             // +1: mais gente vê o link, inclusive quem quer invadir
+             {t:'Ainda não'} ] },
+
+  { id:'faz', tipo:'multi', titulo:n=>`O que as pessoas fazem ${n.no}?`, sub:'Pode marcar mais de uma.',
+    opcoes:[
+      {t:'Criam conta com e-mail e senha', ctx:1, portas:['P1','P6']},     // contas -> área do dono e "virar dono"
+      {t:'Pagam alguma coisa',             ctx:2, portas:['P4','P5']},     // dinheiro -> preço e pagamento
+      {t:'Deixam nome, telefone ou endereço', ctx:2, portas:['P2','P7','P1']}, // dados -> ver/ler/apagar dados
+      {t:'Conversam com uma IA lá dentro', ctx:0, portas:['P3']},          // IA -> chave da IA
+      {t:'Só olham, não deixam nada', sozinho:true, portas:[]} ] },
+
+  { id:'conferiu', titulo:()=>'Alguém já conferiu se dá para <em>invadir</em>?',
+    opcoes:[ {t:'Nunca ninguém conferiu', peso:3},             // porta provável: peso 3
+             {t:'Pedi para a IA deixar seguro', peso:3},        // sem método a IA esquece pontos: peso 3
+             {t:'Um programador revisou', peso:1} ] },          // revisão humana: peso 1
+
+  { id:'dor', titulo:()=>'O que seria <em>pior</em> para você?',
+    opcoes:[ {t:'Clientes com dados vazados',k:'dados'},
+             {t:'Uma conta enorme no meu nome',k:'ia'},
+             {t:'Perder vendas e dinheiro',k:'receber'},
+             {t:'Perder tudo o que construí',k:'perder'} ] },
+
+  { id:'imagina', tipo:'cena', titulo:()=>'Imagine receber isto <em>amanhã</em>:',
+    opcoes:[ {t:'Eu não saberia o que fazer'}, {t:'Ia pedir ajuda para a IA'}, {t:'Saberia resolver na hora'} ] }
+];
+
+/* =====================================================================
+   CÁLCULO DO RISCO (só com as respostas)
+   peso de cada porta = 3 (ninguém conferiu / pediu à IA) ou 1 (programador)
+                        -1 se a pessoa entende bem o código (mínimo 1)
+   pontos = contexto (0 a 8) + soma dos pesos das portas
+   nenhuma porta -> Baixo | 1 a 8 -> Médio | 9 a 15 -> Alto | 16+ -> Crítico
+   ===================================================================== */
+function op(id){ const t=TELAS.find(x=>x.id===id); return t.opcoes[resp[id]]; }
+function calcular(){
+  let ctx = 0; const portas = new Set();
+  ['noar','divulga'].forEach(id=>{ ctx += op(id)?.ctx||0; });
+  (resp.faz||[]).forEach(i=>{ const o=TELAS.find(x=>x.id==='faz').opcoes[i]; ctx += o.ctx||0; (o.portas||[]).forEach(p=>portas.add(p)); });
+  let peso = op('conferiu')?.peso ?? 3;
+  if(op('codigo')?.k==='entende') peso = Math.max(1, peso-1);
+  const abertas = [...portas].sort();
+  const pontos = ctx + abertas.length*peso;
+  const nivel = abertas.length===0 ? 0 : pontos<=8 ? 1 : pontos<=15 ? 2 : 3;
+  return { ctx, abertas, peso, pontos, nivel };
+}
+function fazK(){ const o={}; (resp.faz||[]).forEach(i=>o[['conta','paga','dados','ia','olha'][i]]=true); return o; }
+
+/* ===================== XP e barra =====================
+   Cada resposta dá XP (uma vez por pergunta). A barra anda como a de uma VSL:
+   rápido no começo e mais devagar no fim -> mostra = 1 - (1 - feito)^1.8 */
+let xp = 0; const ganhou = new Set();
+function darXP(chave, valor){
+  if(ganhou.has(chave)) return; ganhou.add(chave); xp += valor;
+  const box = $('#xp'); $('#xpn').textContent = xp;
+  box.classList.remove('pulsa'); void box.offsetWidth; box.classList.add('pulsa');
+  const m = document.createElement('span'); m.className='xp-mais'; m.textContent = `+${valor} XP`; box.appendChild(m); setTimeout(()=>m.remove(),1100);
+}
+function barra(){
+  const total = TELAS.length + 1 + (PAGS.length || 10);
+  const feito = est.f==='q' ? est.i : est.f==='anal' ? TELAS.length : est.f==='p' ? TELAS.length+1+est.i : 0;
+  const mostra = 1 - Math.pow(1 - Math.min(1, feito/total), 1.8);
+  $('#barra').style.width = (Math.max(.04, mostra)*100)+'%';
+}
+
+/* ===================== navegação =====================
+   estado = {f:'ini'} | {f:'q', i} | {f:'anal'} | {f:'p', i}  (p = páginas do fim) */
+const resp = {};
+let est = {f:'ini'};
+const hist = [];
+let PAGS = [];
+const $ = s=>document.querySelector(s);
+const palco = $('#palco');
+function ir(novo){ hist.push(est); est=novo; desenhar(); }
+$('#voltar').onclick = ()=>{ let v; do { v = hist.pop(); } while(v && v.f==='anal'); if(v){ est=v; desenhar(); } };
+function seguir(){
+  if(est.f==='q'){ const t = TELAS[est.i]; darXP(t.id, t.tipo==='info'?10:25); return est.i+1<TELAS.length ? ir({f:'q',i:est.i+1}) : ir({f:'anal'}); }
+  if(est.f==='p' && est.i+1<PAGS.length){ darXP('p'+est.i, 15); ir({f:'p',i:est.i+1}); }
+}
+
+function desenhar(){
+  window.scrollTo(0,0);
+  $('#topo').style.visibility = (est.f==='ini' || est.f==='anal') ? 'hidden' : 'visible';
+  barra();
+  if(est.f==='ini') return abertura();
+  if(est.f==='anal') return analisar();
+  if(est.f==='p') return PAGS[est.i]();
+  const t = TELAS[est.i];
+  if(t.tipo==='info') return telaNormal();
+  pergunta(t);
+}
+const botao = (txt='Continuar') => `<div class="espaco"></div><button class="btn" id="ok">${txt} ${ic('seta')}</button>`;
+function tela(html, aoAbrir){ palco.innerHTML = `<section class="tela">${html}</section>`; const b=$('#ok'); if(b && !b.onclick && b.tagName==='BUTTON') b.onclick=seguir; aoAbrir && aoAbrir(); }
+const aparecer = (sel, passo=500, ini=250) => palco.querySelectorAll(sel).forEach((el,i)=>setTimeout(()=>el.classList.add('vis'), ini+i*passo));
+
+/* ===================== abertura ===================== */
+function abertura(){
+  tela(`<div class="espaco"></div>
+    <h1>Veja se alguém consegue mexer no que você criou com IA <em>sem permissão</em> e sem você saber.</h1>
+    <div class="janela" id="janela">
+      <div class="bar"><i></i><i></i><i></i><span>Painel do dono</span></div>
+      <div class="corpo">
+        <div class="lin" id="l1"><span>Preço</span><b id="v1">R$ 200,00</b></div>
+        <div class="lin" id="l2"><span>Pedidos de hoje</span><b id="v2">12</b></div>
+        <div class="lin" id="l3"><span>Clientes</span><b id="v3">348</b></div>
+      </div>
+      <div class="cursor" id="cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg><small>não é você</small></div>
+    </div>
+    <div class="chips"><span>${ic('relogio')}1 minuto</span><span>${ic('conversa')}Sem termo técnico</span></div>
+    ${botao('Começar o teste')}`);
+  $('#ok').onclick = ()=>ir({f:'q',i:0});
+  /* o cursor entra, muda o preço e apaga os pedidos; depois volta ao normal e repete */
+  const c = $('#cursor'), j = $('#janela');
+  const vai = (el)=>{ const r = el.getBoundingClientRect(), jr = j.getBoundingClientRect(); c.style.left = (r.right - jr.left - 150)+'px'; c.style.top = (r.top - jr.top + r.height/2 - 2)+'px'; };
+  let vivo = true; const t0 = palco.firstElementChild;
+  const ciclo = ()=>{
+    if(!vivo || palco.firstElementChild!==t0) return;
+    ['l1','l2'].forEach(k=>$('#'+k).classList.remove('mexeu')); $('#v1').textContent='R$ 200,00'; $('#v2').textContent='12';
+    c.style.left='110%'; c.style.top='60%';
+    setTimeout(()=>vai($('#l1')), 500);
+    setTimeout(()=>{ $('#l1').classList.add('mexeu'); $('#v1').textContent='R$ 1,00'; }, 2000);
+    setTimeout(()=>vai($('#l2')), 2700);
+    setTimeout(()=>{ $('#l2').classList.add('mexeu'); $('#v2').textContent='0'; }, 4200);
+    setTimeout(()=>{ c.style.left='110%'; c.style.top='20%'; }, 5000);
+    setTimeout(ciclo, 7200);
+  };
+  setTimeout(ciclo, 300);
+}
+
+/* ===================== perguntas ===================== */
+function pergunta(t){
+  const n = N(), multi = t.tipo==='multi', grade = t.tipo==='grade', cena = t.tipo==='cena';
+  const sel = resp[t.id];
+  const L = 'ABCDE';
+  palco.innerHTML = `<section class="tela">
+    <h1>${t.titulo(n)}</h1>
+    ${t.sub?`<p class="sub">${t.sub}</p>`:''}
+    ${cena?celular(n):''}
+    <div class="opcoes${grade?' grade':''}">
+      ${t.opcoes.map((o,i)=>`<button class="op${(multi?(sel||[]).includes(i):sel===i)?' sel':''}" data-i="${i}">
+        ${grade?ic(o.ic):`<span class="k">${multi?((sel||[]).includes(i)?'✓':''):L[i]}</span>`}<span>${o.t}</span></button>`).join('')}
+    </div>
+    ${multi?`<div class="espaco"></div><button class="btn" id="ok" ${(sel||[]).length?'':'disabled'}>Continuar ${ic('seta')}</button>`:''}
+  </section>`;
+  if(cena) aparecer('.balao',700,300);
+  const botoes = [...palco.querySelectorAll('.op')];
+  /* múltipla escolha: só troca a marcação, sem redesenhar a tela (antes piscava) */
+  const marcar = s => { botoes.forEach((b,i)=>{ const on = s.includes(i); b.classList.toggle('sel',on); b.querySelector('.k').textContent = on?'✓':''; }); $('#ok').disabled = !s.length; };
+  botoes.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(multi){
+      let s = resp[t.id]||[];
+      if(t.opcoes[i].sozinho) s = s.includes(i)?[]:[i];
+      else { s = s.filter(x=>!t.opcoes[x].sozinho); s = s.includes(i)? s.filter(x=>x!==i) : [...s,i]; }
+      resp[t.id]=s; marcar(s); return;
+    }
+    resp[t.id]=i;
+    botoes.forEach(x=>x.classList.toggle('sel',x===b));
+    setTimeout(seguir,280);
+  });
+  if(multi) $('#ok').onclick = seguir;
+}
+
+/* Mensagem imaginária (a tela diz "Imagine"; não é depoimento real) */
+function celular(n){
+  const f = fazK();
+  const msg = f.paga ? ['Apareceu uma compra no meu cartão que eu não fiz 😟','E vi meu endereço no pedido de outra pessoa!']
+            : f.dados||f.conta ? ['Um estranho me mandou mensagem com meu nome e endereço 😟',`Disse que achou ${n.no}. É verdade??`]
+            : [`Entrei ${n.no} e está tudo diferente 😟`,'Foi você que mudou?'];
+  return `<div class="celular"><div class="tela-cel"><div class="quem"><i></i>Cliente</div>
+    ${msg.map(m=>`<div class="balao">${m}<small>08:14</small></div>`).join('')}</div></div>`;
+}
+
+function telaNormal(){
+  tela(`<h1>A IA faz <em>funcionar</em>. Mas não deixa <em class="v">protegido</em>.</h1>
+    <div class="pontos">${Array.from({length:10},(_,i)=>`<i class="${i===9?'ok':''}">${i===9?'✓':'!'}</i>`).join('')}</div>
+    <p class="sub"><b>9 em cada 10</b> apps feitos com IA tinham pelo menos uma porta aberta.</p>
+    ${botao()}`, ()=>aparecer('.pontos i',90,120));
+}
+
+/* ============ análise: cada linha corresponde a uma resposta ============ */
+function analisar(){
+  const n = N(), f = fazK();
+  const linhas = [ 'Como '+n.o+' foi criad'+(n.o.startsWith('a ')?'a':'o'), 'Quem já conferiu', 'Quem vê o link' ];
+  if(f.conta) linhas.push('Contas e senhas');
+  if(f.paga)  linhas.push('Pagamentos');
+  if(f.dados) linhas.push('Dados dos clientes');
+  if(f.ia)    linhas.push('IA lá dentro');
+  palco.innerHTML = `<section class="tela">
+    <h1>Analisando suas <em>respostas</em></h1>
+    <p class="sub">Não acessamos seu celular nem ${n.o}.</p>
+    <div class="anel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#222" stroke-width="7"/>
+      <circle id="arco" cx="50" cy="50" r="44" fill="none" stroke="#e07a55" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg>
+      <div class="pct" id="pct">0%</div></div>
+    <div class="checks">${linhas.map(l=>`<div class="ck"><span class="mk"></span>${l}</div>`).join('')}</div></section>`;
+  const dur = 4800, t0 = performance.now(), cks = palco.querySelectorAll('.ck');
+  (function passo(agora){
+    if(est.f!=='anal') return;
+    const p = Math.max(0, Math.min(1,(agora-t0)/dur));
+    $('#pct').textContent = Math.round(p*100)+'%';
+    $('#arco').style.strokeDashoffset = 276.5*(1-p);
+    cks.forEach((c,i)=>{ if(p >= (i+1)/(cks.length+1)) c.classList.add('feito'); });
+    if(p<1) requestAnimationFrame(passo); else setTimeout(()=>{ montarFim(); est={f:'p',i:0}; desenhar(); darXP('anal',50); },400);
+  })(t0);
+}
+
+/* =====================================================================
+   PÁGINAS DO FIM (montadas pelas respostas)
+   ===================================================================== */
+const NIVEIS = ['Baixo','Médio','Alto','Crítico'];
+function montarFim(){
+  const r = calcular(), a = new Set(r.abertas), dor = op('dor')?.k;
+  /* "o que pode acontecer": só os grupos que as respostas abriram; o do "pior" vem primeiro */
+  const grupos = [
+    { k:'acesso',  tem: a.has('P1')||a.has('P6'), dor:'perder', pg: pgAcesso },
+    { k:'dados',   tem: a.has('P2')||a.has('P7'), dor:'dados',  pg: pgDados },
+    { k:'dinheiro',tem: a.has('P4')||a.has('P5'), dor:'receber',pg: pgDinheiro },
+    { k:'ia',      tem: a.has('P3'),              dor:'ia',     pg: pgIA }
+  ].filter(g=>g.tem).sort((x,y)=>(y.dor===dor)-(x.dor===dor));
+  PAGS = [ pgResultado, ...grupos.map(g=>g.pg) ];
+  if(grupos.some(g=>g.k==='dados')) PAGS.push(pgLGPD);
+  PAGS.push(pgSolucao, pgComparar, pgBau);
+}
+
+function pgResultado(){
+  const n = N(), r = calcular(), q = r.abertas.length, vermelho = r.nivel>=2;
+  tela(`<div class="rotulo ${vermelho?'v':''}">Seu resultado</div>
+    <h1>Risco <em class="${vermelho?'v':''}">${NIVEIS[r.nivel].toLowerCase()}</em></h1>
+    <p class="sub">${q
+      ? `Em criações como a sua, ${q===1?'esta porta costuma ficar aberta':'estas <b>'+q+' portas</b> costumam ficar abertas'}:`
+      : `${cap(n.seu)} não guarda nada de ninguém. Ótimo sinal.`}</p>
+    <div class="nivel-barra">
+      <div class="voce" style="left:${12.5+r.nivel*25}%">Você</div>
+      <div class="faixa">${[0,1,2,3].map(i=>`<span class="${i<=r.nivel?'on':''}${r.nivel===3?' max':''}"></span>`).join('')}</div>
+      <div class="rot">${NIVEIS.map((t,i)=>i===r.nivel?`<b>${t}</b>`:`<span>${t}</span>`).join('')}</div>
+    </div>
+    ${q?`<div class="lista">${r.abertas.map(k=>`<div class="item">${ic(PORTAS[k].ic)}${PORTAS[k].nome}</div>`).join('')}</div>`:''}
+    ${botao(q?'Ver o que pode acontecer':'Continuar')}`);
+}
+
+const passos = lista => `<div class="passos-at">${lista.map((t,i)=>`<div class="pa"><div class="n"><b>${i+1}</b><i></i></div><p>${t}</p></div>`).join('')}</div>`;
+const pesa = p => `<div class="consequencia">${p}</div>`;
+
+function pgAcesso(){
+  const n = N(), a = new Set(calcular().abertas);
+  tela(`<div class="rotulo v">Pode acontecer ${n.no}</div>
+    <h1>Alguém entra <em class="v">como se fosse você</em>.</h1>
+    ${passos([
+      a.has('P6') ? 'Cria uma conta normal e vira dono.' : 'Digita /admin no fim do endereço.',
+      'Entra sem a sua senha.',
+      'Muda preços e apaga pedidos.'
+    ])}
+    ${pesa('Você só descobre quando um cliente reclama.')}
+    ${botao()}`, ()=>aparecer('.pa',600));
+}
+
+function pgDados(){
+  const n = N();
+  tela(`<div class="rotulo v">Pode acontecer ${n.no}</div>
+    <h1>Os dados dos seus clientes <em class="v">à mostra</em>.</h1>
+    <p class="sub">Basta trocar um número no endereço:</p>
+    <div class="mock"><div class="bar"><i></i><i></i><i></i><span>.../pedido/1042</span></div>
+      <div class="lin"><span>Cliente</span><b>Mariana Souza</b></div>
+      <div class="lin"><span>Telefone</span><b>(11) 98742-3315</b></div>
+      <div class="lin"><span>Endereço</span><b>Rua das Acácias, 218</b></div></div>
+    <p class="ilustra">Exemplo ilustrativo</p>
+    ${pesa('Seu cliente recebe golpe com o próprio nome.')}
+    ${botao()}`);
+}
+
+function pgDinheiro(){
+  const n = N();
+  tela(`<div class="rotulo v">Pode acontecer ${n.no}</div>
+    <h1>Você vende <em class="v">e não recebe</em>.</h1>
+    <div class="mock"><div class="bar"><i></i><i></i><i></i><span>pedido #2291</span></div>
+      <div class="lin risc"><span>Produto</span><b>R$ 200,00</b></div>
+      <div class="lin"><span>Cobrado</span><span class="r">R$ 1,00</span></div>
+      <div class="lin"><span>Status</span><span class="selo-ok">Pago</span></div></div>
+    <p class="ilustra">Exemplo ilustrativo</p>
+    ${pesa('O pedido aparece pago. O dinheiro não entra.')}
+    ${botao()}`);
+}
+
+function pgIA(){
+  const n = N();
+  tela(`<div class="rotulo v">Pode acontecer ${n.no}</div>
+    <h1>A conta da IA <em class="v">explode</em> no seu nome.</h1>
+    <p class="sub">Roubaram a chave da IA de um desenvolvedor:</p>
+    <div class="barras"><div><b>US$ 180</b><span data-h="3"></span></div><div><b>US$ 82.314</b><span data-h="100"></span></div></div>
+    <div class="legenda-barras"><small>Por mês, antes</small><small>Em 48 horas</small></div>
+    ${pesa('Quem pagou foi ele.')}
+    ${botao()}`, ()=>setTimeout(()=>palco.querySelectorAll('.barras span').forEach(s=>s.style.height=s.dataset.h+'%'),300));
+}
+
+function pgLGPD(){
+  tela(`<div class="rotulo v">E tem a lei</div>
+    <h1>Vazou dado de cliente? <em class="v">A culpa é sua</em>.</h1>
+    <div class="numgrande">R$ 50 mi<small>é a multa máxima da LGPD por infração.</small></div>
+    ${botao()}`);
+}
+
+function pgSolucao(){
+  const n = N(), r = calcular();
+  const lista = r.abertas.length ? r.abertas : ['P1','P2','P3'];
+  tela(`<div class="rotulo">A solução</div>
+    <h1>Você <em>não precisa entender</em> nada disso.</h1>
+    <p class="sub">A <b>${PRODUTO.nome}</b> faz a sua IA:</p>
+    <div class="tres"><div>${ic('lupa')}Achar as portas</div><div>${ic('teste')}Testar de verdade</div><div>${ic('cadeado')}Fechar com o seu sim</div></div>
+    <div class="troca">${lista.map(k=>`<div class="tr"><div class="de">${PORTAS[k].curto}</div>${ic('seta')}<div class="para">${PORTAS[k].fecha}</div></div>`).join('')}</div>
+    ${botao()}`, ()=>aparecer('.tr',300,300));
+}
+
+function pgComparar(){
+  tela(`<div class="rotulo">Comparando</div>
+    <h1>Os outros <em>caminhos</em>.</h1>
+    <table class="tab">
+      <tr><td>Contratar programador</td><td>caro e demorado</td></tr>
+      <tr><td>Aprender segurança</td><td>leva meses</td></tr>
+      <tr><td>Pedir "deixa seguro" à IA</td><td>esquece pontos</td></tr>
+      <tr><td>Não fazer nada</td><td>torcer</td></tr>
+      <tr class="nossa"><td>${PRODUTO.nome}</td><td>instala uma vez</td></tr>
+    </table>
+    ${botao('Liberar Anti-Hacker')}`);
+}
+
+/* Última página: o baú. A pessoa toca, o baú treme e solta luz enquanto as frases
+   e a barra carregam; a tampa abre, sai o arquivo da skill (.md, em 3D) e o preço
+   aparece embaixo. O preço é o real (R$ 19), sem "desconto". */
+let bauAberto = false;
+function pgBau(){
+  const n = N();
+  const faiscas = Array.from({length:14},(_,i)=>`<span class="faisca" style="--x:${Math.round((i%7-3)*26+(i%2?8:-8))}px;animation-delay:${(i*0.13).toFixed(2)}s"></span>`).join('');
+  tela(`<div class="rotulo">Última etapa</div>
+    <h1>Abra o baú para <em>liberar a sua Anti-Hacker</em>.</h1>
+    <div class="cena" id="cena">
+      <div class="raios"></div><div class="brilho"></div>${faiscas}
+      <div class="arquivo"><div class="gira">
+        <div class="camada" style="transform:translateZ(3px)"></div><div class="camada" style="transform:translateZ(-3px)"></div>
+        <div class="face frente"><b># anti-hacker</b><div class="l"></div><div class="l" style="width:80%"></div><div class="l"></div><div class="l" style="width:60%"></div><span class="tag">SKILL.md</span></div>
+        <div class="face tras"></div><div class="lado"></div>
+      </div></div>
+      <div class="toque">Toque no baú</div>
+      <div class="bau" id="bau" role="button" aria-label="Abrir o baú">
+        <div class="tampa"><span class="faixa e"></span><span class="faixa d"></span></div>
+        <div class="corpo"><span class="faixa e"></span><span class="faixa d"></span><span class="borda"></span><span class="fecho"><i></i></span></div>
+      </div>
+    </div>
+    <div class="status" id="status"><p id="frase"></p><div class="carga"><span id="carga"></span></div></div>
+    <div class="preco" id="preco">
+      <div class="rot">${PRODUTO.nome}</div>
+      <div class="valor"><small>R$</small>${PRODUTO.preco}</div>
+      <div class="forma">pagamento único</div>
+      <a class="btn" href="${PRODUTO.checkout}">Quero o meu acesso ${ic('seta')}</a>
+      <div class="gar">${ic('escudo')}7 dias de garantia pela Hotmart</div>
+      <p class="nota">Estimativa pelas suas respostas. Nada garante 100% de segurança.</p>
+    </div>
+    <div class="espaco" id="fimBau"></div>
+    <button class="btn" id="abrir">Abrir o baú</button>`);
+  const cena = $('#cena'), st = $('#status'), frase = $('#frase'), carga = $('#carga'), preco = $('#preco'), abrirBtn = $('#abrir');
+  const t0 = palco.firstElementChild, vivo = () => palco.firstElementChild===t0;
+  const final = () => { cena.classList.add('aberto','saiu'); st.style.display='none'; preco.classList.add('vis'); abrirBtn.style.display='none'; };
+  if(bauAberto) return final();
+  const frases = [`Gerando a sua Anti-Hacker…`, `Preparando a revisão ${n.do||'do seu app'}…`, `Separando o manual de instalação…`, `Liberando o seu acesso…`];
+  let rodando = false;
+  function abrir(){
+    if(rodando) return; rodando = true; abrirBtn.style.display='none';
+    cena.classList.add('carregando'); st.classList.add('vis');
+    const dur = 3800, ini = performance.now();
+    (function passo(agora){
+      if(!vivo()) return;
+      const x = Math.min(1,(agora-ini)/dur);
+      carga.style.width = ((1-Math.pow(1-x,2))*100)+'%';
+      frase.textContent = frases[Math.min(frases.length-1, Math.floor(x*frases.length))];
+      if(x<1) return requestAnimationFrame(passo);
+      cena.classList.remove('carregando'); cena.classList.add('aberto');
+      frase.textContent = 'Pronto!';
+      setTimeout(()=>{ if(vivo()) cena.classList.add('saiu'); }, 500);
+      setTimeout(()=>{ if(!vivo()) return; bauAberto = true; st.style.display='none'; preco.classList.add('vis'); darXP('bau',100);
+        preco.scrollIntoView({behavior:'smooth', block:'end'}); }, 1900);
+    })(ini);
+  }
+  $('#bau').onclick = abrir; abrirBtn.onclick = abrir;
+}
+
+desenhar();
+</script>
+</body>
+</html>
