@@ -169,6 +169,69 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 .stick div{line-height:1.25;min-width:0}.stick b{display:block;font-size:14.5px}.stick span{font-size:12.5px;color:var(--mut)}
 .stick a{background:var(--cream);color:var(--ink);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.porta.abrindo .folha,.porta.abrindo .luz,.porta.abrindo .atras *,.trio.treme .porta .folha,.dots,.dots i,.think .lbl{animation:none}.porta .folha{transition:none}}
+
+/* ===== baú (o mesmo do quiz da Anti-Hacker): o preço só aparece depois de abrir ===== */
+.bau-cena{position:relative;height:380px;margin:10px -20px 0;perspective:900px;overflow-x:clip}
+.bau-cena .raios{position:absolute;left:50%;top:200px;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,190,140,.0) 0deg 9deg,rgba(255,170,110,.55) 11deg 13deg,rgba(255,190,140,0) 15deg 24deg);
+  -webkit-mask:radial-gradient(circle,#000 0 12%,rgba(0,0,0,.55) 28%,rgba(0,0,0,.18) 40%,transparent 49%);mask:radial-gradient(circle,#000 0 12%,rgba(0,0,0,.55) 28%,rgba(0,0,0,.18) 40%,transparent 49%);
+  opacity:0;transform:scale(.4);transition:opacity 1s ease,transform 1.4s ease;animation:bGira 14s linear infinite;pointer-events:none}
+@keyframes bGira{to{rotate:360deg}}
+.bau-cena .brilho{position:absolute;left:50%;top:200px;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,170,.9),rgba(224,122,85,.38) 32%,rgba(224,122,85,.12) 52%,transparent 70%);opacity:0;transform:scale(.3);transition:opacity .8s ease,transform 1s ease;pointer-events:none}
+.bau-cena.carregando .raios{opacity:.45;transform:scale(.75)}
+.bau-cena.carregando .brilho{opacity:.45;transform:scale(.6)}
+.bau-cena.aberta .raios{opacity:1;transform:scale(1.15)}
+.bau-cena.aberta .brilho{opacity:1;transform:scale(1.25)}
+.bau-cena .faisca{position:absolute;left:50%;top:205px;width:5px;height:5px;border-radius:50%;background:#ffd2ad;box-shadow:0 0 8px #ffb68a;opacity:0;pointer-events:none}
+.bau-cena.carregando .faisca,.bau-cena.aberta .faisca{animation:bFaisca 1.8s ease-out infinite}
+@keyframes bFaisca{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-170px) scale(1.2)}}
+.bau{position:absolute;left:50%;top:170px;width:210px;margin-left:-105px;transform-style:preserve-3d;cursor:pointer;animation:bBoia 2.6s ease-in-out infinite}
+@keyframes bBoia{50%{transform:translateY(-6px)}}
+.bau-cena.carregando .bau{animation:bTreme .32s linear infinite}
+.bau-cena.aberta .bau{animation:none}
+@keyframes bTreme{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1.2deg)}75%{transform:translateX(3px) rotate(1.2deg)}}
+.bau .tampa{position:relative;height:74px;border-radius:70px 70px 8px 8px;background:linear-gradient(180deg,#5a3624,#3b2318);
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),inset 0 4px 0 rgba(255,255,255,.06);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.3,1.4,.5,1);z-index:2}
+.bau-cena.aberta .bau .tampa{transform:rotateX(108deg)}
+.bau .corpo{position:relative;height:112px;margin-top:-2px;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,#4a2c1e,#2c1a12);
+  box-shadow:inset 0 6px 0 rgba(0,0,0,.35),0 24px 40px rgba(0,0,0,.6);z-index:1}
+.bau .faixa{position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(180deg,#f0a070,var(--dot) 50%,#b8552f)}
+.bau .faixa.e{left:26px}.bau .faixa.d{right:26px}
+.bau .tampa .faixa{border-radius:8px 8px 0 0}
+.bau .borda{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#b8552f,var(--dot),#b8552f)}
+.bau .fecho{position:absolute;left:50%;top:-14px;width:40px;height:46px;margin-left:-20px;border-radius:8px;background:linear-gradient(180deg,#ffc29c,var(--dot));
+  box-shadow:0 4px 10px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:3;transition:opacity .3s}
+.bau .fecho i{width:9px;height:14px;border-radius:5px 5px 2px 2px;background:#3b2318}
+.bau-cena.aberta .bau .fecho{opacity:0}
+.bau-cena .toque{position:absolute;left:0;right:0;top:120px;text-align:center;font-size:13px;font-weight:600;color:var(--mut);transition:opacity .3s}
+.bau-cena.carregando .toque,.bau-cena.aberta .toque{opacity:0}
+/* o documento em 3D que sai do baú */
+.bau-cena .arquivo{position:absolute;left:50%;top:150px;width:118px;height:150px;margin-left:-59px;transform-style:preserve-3d;opacity:0;
+  transform:translateY(40px) scale(.25);transition:transform 1.3s cubic-bezier(.2,.9,.25,1.1),opacity .4s ease;z-index:5;pointer-events:none}
+.bau-cena.saiu .arquivo{opacity:1;transform:translateY(-112px) scale(.92)}
+.bau-cena .arquivo .gira{position:absolute;inset:0;transform-style:preserve-3d;animation:bBalanca 5s ease-in-out infinite}
+@keyframes bBalanca{0%,100%{transform:rotateY(-24deg) rotateX(8deg)}50%{transform:rotateY(24deg) rotateX(-4deg)}}
+.bau-cena .arquivo .face{position:absolute;inset:0;border-radius:6px 22px 6px 6px;backface-visibility:hidden}
+.bau-cena .arquivo .frente{background:linear-gradient(160deg,#ffffff,#e9e4dc);transform:translateZ(7px);padding:14px 12px;color:#1a1a1a;box-shadow:0 0 40px rgba(255,190,140,.55)}
+.bau-cena .arquivo .frente::after{content:"";position:absolute;right:0;top:0;width:22px;height:22px;background:linear-gradient(225deg,var(--bg) 50%,#cfc8bd 50%);border-radius:0 6px 0 4px}
+.bau-cena .arquivo .frente .mt{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--cream);font:700 8.5px/.95 var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bau-cena .arquivo .frente b{display:block;font-size:11.5px;font-weight:700;margin-top:6px;white-space:nowrap}
+.bau-cena .arquivo .frente .l{height:5px;border-radius:3px;background:#d8d1c6;margin-top:6px}
+.bau-cena .arquivo .frente .tag{position:absolute;left:12px;bottom:12px;background:var(--dot);color:#111;font-size:11px;font-weight:700;padding:3px 7px;border-radius:5px}
+.bau-cena .arquivo .tras{background:linear-gradient(160deg,#d9d2c6,#b9b1a4);transform:rotateY(180deg) translateZ(7px)}
+.bau-cena .arquivo .lado{position:absolute;top:22px;bottom:0;right:-7px;width:14px;background:#a99f91;transform:rotateY(90deg)}
+.bau-cena .arquivo .camada{position:absolute;inset:0;border-radius:6px 22px 6px 6px;background:#cfc7ba}
+.bau-status{min-height:52px;margin-top:4px;text-align:center}
+.bau-status p{font-size:15px;font-weight:600;color:var(--tx);min-height:22px}
+.bau-status .carga{height:6px;border-radius:3px;background:#3a3935;overflow:hidden;margin:12px auto 0;max-width:260px;opacity:0;transition:opacity .3s}
+.bau-status .carga span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9582f,var(--dot),#ffd2ad)}
+.bau-status.vis .carga{opacity:1}
+.bau-abrir{display:block;width:100%;max-width:440px;margin:6px auto 0;border:0;border-radius:14px;background:var(--dot);color:#111;font:700 16.5px var(--sans);padding:17px;cursor:pointer}
+.aberto .bau-status{display:none}
+#oferta .offer.revela{animation:bSobe .7s ease both}
+@keyframes bSobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bau,.bau-cena .raios,.bau-cena .faisca,.bau-cena .arquivo .gira,#oferta .offer.revela{animation:none!important}}
 </style>
 </head>
 <body>
@@ -176,7 +239,8 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
   <h1>Com este arquivo, você transforma o Claude em um <em>gestor de tráfego profissional</em> de Google Ads.</h1>
   <p>Ele monta a campanha do zero com os números do <b>seu</b> negócio, e você aprova cada passo.</p>
 
-  <a class="buy light" href="https://pay.hotmart.com/P108615598M?off=0l4hxnj4&amp;checkoutMode=10">Quero o meu gestor por R$ 97<small>de R$ 147 por R$ 97 · pagamento único</small></a>
+  <a class="buy light fechado" href="#oferta">Quero o meu gestor<small>abra o baú e veja a oferta</small></a>
+  <a class="buy light revela" href="https://pay.hotmart.com/P108615598M?off=0l4hxnj4&amp;checkoutMode=10">Quero o meu gestor por R$ 97<small>de R$ 147 por R$ 97 · pagamento único</small></a>
   <div class="mini">Garantia de 7 dias pela Hotmart · pagamento único · acesso vitalício</div>
 </header>
 
@@ -196,8 +260,24 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 
   <section class="sec" id="oferta">
     <div class="kick">Leve o gestor para a sua conta</div>
-    <h2>Esse gestor, na sua conta. Para sempre.</h2>
-    <div class="offer">
+    <h2 class="fechado">Abra o baú para liberar o seu gestor.</h2>
+    <h2 class="revela">Esse gestor, na sua conta. Para sempre.</h2>
+    <div class="bau-cena" id="bauCena">
+      <div class="raios"></div><div class="brilho"></div><span class="faisca" style="--x:-86px;animation-delay:0.00s"></span><span class="faisca" style="--x:-44px;animation-delay:0.13s"></span><span class="faisca" style="--x:-34px;animation-delay:0.26s"></span><span class="faisca" style="--x:8px;animation-delay:0.39s"></span><span class="faisca" style="--x:18px;animation-delay:0.52s"></span><span class="faisca" style="--x:60px;animation-delay:0.65s"></span><span class="faisca" style="--x:70px;animation-delay:0.78s"></span><span class="faisca" style="--x:-70px;animation-delay:0.91s"></span><span class="faisca" style="--x:-60px;animation-delay:1.04s"></span><span class="faisca" style="--x:-18px;animation-delay:1.17s"></span><span class="faisca" style="--x:-8px;animation-delay:1.30s"></span><span class="faisca" style="--x:34px;animation-delay:1.43s"></span><span class="faisca" style="--x:44px;animation-delay:1.56s"></span><span class="faisca" style="--x:86px;animation-delay:1.69s"></span>
+      <div class="arquivo"><div class="gira">
+        <div class="camada" style="transform:translateZ(3px)"></div><div class="camada" style="transform:translateZ(-3px)"></div>
+        <div class="face frente"><div class="mt"><div>GA</div><div>CL</div></div><b># google-ads</b><div class="l"></div><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div><span class="tag">CLAUDE.md</span></div>
+        <div class="face tras"></div><div class="lado"></div>
+      </div></div>
+      <div class="toque fechado">Toque no baú</div>
+      <div class="bau" id="bau" role="button" tabindex="0" aria-label="Abrir o baú">
+        <div class="tampa"><span class="faixa e"></span><span class="faixa d"></span></div>
+        <div class="corpo"><span class="faixa e"></span><span class="faixa d"></span><span class="borda"></span><span class="fecho"><i></i></span></div>
+      </div>
+    </div>
+    <div class="bau-status" id="bauStatus"><p id="bauFrase"></p><div class="carga"><span id="bauCarga"></span></div></div>
+    <button class="bau-abrir fechado" id="bauAbrir">Abrir o baú</button>
+    <div class="offer revela">
       <div class="tile" aria-hidden="true"><div>GA</div><div>CL</div></div>
       <h3>Google Ads com Claude</h3>
       <div class="sub">Gestor de tráfego de Google Ads: Pesquisa, Performance Max e YouTube</div>
@@ -240,7 +320,8 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 
   <section class="sec" style="text-align:center">
     <h2>Seu gestor de tráfego está te esperando.</h2>
-    <a class="buy light" href="https://pay.hotmart.com/P108615598M?off=0l4hxnj4&amp;checkoutMode=10">Quero o meu gestor por R$ 97</a>
+    <a class="buy light fechado" href="#oferta">Abrir o baú e ver a oferta</a>
+    <a class="buy light revela" href="https://pay.hotmart.com/P108615598M?off=0l4hxnj4&amp;checkoutMode=10">Quero o meu gestor por R$ 97</a>
   </section>
 </main>
 
@@ -250,9 +331,45 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
   <p>Resultados de anúncios dependem do produto, da oferta, da verba e de outros fatores. Não há promessa de resultado ou renda.</p>
 </footer>
 
-<div class="stick">
+<div class="stick fechado">
+  <div><b>Google Ads com Claude</b><span>Abra o baú e veja a oferta</span></div>
+  <a href="#oferta">Abrir</a>
+</div>
+<div class="stick revela">
   <div><b>Google Ads com Claude</b><span>R$ 97 · garantia de 7 dias</span></div>
   <a href="https://pay.hotmart.com/P108615598M?off=0l4hxnj4&amp;checkoutMode=10">Quero</a>
 </div>
+<script>
+/* Baú: a pessoa toca, ele treme e solta luz enquanto as frases e a barra carregam; a tampa abre,
+   sai o documento do gestor e a oferta (com o preço) aparece. Até lá, nenhum preço na página. */
+(function(){
+  var html=document.documentElement, cena=document.getElementById('bauCena'), st=document.getElementById('bauStatus'),
+      frase=document.getElementById('bauFrase'), carga=document.getElementById('bauCarga'), btn=document.getElementById('bauAbrir'),
+      CHAVE='bau-google';
+  function guardar(){try{localStorage.setItem(CHAVE,'1')}catch(e){}}
+  function final(){cena.classList.add('aberta','saiu');html.classList.add('aberto')}
+  try{if(localStorage.getItem(CHAVE)==='1')return final()}catch(e){}
+  var frases=['Gerando o seu gestor de Google Ads…','Carregando os comandos e a base de conhecimento…','Separando o guia de instalação…','Liberando a sua oferta…'];
+  var rodando=false;
+  function abrir(){
+    if(rodando)return;rodando=true;btn.style.display='none';
+    cena.classList.add('carregando');st.classList.add('vis');
+    var dur=3800,ini=performance.now();
+    (function passo(agora){
+      var x=Math.min(1,(agora-ini)/dur);
+      carga.style.width=((1-Math.pow(1-x,2))*100)+'%';
+      frase.textContent=frases[Math.min(frases.length-1,Math.floor(x*frases.length))];
+      if(x<1)return requestAnimationFrame(passo);
+      cena.classList.remove('carregando');cena.classList.add('aberta');
+      frase.textContent='Pronto!';
+      setTimeout(function(){cena.classList.add('saiu')},500);
+      setTimeout(function(){html.classList.add('aberto');guardar();
+        var of=document.querySelector('#oferta .offer');if(of)of.scrollIntoView({behavior:'smooth',block:'start'});},1900);
+    })(ini);
+  }
+  document.getElementById('bau').onclick=abrir;btn.onclick=abrir;
+  document.getElementById('bau').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}};
+})();
+</script>
 </body>
 </html>
