@@ -224,9 +224,9 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 .bau-status.vis .carga{opacity:1}
 .bau-abrir{display:block;width:100%;max-width:440px;margin:6px auto 0;border:0;border-radius:14px;background:var(--dot);color:#111;font:700 16.5px var(--sans);padding:17px;cursor:pointer}
 .aberto .bau-status{display:none}
-#oferta .offer.revela{animation:bSobe .7s ease both}
+#oferta.revela{animation:bSobe .7s ease both}
 @keyframes bSobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.bau,.bau-cena .raios,.bau-cena .faisca,.bau-cena .arquivo .gira,#oferta .offer.revela{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.bau,.bau-cena .raios,.bau-cena .faisca,.bau-cena .arquivo .gira,#oferta.revela{animation:none!important}}
 
 /* baú no topo: o preço aparece logo abaixo dele quando abre */
 .hero .bau-cena{margin-top:0}
@@ -236,6 +236,71 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 .bau-preco .price{color:var(--cream)}
 .bau-preco .pnote{color:var(--mut);margin-bottom:0}
 .hero .bau-preco + .buy{margin-top:16px}
+
+/* oferta compacta logo abaixo do baú: baú, informações e botão juntos na tela */
+.aberto .hero .mini{display:none}
+.hero{padding-bottom:0}
+#oferta.sec{border-top:0;padding:0 0 28px;margin-top:-6px}
+#oferta>h2{display:none}
+#oferta>.kick{text-align:center;margin-bottom:8px;color:#f0c987}
+#oferta .offer{padding:16px 18px 14px;border-radius:20px;box-shadow:0 0 0 1px #ffffff10,0 18px 50px #0008}
+#oferta .offer .tile{display:none}
+#oferta .offer h3{font-size:20px;line-height:1.2}
+#oferta .offer .sub{font-size:13px;margin-top:2px}
+#oferta .offer .was{font-size:14px;margin-top:10px}
+#oferta .offer .price{font-size:46px;margin:2px 0 2px}
+#oferta .offer .price small{font-size:17px}
+#oferta .offer .pnote{font-size:12.5px;margin-bottom:12px}
+#oferta .offer .guar{margin-top:10px;font-size:12.5px;line-height:1.35;gap:10px}
+#oferta .offer .guar span{width:32px;height:32px;font-size:14px}
+#oferta .offer details{border:0;padding:8px 0 0;margin-top:8px;border-top:1px solid #d9d1c2}
+#oferta .offer summary{justify-content:center;gap:8px;font-size:13.5px;color:#4a463f}
+#oferta .offer summary:after{color:#4a463f}
+#oferta .offer details ul{margin:10px auto 4px}
+#oferta .req{margin-top:12px;font-size:12px;padding:10px 12px}
+
+/* tela única depois de abrir: o baú encolhe e o cartão inteiro cabe embaixo dele */
+.hero .bau-cena{transition:transform .9s cubic-bezier(.3,.9,.3,1),margin-bottom .9s cubic-bezier(.3,.9,.3,1)}
+.aberto .hero .bau-cena{transform:scale(.6);transform-origin:50% 0;margin-bottom:-152px}
+html.aberto body{padding-bottom:0}
+.aberto .stick{display:none!important}
+#oferta.sec{padding-bottom:16px}
+#oferta>.kick{margin-bottom:6px;font-size:11px}
+#oferta .offer{padding:12px 14px 10px}
+#oferta .offer h3{font-size:18px}
+#oferta .offer .sub{font-size:12px;margin-top:0}
+#oferta .offer ul{margin:8px 0 8px;max-width:none;gap:3px;font-size:12.5px;line-height:1.35}
+#oferta .offer li{padding-left:18px}
+#oferta .offer code{font-size:10.5px;padding:0 .3em}
+#oferta .offer .was{display:inline-block;margin:0 6px 0 0;font-size:13px;vertical-align:middle}
+#oferta .offer .price{display:inline-block;font-size:36px;margin:0;vertical-align:middle}
+#oferta .offer .price small{font-size:14px;line-height:1.4}
+#oferta .offer .pnote{font-size:11.5px;margin:0 0 8px}
+#oferta .offer .buy{padding:13px;font-size:16px}
+#oferta .offer .buy small{display:none}
+#oferta .offer .guar{margin-top:7px;font-size:11.5px;justify-content:center;text-align:center}
+#oferta .offer .guar span{display:none}
+#oferta .req{margin-top:8px;font-size:11px;line-height:1.4;padding:8px 10px}
+
+/* tela única: ajuste fino para caber num celular comum */
+.aberto .hero .bau-cena{transform:scale(.5);margin-bottom:-190px}
+#oferta>.kick{margin-bottom:4px}
+#oferta .offer{padding:10px 14px 8px}
+#oferta .offer h3{font-size:17px}
+#oferta .offer .sub{font-size:11.5px;line-height:1.35}
+#oferta .offer ul{margin:6px 0;gap:2px;font-size:12px;line-height:1.3}
+#oferta .offer .price{font-size:32px}
+#oferta .offer .pnote{margin:0 0 6px}
+#oferta .offer .buy{padding:12px}
+#oferta .offer .guar{margin-top:5px;font-size:11px;line-height:1.3}
+#oferta .req{margin-top:6px;font-size:10.5px;line-height:1.35;padding:6px 10px}
+
+/* sem o bloco de requisito; baú maior depois de aberto */
+.aberto .hero .bau-cena{transform:scale(.8);margin-bottom:-76px}
+
+/* raios sem "parede": o corte fica na borda da tela, não na caixa do baú */
+.hero{overflow-x:clip}
+.hero .bau-cena{overflow-x:visible}
 </style>
 </head>
 <body>
@@ -258,12 +323,25 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
     </div>
     <div class="bau-status" id="bauStatus"><p id="bauFrase"></p><div class="carga"><span id="bauCarga"></span></div></div>
     <button class="bau-abrir fechado" id="bauAbrir">Ouvrir le coffre</button>
-  <div class="bau-preco revela"><div class="was">de <s>US$ 26,50</s> à</div><div class="price"><small>US$</small>17,50</div><div class="pnote">paiement unique · accès à vie</div></div>
-  <a class="buy light revela" href="https://pay.hotmart.com/P108615598M?off=0l4hxnj4&amp;checkoutMode=10">Je veux mon gestionnaire à US$ 17,50<small>de US$ 26,50 à US$ 17,50 · paiement unique</small></a>
   <div class="mini">Garantie de 7 jours par Hotmart · paiement unique · accès à vie · fichiers en portugais · prix approximatif en US$</div>
 </header>
 
 <main class="sales">
+  <section class="sec revela" id="oferta">
+    <div class="kick">Ajoutez-le à votre compte</div>
+    <h2>Ce gestionnaire, sur votre compte. Pour toujours.</h2>
+    <div class="offer">
+      <div class="tile" aria-hidden="true"><div>GA</div><div>CL</div></div>
+      <h3>Google Ads com Claude</h3>
+      <div class="sub">Gestionnaire de campagnes Google Ads : Search, Performance Max et YouTube</div>
+      <ul><li><b>Accès à vie</b> : paiement unique, sans abonnement</li><li><b>Copiez-collez le fichier dans Claude</b> et il se met au travail</li><li>Le gestionnaire complet, avec 11 commandes (<code>/campanha</code>, <code>/palavras</code>, <code>/analisar</code>…)</li><li>Base de connaissances : playbooks, structures, enchères, métriques, textes et règles de Google</li><li>Historique qui apprend de votre compte, avec vos mots exclus</li><li>Script qui lit le rapport exporté de Google Ads</li><li>Un dossier par client, si vous gérez plusieurs comptes</li><li>Guide d'installation PDF (en portugais)</li></ul>
+      <div class="was">de <s>US$ 26,50</s> à</div>
+      <div class="price"><small>US$</small>17,50</div>
+      <div class="pnote">paiement unique · accès à vie</div>
+      <a class="buy" href="https://pay.hotmart.com/P108615598M?off=0l4hxnj4&amp;checkoutMode=10">Je veux mon gestionnaire<small>paiement sécurisé Hotmart</small></a>
+      <div class="guar"><span>7</span>Garantie de 7 jours par Hotmart. Installé, testé, pas convaincu ? Demandez le remboursement.</div>
+    </div>
+  </section>
   <section class="sec">
     <div class="kick">Soyez honnête</div>
     <h2>Vous reconnaissez-vous ?</h2>
@@ -277,24 +355,6 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
     <ul class="recap"><li><span><b>Comprend votre activité</b>et calcule combien payer par vente et par clic.</span></li><li><span><b>Choisit la structure selon le budget</b>Search, Marque, Performance Max ou YouTube.</span></li><li><span><b>Classe les mots-clés par intention</b>et dresse la liste d'exclusion, pour ne pas payer de recherches hors sujet.</span></li><li><span><b>Rédige les annonces</b>titres et descriptions avec le nombre de caractères.</span></li><li><span><b>La monte en pause dans Google Ads</b>vous vérifiez et activez quand vous voulez.</span></li><li><span><b>Lit les termes de recherche et apprend</b>exclut, met en pause, scale et garde l'historique.</span></li></ul>
   </section>
 
-  <section class="sec" id="oferta">
-    <div class="kick">Ajoutez-le à votre compte</div>
-    <h2 class="fechado">Ouvrez le coffre pour débloquer votre gestionnaire.</h2>
-    <a class="buy light fechado" href="#bauCena">Ouvrir le coffre et voir l’offre</a>
-    <h2 class="revela">Ce gestionnaire, sur votre compte. Pour toujours.</h2>
-    <div class="offer revela">
-      <div class="tile" aria-hidden="true"><div>GA</div><div>CL</div></div>
-      <h3>Google Ads com Claude</h3>
-      <div class="sub">Gestionnaire de campagnes Google Ads : Search, Performance Max et YouTube</div>
-      <ul><li><b>Accès à vie</b> : paiement unique, sans abonnement</li><li><b>Copiez-collez le fichier dans Claude</b> et il se met au travail</li><li>Le gestionnaire complet, avec 11 commandes (<code>/campanha</code>, <code>/palavras</code>, <code>/analisar</code>…)</li><li>Base de connaissances : playbooks, structures, enchères, métriques, textes et règles de Google</li><li>Historique qui apprend de votre compte, avec vos mots exclus</li><li>Script qui lit le rapport exporté de Google Ads</li><li>Un dossier par client, si vous gérez plusieurs comptes</li><li>Guide d'installation PDF (en portugais)</li></ul>
-      <div class="was">de <s>US$ 26,50</s> à</div>
-      <div class="price"><small>US$</small>17,50</div>
-      <div class="pnote">paiement unique · accès à vie</div>
-      <a class="buy" href="https://pay.hotmart.com/P108615598M?off=0l4hxnj4&amp;checkoutMode=10">Je veux mon gestionnaire<small>paiement sécurisé Hotmart</small></a>
-      <div class="guar"><span>7</span>Garantie de 7 jours par Hotmart. Installé, testé, pas convaincu ? Demandez le remboursement.</div>
-    </div>
-    <div class="req"><b>Prérequis :</b> il fonctionne avec Claude Code, il vous faut donc une offre payante de Claude (à souscrire séparément sur le site de Claude). Ce produit est le dossier du gestionnaire, pas l'abonnement. Les fichiers et le guide sont en portugais ; les montants en dollars sont approximatifs : Hotmart convertit et facture selon son taux de change au moment du paiement.</div>
-  </section>
 
   <section class="sec">
     <div class="kick">La différence</div>
@@ -369,7 +429,7 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
       frase.textContent="C’est prêt !";
       setTimeout(function(){cena.classList.add('saiu')},500);
       setTimeout(function(){html.classList.add('aberto');guardar();
-        var of=document.querySelector('.bau-preco');if(of)of.scrollIntoView({behavior:'smooth',block:'center'});},1900);
+        window.scrollTo({top:cena.getBoundingClientRect().top+window.scrollY+6,behavior:'smooth'});},1900);
     })(ini);
   }
   document.getElementById('bau').onclick=abrir;btn.onclick=abrir;

@@ -224,9 +224,9 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 .bau-status.vis .carga{opacity:1}
 .bau-abrir{display:block;width:100%;max-width:440px;margin:6px auto 0;border:0;border-radius:14px;background:var(--dot);color:#111;font:700 16.5px var(--sans);padding:17px;cursor:pointer}
 .aberto .bau-status{display:none}
-#oferta .offer.revela{animation:bSobe .7s ease both}
+#oferta.revela{animation:bSobe .7s ease both}
 @keyframes bSobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.bau,.bau-cena .raios,.bau-cena .faisca,.bau-cena .arquivo .gira,#oferta .offer.revela{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.bau,.bau-cena .raios,.bau-cena .faisca,.bau-cena .arquivo .gira,#oferta.revela{animation:none!important}}
 
 /* baú no topo: o preço aparece logo abaixo dele quando abre */
 .hero .bau-cena{margin-top:0}
@@ -236,6 +236,71 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 .bau-preco .price{color:var(--cream)}
 .bau-preco .pnote{color:var(--mut);margin-bottom:0}
 .hero .bau-preco + .buy{margin-top:16px}
+
+/* oferta compacta logo abaixo do baú: baú, informações e botão juntos na tela */
+.aberto .hero .mini{display:none}
+.hero{padding-bottom:0}
+#oferta.sec{border-top:0;padding:0 0 28px;margin-top:-6px}
+#oferta>h2{display:none}
+#oferta>.kick{text-align:center;margin-bottom:8px;color:#f0c987}
+#oferta .offer{padding:16px 18px 14px;border-radius:20px;box-shadow:0 0 0 1px #ffffff10,0 18px 50px #0008}
+#oferta .offer .tile{display:none}
+#oferta .offer h3{font-size:20px;line-height:1.2}
+#oferta .offer .sub{font-size:13px;margin-top:2px}
+#oferta .offer .was{font-size:14px;margin-top:10px}
+#oferta .offer .price{font-size:46px;margin:2px 0 2px}
+#oferta .offer .price small{font-size:17px}
+#oferta .offer .pnote{font-size:12.5px;margin-bottom:12px}
+#oferta .offer .guar{margin-top:10px;font-size:12.5px;line-height:1.35;gap:10px}
+#oferta .offer .guar span{width:32px;height:32px;font-size:14px}
+#oferta .offer details{border:0;padding:8px 0 0;margin-top:8px;border-top:1px solid #d9d1c2}
+#oferta .offer summary{justify-content:center;gap:8px;font-size:13.5px;color:#4a463f}
+#oferta .offer summary:after{color:#4a463f}
+#oferta .offer details ul{margin:10px auto 4px}
+#oferta .req{margin-top:12px;font-size:12px;padding:10px 12px}
+
+/* tela única depois de abrir: o baú encolhe e o cartão inteiro cabe embaixo dele */
+.hero .bau-cena{transition:transform .9s cubic-bezier(.3,.9,.3,1),margin-bottom .9s cubic-bezier(.3,.9,.3,1)}
+.aberto .hero .bau-cena{transform:scale(.6);transform-origin:50% 0;margin-bottom:-152px}
+html.aberto body{padding-bottom:0}
+.aberto .stick{display:none!important}
+#oferta.sec{padding-bottom:16px}
+#oferta>.kick{margin-bottom:6px;font-size:11px}
+#oferta .offer{padding:12px 14px 10px}
+#oferta .offer h3{font-size:18px}
+#oferta .offer .sub{font-size:12px;margin-top:0}
+#oferta .offer ul{margin:8px 0 8px;max-width:none;gap:3px;font-size:12.5px;line-height:1.35}
+#oferta .offer li{padding-left:18px}
+#oferta .offer code{font-size:10.5px;padding:0 .3em}
+#oferta .offer .was{display:inline-block;margin:0 6px 0 0;font-size:13px;vertical-align:middle}
+#oferta .offer .price{display:inline-block;font-size:36px;margin:0;vertical-align:middle}
+#oferta .offer .price small{font-size:14px;line-height:1.4}
+#oferta .offer .pnote{font-size:11.5px;margin:0 0 8px}
+#oferta .offer .buy{padding:13px;font-size:16px}
+#oferta .offer .buy small{display:none}
+#oferta .offer .guar{margin-top:7px;font-size:11.5px;justify-content:center;text-align:center}
+#oferta .offer .guar span{display:none}
+#oferta .req{margin-top:8px;font-size:11px;line-height:1.4;padding:8px 10px}
+
+/* tela única: ajuste fino para caber num celular comum */
+.aberto .hero .bau-cena{transform:scale(.5);margin-bottom:-190px}
+#oferta>.kick{margin-bottom:4px}
+#oferta .offer{padding:10px 14px 8px}
+#oferta .offer h3{font-size:17px}
+#oferta .offer .sub{font-size:11.5px;line-height:1.35}
+#oferta .offer ul{margin:6px 0;gap:2px;font-size:12px;line-height:1.3}
+#oferta .offer .price{font-size:32px}
+#oferta .offer .pnote{margin:0 0 6px}
+#oferta .offer .buy{padding:12px}
+#oferta .offer .guar{margin-top:5px;font-size:11px;line-height:1.3}
+#oferta .req{margin-top:6px;font-size:10.5px;line-height:1.35;padding:6px 10px}
+
+/* sem o bloco de requisito; baú maior depois de aberto */
+.aberto .hero .bau-cena{transform:scale(.8);margin-bottom:-76px}
+
+/* raios sem "parede": o corte fica na borda da tela, não na caixa do baú */
+.hero{overflow-x:clip}
+.hero .bau-cena{overflow-x:visible}
 </style>
 </head>
 <body>
@@ -258,12 +323,25 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
     </div>
     <div class="bau-status" id="bauStatus"><p id="bauFrase"></p><div class="carga"><span id="bauCarga"></span></div></div>
     <button class="bau-abrir fechado" id="bauAbrir">Abrir el cofre</button>
-  <div class="bau-preco revela"><div class="was">de <s>US$ 26,50</s> por</div><div class="price"><small>US$</small>17,50</div><div class="pnote">pago único · acceso de por vida</div></div>
-  <a class="buy light revela" href="https://pay.hotmart.com/T108615630G?off=r1b72wkz&amp;checkoutMode=10">Quiero mi gestor por US$ 17,50<small>de US$ 26,50 por US$ 17,50 · pago único</small></a>
   <div class="mini">Garantía de 7 días por Hotmart · pago único · acceso de por vida · archivos en portugués · valor aproximado en US$</div>
 </header>
 
 <main class="sales">
+  <section class="sec revela" id="oferta">
+    <div class="kick">Lleva el gestor a tu cuenta</div>
+    <h2>Este gestor, en tu cuenta. Para siempre.</h2>
+    <div class="offer">
+      <div class="tile" aria-hidden="true"><div>TA</div><div>CL</div></div>
+      <h3>TikTok Ads com Claude</h3>
+      <div class="sub">Gestor de campañas de TikTok Ads</div>
+      <ul><li><b>Acceso de por vida</b>: pago único, sin mensualidad</li><li><b>Solo copia y pega el archivo en Claude</b> y empieza a trabajar</li><li>El gestor completo, con 10 comandos (<code>/campanha</code>, <code>/criativos</code>, <code>/analisar</code>…)</li><li>Base de conocimiento: playbooks, estructuras, Smart+, Spark Ads, métricas, copy y políticas de TikTok</li><li>Historial que aprende de tu cuenta</li><li>Script que lee el informe exportado de TikTok Ads Manager</li><li>Una carpeta por cliente, para quien gestiona varias cuentas</li><li>Guía de instalación en PDF (en portugués)</li></ul>
+      <div class="was">de <s>US$ 26,50</s> por</div>
+      <div class="price"><small>US$</small>17,50</div>
+      <div class="pnote">pago único · acceso de por vida</div>
+      <a class="buy" href="https://pay.hotmart.com/T108615630G?off=r1b72wkz&amp;checkoutMode=10">Quiero mi gestor<small>pago seguro de Hotmart</small></a>
+      <div class="guar"><span>7</span>Garantía de 7 días por Hotmart. ¿Lo instalaste, lo probaste y no te gustó? Pide el reembolso.</div>
+    </div>
+  </section>
   <section class="sec">
     <div class="kick">Sé sincero</div>
     <h2>¿Te identificas con esto?</h2>
@@ -277,24 +355,6 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
     <ul class="recap"><li><span><b>Entiende tu negocio</b>y calcula cuánto puedes pagar por venta antes de gastar un centavo.</span></li><li><span><b>Elige la estructura según el presupuesto</b>de la prueba manual a Smart+, y avisa cuando una no cabe.</span></li><li><span><b>Repite lo que ya retuvo la atención</b>variaciones de tus videos ganadores y una prueba nueva.</span></li><li><span><b>Escribe 3 ganchos de 0 a 2 s</b>y el guion nativo, listo para grabar con el celular.</span></li><li><span><b>La monta como borrador en TikTok Ads Manager</b>nada se publica sin tu sí.</span></li><li><span><b>Lee las vistas de 2 s y 6 s y aprende</b>pausa, escala y lo guarda en el historial.</span></li></ul>
   </section>
 
-  <section class="sec" id="oferta">
-    <div class="kick">Lleva el gestor a tu cuenta</div>
-    <h2 class="fechado">Abre el cofre para liberar tu gestor.</h2>
-    <a class="buy light fechado" href="#bauCena">Abrir el cofre y ver la oferta</a>
-    <h2 class="revela">Este gestor, en tu cuenta. Para siempre.</h2>
-    <div class="offer revela">
-      <div class="tile" aria-hidden="true"><div>TA</div><div>CL</div></div>
-      <h3>TikTok Ads com Claude</h3>
-      <div class="sub">Gestor de campañas de TikTok Ads</div>
-      <ul><li><b>Acceso de por vida</b>: pago único, sin mensualidad</li><li><b>Solo copia y pega el archivo en Claude</b> y empieza a trabajar</li><li>El gestor completo, con 10 comandos (<code>/campanha</code>, <code>/criativos</code>, <code>/analisar</code>…)</li><li>Base de conocimiento: playbooks, estructuras, Smart+, Spark Ads, métricas, copy y políticas de TikTok</li><li>Historial que aprende de tu cuenta</li><li>Script que lee el informe exportado de TikTok Ads Manager</li><li>Una carpeta por cliente, para quien gestiona varias cuentas</li><li>Guía de instalación en PDF (en portugués)</li></ul>
-      <div class="was">de <s>US$ 26,50</s> por</div>
-      <div class="price"><small>US$</small>17,50</div>
-      <div class="pnote">pago único · acceso de por vida</div>
-      <a class="buy" href="https://pay.hotmart.com/T108615630G?off=r1b72wkz&amp;checkoutMode=10">Quiero mi gestor<small>pago seguro de Hotmart</small></a>
-      <div class="guar"><span>7</span>Garantía de 7 días por Hotmart. ¿Lo instalaste, lo probaste y no te gustó? Pide el reembolso.</div>
-    </div>
-    <div class="req"><b>Requisito:</b> el gestor funciona en Claude Code, así que necesitas un plan de pago de Claude (se contrata aparte, en el sitio de Claude). Este producto es la carpeta del gestor, no la suscripción. Los archivos y la guía están en portugués; los valores en dólares son aproximados: Hotmart convierte y cobra según su tipo de cambio en el momento del pago.</div>
-  </section>
 
   <section class="sec">
     <div class="kick">La diferencia</div>
@@ -369,7 +429,7 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
       frase.textContent="¡Listo!";
       setTimeout(function(){cena.classList.add('saiu')},500);
       setTimeout(function(){html.classList.add('aberto');guardar();
-        var of=document.querySelector('.bau-preco');if(of)of.scrollIntoView({behavior:'smooth',block:'center'});},1900);
+        window.scrollTo({top:cena.getBoundingClientRect().top+window.scrollY+6,behavior:'smooth'});},1900);
     })(ini);
   }
   document.getElementById('bau').onclick=abrir;btn.onclick=abrir;
