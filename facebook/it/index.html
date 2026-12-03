@@ -224,93 +224,9 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 .bau-status.vis .carga{opacity:1}
 .bau-abrir{display:block;width:100%;max-width:440px;margin:6px auto 0;border:0;border-radius:14px;background:var(--dot);color:#111;font:700 16.5px var(--sans);padding:17px;cursor:pointer}
 .aberto .bau-status{display:none}
-#oferta.revela{animation:bSobe .7s ease both}
+#oferta .offer.revela{animation:bSobe .7s ease both}
 @keyframes bSobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.bau,.bau-cena .raios,.bau-cena .faisca,.bau-cena .arquivo .gira,#oferta.revela{animation:none!important}}
-
-/* baú no topo: o preço aparece logo abaixo dele quando abre */
-.hero .bau-cena{margin-top:0}
-.hero .bau-abrir{margin-top:2px}
-.bau-preco{margin-top:6px;animation:bSobe .7s ease both}
-.bau-preco .was{color:var(--mut)}
-.bau-preco .price{color:var(--cream)}
-.bau-preco .pnote{color:var(--mut);margin-bottom:0}
-.hero .bau-preco + .buy{margin-top:16px}
-
-/* oferta compacta logo abaixo do baú: baú, informações e botão juntos na tela */
-.aberto .hero .mini{display:none}
-.hero{padding-bottom:0}
-#oferta.sec{border-top:0;padding:0 0 28px;margin-top:-6px}
-#oferta>h2{display:none}
-#oferta>.kick{text-align:center;margin-bottom:8px;color:#f0c987}
-#oferta .offer{padding:16px 18px 14px;border-radius:20px;box-shadow:0 0 0 1px #ffffff10,0 18px 50px #0008}
-#oferta .offer .tile{display:none}
-#oferta .offer h3{font-size:20px;line-height:1.2}
-#oferta .offer .sub{font-size:13px;margin-top:2px}
-#oferta .offer .was{font-size:14px;margin-top:10px}
-#oferta .offer .price{font-size:46px;margin:2px 0 2px}
-#oferta .offer .price small{font-size:17px}
-#oferta .offer .pnote{font-size:12.5px;margin-bottom:12px}
-#oferta .offer .guar{margin-top:10px;font-size:12.5px;line-height:1.35;gap:10px}
-#oferta .offer .guar span{width:32px;height:32px;font-size:14px}
-#oferta .offer details{border:0;padding:8px 0 0;margin-top:8px;border-top:1px solid #d9d1c2}
-#oferta .offer summary{justify-content:center;gap:8px;font-size:13.5px;color:#4a463f}
-#oferta .offer summary:after{color:#4a463f}
-#oferta .offer details ul{margin:10px auto 4px}
-#oferta .req{margin-top:12px;font-size:12px;padding:10px 12px}
-
-/* tela única depois de abrir: o baú encolhe e o cartão inteiro cabe embaixo dele */
-.hero .bau-cena{transition:transform .9s cubic-bezier(.3,.9,.3,1),margin-bottom .9s cubic-bezier(.3,.9,.3,1)}
-.aberto .hero .bau-cena{transform:scale(.6);transform-origin:50% 0;margin-bottom:-152px}
-html.aberto body{padding-bottom:0}
-.aberto .stick{display:none!important}
-#oferta.sec{padding-bottom:16px}
-#oferta>.kick{margin-bottom:6px;font-size:11px}
-#oferta .offer{padding:12px 14px 10px}
-#oferta .offer h3{font-size:18px}
-#oferta .offer .sub{font-size:12px;margin-top:0}
-#oferta .offer ul{margin:8px 0 8px;max-width:none;gap:3px;font-size:12.5px;line-height:1.35}
-#oferta .offer li{padding-left:18px}
-#oferta .offer code{font-size:10.5px;padding:0 .3em}
-#oferta .offer .was{display:inline-block;margin:0 6px 0 0;font-size:13px;vertical-align:middle}
-#oferta .offer .price{display:inline-block;font-size:36px;margin:0;vertical-align:middle}
-#oferta .offer .price small{font-size:14px;line-height:1.4}
-#oferta .offer .pnote{font-size:11.5px;margin:0 0 8px}
-#oferta .offer .buy{padding:13px;font-size:16px}
-#oferta .offer .buy small{display:none}
-#oferta .offer .guar{margin-top:7px;font-size:11.5px;justify-content:center;text-align:center}
-#oferta .offer .guar span{display:none}
-#oferta .req{margin-top:8px;font-size:11px;line-height:1.4;padding:8px 10px}
-
-/* tela única: ajuste fino para caber num celular comum */
-.aberto .hero .bau-cena{transform:scale(.5);margin-bottom:-190px}
-#oferta>.kick{margin-bottom:4px}
-#oferta .offer{padding:10px 14px 8px}
-#oferta .offer h3{font-size:17px}
-#oferta .offer .sub{font-size:11.5px;line-height:1.35}
-#oferta .offer ul{margin:6px 0;gap:2px;font-size:12px;line-height:1.3}
-#oferta .offer .price{font-size:32px}
-#oferta .offer .pnote{margin:0 0 6px}
-#oferta .offer .buy{padding:12px}
-#oferta .offer .guar{margin-top:5px;font-size:11px;line-height:1.3}
-#oferta .req{margin-top:6px;font-size:10.5px;line-height:1.35;padding:6px 10px}
-
-/* sem o bloco de requisito; baú maior depois de aberto */
-.aberto .hero .bau-cena{transform:scale(.8);margin-bottom:-76px}
-
-/* raios sem "parede": o corte fica na borda da tela, não na caixa do baú */
-.hero{overflow-x:clip}
-.hero .bau-cena{overflow-x:visible}
-
-/* responsivo: o tamanho do baú aberto vem da altura da tela (--s, calculado no script) */
-.hero .bau-cena{transition:transform .9s cubic-bezier(.3,.9,.3,1),margin-bottom .9s cubic-bezier(.3,.9,.3,1)}
-.aberto .hero .bau-cena{transform:scale(var(--s,.8));margin-bottom:calc(-380px * (1 - var(--s,.8)))}
-.aperta #oferta .offer .sub{display:none}
-.aperta #oferta .offer h3{font-size:16px}
-.aperta #oferta .offer ul{font-size:11px;line-height:1.25;gap:1px;margin:4px 0}
-.aperta #oferta .offer .was{font-size:12px}
-.aperta #oferta .offer .price{font-size:28px}
-.aperta #oferta .offer .buy{padding:10px}
+@media (prefers-reduced-motion:reduce){.bau,.bau-cena .raios,.bau-cena .faisca,.bau-cena .arquivo .gira,#oferta .offer.revela{animation:none!important}}
 .vs div{min-width:0;overflow-wrap:break-word;hyphens:auto}
 </style>
 </head>
@@ -319,7 +235,30 @@ html.aberto body{padding-bottom:0}
   <h1>Con questo file trasformi Claude in un <em>media buyer professionista</em> di Facebook e Instagram Ads.</h1>
   <p>Costruisce la campagna da zero con i numeri della <b>tua</b> attività, e tu approvi ogni passo.</p>
 
-  <div class="bau-cena" id="bauCena">
+  <a class="buy light fechado" href="#oferta">Voglio il mio gestore<small>apri il forziere e scopri l’offerta</small></a>
+  <a class="buy light revela" href="https://pay.hotmart.com/S108615563A?off=xn2yx56w&amp;checkoutMode=10">Voglio il mio gestore a US$ 17,50<small>da US$ 26,50 a US$ 17,50 · pagamento unico</small></a>
+  <div class="mini">Garanzia di 7 giorni con Hotmart · pagamento unico · accesso a vita · file in portoghese · prezzo indicativo in US$</div>
+</header>
+
+<main class="sales">
+  <section class="sec">
+    <div class="kick">Sii sincero</div>
+    <h2>Ti riconosci?</h2>
+    <ul class="dor"><li>Lanci la campagna, spendi il budget e alla fine non sai cosa ha funzionato.</li><li>Cambi pubblico, creatività e budget ogni settimana e non accumuli mai esperienza.</li><li>Chiedi a una chat comune e ricevi risposte generiche, e domani ha dimenticato tutto.</li><li>Non sai quanto puoi pagare per una vendita prima di iniziare a spendere.</li></ul>
+    <div class="virada">Il problema non sono i pulsanti del gestore inserzioni. È la mancanza di metodo. È questo che porta.</div>
+  </section>
+
+  <section class="sec">
+    <div class="kick">Cosa fa</div>
+    <h2>Dalla diagnosi alla campagna pronta. Ogni volta che lo chiedi.</h2>
+    <ul class="recap"><li><span><b>Capisce la tua attività</b>e calcola quanto puoi pagare per vendita prima di spendere un centesimo.</span></li><li><span><b>Sceglie la struttura adatta al tuo budget</b>e ti avvisa quando una non lo è.</span></li><li><span><b>Ripete ciò che ha funzionato</b>90% varianti dei tuoi vincenti e 10% nuovi test.</span></li><li><span><b>Scrive gli annunci</b>testi e copioni pronti da incollare e registrare.</span></li><li><span><b>Crea tutto come bozza in Gestione inserzioni</b>campagna, gruppo e annuncio. Niente va online senza il tuo sì.</span></li><li><span><b>Analizza, mette in pausa, scala e impara</b>ogni risultato diventa storico per la prossima campagna.</span></li></ul>
+  </section>
+
+  <section class="sec" id="oferta">
+    <div class="kick">Porta il gestore nel tuo account</div>
+    <h2 class="fechado">Apri il forziere per sbloccare il tuo gestore.</h2>
+    <h2 class="revela">Questo gestore, nel tuo account. Per sempre.</h2>
+    <div class="bau-cena" id="bauCena">
       <div class="raios"></div><div class="brilho"></div><span class="faisca" style="--x:-86px;animation-delay:0.00s"></span><span class="faisca" style="--x:-44px;animation-delay:0.13s"></span><span class="faisca" style="--x:-34px;animation-delay:0.26s"></span><span class="faisca" style="--x:8px;animation-delay:0.39s"></span><span class="faisca" style="--x:18px;animation-delay:0.52s"></span><span class="faisca" style="--x:60px;animation-delay:0.65s"></span><span class="faisca" style="--x:70px;animation-delay:0.78s"></span><span class="faisca" style="--x:-70px;animation-delay:0.91s"></span><span class="faisca" style="--x:-60px;animation-delay:1.04s"></span><span class="faisca" style="--x:-18px;animation-delay:1.17s"></span><span class="faisca" style="--x:-8px;animation-delay:1.30s"></span><span class="faisca" style="--x:34px;animation-delay:1.43s"></span><span class="faisca" style="--x:44px;animation-delay:1.56s"></span><span class="faisca" style="--x:86px;animation-delay:1.69s"></span>
       <div class="arquivo"><div class="gira">
         <div class="camada" style="transform:translateZ(3px)"></div><div class="camada" style="transform:translateZ(-3px)"></div>
@@ -334,14 +273,7 @@ html.aberto body{padding-bottom:0}
     </div>
     <div class="bau-status" id="bauStatus"><p id="bauFrase"></p><div class="carga"><span id="bauCarga"></span></div></div>
     <button class="bau-abrir fechado" id="bauAbrir">Apri il forziere</button>
-  <div class="mini">Garanzia di 7 giorni con Hotmart · pagamento unico · accesso a vita · file in portoghese · prezzo indicativo in US$</div>
-</header>
-
-<main class="sales">
-  <section class="sec revela" id="oferta">
-    <div class="kick">Porta il gestore nel tuo account</div>
-    <h2>Questo gestore, nel tuo account. Per sempre.</h2>
-    <div class="offer">
+    <div class="offer revela">
       <div class="tile" aria-hidden="true"><div>FA</div><div>CL</div></div>
       <h3>Facebook Ads com Claude</h3>
       <div class="sub">Gestore di campagne Facebook e Instagram Ads</div>
@@ -352,20 +284,8 @@ html.aberto body{padding-bottom:0}
       <a class="buy" href="https://pay.hotmart.com/S108615563A?off=xn2yx56w&amp;checkoutMode=10">Voglio il mio gestore<small>pagamento sicuro Hotmart</small></a>
       <div class="guar"><span>7</span>Garanzia di 7 giorni con Hotmart. L'hai installato, provato e non ti piace? Chiedi il rimborso.</div>
     </div>
+    <div class="req"><b>Requisito:</b> il gestore gira su Claude Code, quindi serve un piano a pagamento di Claude (da acquistare a parte sul sito di Claude). Questo prodotto è la cartella del gestore, non l'abbonamento. File e guida sono in portoghese; i valori in dollari sono approssimativi: Hotmart converte e addebita al proprio cambio al momento del pagamento.</div>
   </section>
-  <section class="sec">
-    <div class="kick">Sii sincero</div>
-    <h2>Ti riconosci?</h2>
-    <ul class="dor"><li>Lanci la campagna, spendi il budget e alla fine non sai cosa ha funzionato.</li><li>Cambi pubblico, creatività e budget ogni settimana e non accumuli mai esperienza.</li><li>Chiedi a una chat comune e ricevi risposte generiche, e domani ha dimenticato tutto.</li><li>Non sai quanto puoi pagare per una vendita prima di iniziare a spendere.</li></ul>
-    <div class="virada">Il problema non sono i pulsanti del gestore inserzioni. È la mancanza di metodo. È questo che porta.</div>
-  </section>
-
-  <section class="sec">
-    <div class="kick">Cosa fa</div>
-    <h2>Dalla diagnosi alla campagna pronta. Ogni volta che lo chiedi.</h2>
-    <ul class="recap"><li><span><b>Capisce la tua attività</b>e calcola quanto puoi pagare per vendita prima di spendere un centesimo.</span></li><li><span><b>Sceglie la struttura adatta al tuo budget</b>e ti avvisa quando una non lo è.</span></li><li><span><b>Ripete ciò che ha funzionato</b>90% varianti dei tuoi vincenti e 10% nuovi test.</span></li><li><span><b>Scrive gli annunci</b>testi e copioni pronti da incollare e registrare.</span></li><li><span><b>Crea tutto come bozza in Gestione inserzioni</b>campagna, gruppo e annuncio. Niente va online senza il tuo sì.</span></li><li><span><b>Analizza, mette in pausa, scala e impara</b>ogni risultato diventa storico per la prossima campagna.</span></li></ul>
-  </section>
-
 
   <section class="sec">
     <div class="kick">La differenza</div>
@@ -396,7 +316,7 @@ html.aberto body{padding-bottom:0}
 
   <section class="sec" style="text-align:center">
     <h2>Il tuo gestore di campagne ti aspetta.</h2>
-    <a class="buy light fechado" href="#bauCena">Apri il forziere e scopri l’offerta</a>
+    <a class="buy light fechado" href="#oferta">Apri il forziere e scopri l’offerta</a>
     <a class="buy light revela" href="https://pay.hotmart.com/S108615563A?off=xn2yx56w&amp;checkoutMode=10">Voglio il mio gestore a US$ 17,50</a>
   </section>
 </main>
@@ -409,7 +329,7 @@ html.aberto body{padding-bottom:0}
 
 <div class="stick fechado">
   <div><b>Facebook Ads com Claude</b><span>Apri il forziere e scopri l’offerta</span></div>
-  <a href="#bauCena">Apri</a>
+  <a href="#oferta">Apri</a>
 </div>
 <div class="stick revela">
   <div><b>Facebook Ads com Claude</b><span>US$ 17,50 · garanzia di 7 giorni</span></div>
@@ -422,30 +342,14 @@ html.aberto body{padding-bottom:0}
   var html=document.documentElement, cena=document.getElementById('bauCena'), st=document.getElementById('bauStatus'),
       frase=document.getElementById('bauFrase'), carga=document.getElementById('bauCarga'), btn=document.getElementById('bauAbrir'),
       CHAVE='bau-facebook';
-  function topo(el){var t=0;while(el){t+=el.offsetTop;el=el.offsetParent}return t}
-  function ajustar(rolar){
-    var sec=document.getElementById('oferta'), g=sec&&sec.querySelector('.guar');if(!g)return;
-    var H=window.innerHeight, s=.8, i;
-    html.classList.remove('aperta');
-    for(i=0;i<2;i++){
-      var mb=parseFloat(getComputedStyle(cena).marginBottom)||0, G=topo(sec)-topo(cena)-380-mb, resto=topo(g)+g.offsetHeight-topo(sec);
-      s=Math.max(.4,Math.min(.8,(H-16-G-resto)/336));
-      if(336*s+G+resto<=H-16||i===1)break;
-      html.classList.add('aperta');
-    }
-    cena.style.setProperty('--s',s.toFixed(3));
-    if(rolar)window.scrollTo({top:topo(cena)+44*s-8,behavior:'smooth'});
-  }
-  window.addEventListener('resize',function(){if(html.classList.contains('aberto'))ajustar(false)});
   function guardar(){try{localStorage.setItem(CHAVE,'1')}catch(e){}}
-  function final(){cena.style.transition='none';cena.classList.add('aberta','saiu');html.classList.add('aberto');ajustar(false);void cena.offsetWidth;setTimeout(function(){cena.style.transition=''},50)}
+  function final(){cena.classList.add('aberta','saiu');html.classList.add('aberto')}
   try{if(localStorage.getItem(CHAVE)==='1')return final()}catch(e){}
   var frases=["Sto creando il tuo gestore di Facebook Ads…","Carico i comandi e la base di conoscenza…","Preparo la guida all’installazione…","Sblocco la tua offerta…"];
   var rodando=false;
   function abrir(){
     if(rodando)return;rodando=true;btn.style.display='none';
     cena.classList.add('carregando');st.classList.add('vis');
-    window.scrollTo({top:Math.max(0,topo(cena)-8),behavior:'smooth'});
     var dur=3800,ini=performance.now();
     (function passo(agora){
       var x=Math.min(1,(agora-ini)/dur);
@@ -456,7 +360,7 @@ html.aberto body{padding-bottom:0}
       frase.textContent="Fatto!";
       setTimeout(function(){cena.classList.add('saiu')},500);
       setTimeout(function(){html.classList.add('aberto');guardar();
-        ajustar(true);},1900);
+        var of=document.querySelector('#oferta .offer');if(of)of.scrollIntoView({behavior:'smooth',block:'start'});},1900);
     })(ini);
   }
   document.getElementById('bau').onclick=abrir;btn.onclick=abrir;
