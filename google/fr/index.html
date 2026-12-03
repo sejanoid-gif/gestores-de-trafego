@@ -227,6 +227,15 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 #oferta .offer.revela{animation:bSobe .7s ease both}
 @keyframes bSobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.bau,.bau-cena .raios,.bau-cena .faisca,.bau-cena .arquivo .gira,#oferta .offer.revela{animation:none!important}}
+
+/* baú no topo: o preço aparece logo abaixo dele quando abre */
+.hero .bau-cena{margin-top:0}
+.hero .bau-abrir{margin-top:2px}
+.bau-preco{margin-top:6px;animation:bSobe .7s ease both}
+.bau-preco .was{color:var(--mut)}
+.bau-preco .price{color:var(--cream)}
+.bau-preco .pnote{color:var(--mut);margin-bottom:0}
+.hero .bau-preco + .buy{margin-top:16px}
 </style>
 </head>
 <body>
@@ -234,7 +243,22 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
   <h1>Avec ce fichier, vous transformez Claude en un <em>media buyer professionnel</em> pour Google Ads.</h1>
   <p>Il construit la campagne de zéro avec les chiffres de <b>votre</b> activité, et vous validez chaque étape.</p>
 
-  <a class="buy light fechado" href="#oferta">Je veux mon gestionnaire<small>ouvrez le coffre pour voir l’offre</small></a>
+  <div class="bau-cena" id="bauCena">
+      <div class="raios"></div><div class="brilho"></div><span class="faisca" style="--x:-86px;animation-delay:0.00s"></span><span class="faisca" style="--x:-44px;animation-delay:0.13s"></span><span class="faisca" style="--x:-34px;animation-delay:0.26s"></span><span class="faisca" style="--x:8px;animation-delay:0.39s"></span><span class="faisca" style="--x:18px;animation-delay:0.52s"></span><span class="faisca" style="--x:60px;animation-delay:0.65s"></span><span class="faisca" style="--x:70px;animation-delay:0.78s"></span><span class="faisca" style="--x:-70px;animation-delay:0.91s"></span><span class="faisca" style="--x:-60px;animation-delay:1.04s"></span><span class="faisca" style="--x:-18px;animation-delay:1.17s"></span><span class="faisca" style="--x:-8px;animation-delay:1.30s"></span><span class="faisca" style="--x:34px;animation-delay:1.43s"></span><span class="faisca" style="--x:44px;animation-delay:1.56s"></span><span class="faisca" style="--x:86px;animation-delay:1.69s"></span>
+      <div class="arquivo"><div class="gira">
+        <div class="camada" style="transform:translateZ(3px)"></div><div class="camada" style="transform:translateZ(-3px)"></div>
+        <div class="face frente"><div class="mt"><div>GA</div><div>CL</div></div><b># google-ads</b><div class="l"></div><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div><span class="tag">CLAUDE.md</span></div>
+        <div class="face tras"></div><div class="lado"></div>
+      </div></div>
+      <div class="toque fechado">Touchez le coffre</div>
+      <div class="bau" id="bau" role="button" tabindex="0" aria-label="Ouvrir le coffre">
+        <div class="tampa"><span class="faixa e"></span><span class="faixa d"></span></div>
+        <div class="corpo"><span class="faixa e"></span><span class="faixa d"></span><span class="borda"></span><span class="fecho"><i></i></span></div>
+      </div>
+    </div>
+    <div class="bau-status" id="bauStatus"><p id="bauFrase"></p><div class="carga"><span id="bauCarga"></span></div></div>
+    <button class="bau-abrir fechado" id="bauAbrir">Ouvrir le coffre</button>
+  <div class="bau-preco revela"><div class="was">de <s>US$ 26,50</s> à</div><div class="price"><small>US$</small>17,50</div><div class="pnote">paiement unique · accès à vie</div></div>
   <a class="buy light revela" href="https://pay.hotmart.com/P108615598M?off=0l4hxnj4&amp;checkoutMode=10">Je veux mon gestionnaire à US$ 17,50<small>de US$ 26,50 à US$ 17,50 · paiement unique</small></a>
   <div class="mini">Garantie de 7 jours par Hotmart · paiement unique · accès à vie · fichiers en portugais · prix approximatif en US$</div>
 </header>
@@ -256,22 +280,8 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
   <section class="sec" id="oferta">
     <div class="kick">Ajoutez-le à votre compte</div>
     <h2 class="fechado">Ouvrez le coffre pour débloquer votre gestionnaire.</h2>
+    <a class="buy light fechado" href="#bauCena">Ouvrir le coffre et voir l’offre</a>
     <h2 class="revela">Ce gestionnaire, sur votre compte. Pour toujours.</h2>
-    <div class="bau-cena" id="bauCena">
-      <div class="raios"></div><div class="brilho"></div><span class="faisca" style="--x:-86px;animation-delay:0.00s"></span><span class="faisca" style="--x:-44px;animation-delay:0.13s"></span><span class="faisca" style="--x:-34px;animation-delay:0.26s"></span><span class="faisca" style="--x:8px;animation-delay:0.39s"></span><span class="faisca" style="--x:18px;animation-delay:0.52s"></span><span class="faisca" style="--x:60px;animation-delay:0.65s"></span><span class="faisca" style="--x:70px;animation-delay:0.78s"></span><span class="faisca" style="--x:-70px;animation-delay:0.91s"></span><span class="faisca" style="--x:-60px;animation-delay:1.04s"></span><span class="faisca" style="--x:-18px;animation-delay:1.17s"></span><span class="faisca" style="--x:-8px;animation-delay:1.30s"></span><span class="faisca" style="--x:34px;animation-delay:1.43s"></span><span class="faisca" style="--x:44px;animation-delay:1.56s"></span><span class="faisca" style="--x:86px;animation-delay:1.69s"></span>
-      <div class="arquivo"><div class="gira">
-        <div class="camada" style="transform:translateZ(3px)"></div><div class="camada" style="transform:translateZ(-3px)"></div>
-        <div class="face frente"><div class="mt"><div>GA</div><div>CL</div></div><b># google-ads</b><div class="l"></div><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div><span class="tag">CLAUDE.md</span></div>
-        <div class="face tras"></div><div class="lado"></div>
-      </div></div>
-      <div class="toque fechado">Touchez le coffre</div>
-      <div class="bau" id="bau" role="button" tabindex="0" aria-label="Ouvrir le coffre">
-        <div class="tampa"><span class="faixa e"></span><span class="faixa d"></span></div>
-        <div class="corpo"><span class="faixa e"></span><span class="faixa d"></span><span class="borda"></span><span class="fecho"><i></i></span></div>
-      </div>
-    </div>
-    <div class="bau-status" id="bauStatus"><p id="bauFrase"></p><div class="carga"><span id="bauCarga"></span></div></div>
-    <button class="bau-abrir fechado" id="bauAbrir">Ouvrir le coffre</button>
     <div class="offer revela">
       <div class="tile" aria-hidden="true"><div>GA</div><div>CL</div></div>
       <h3>Google Ads com Claude</h3>
@@ -315,7 +325,7 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 
   <section class="sec" style="text-align:center">
     <h2>Votre gestionnaire de publicité vous attend.</h2>
-    <a class="buy light fechado" href="#oferta">Ouvrir le coffre et voir l’offre</a>
+    <a class="buy light fechado" href="#bauCena">Ouvrir le coffre et voir l’offre</a>
     <a class="buy light revela" href="https://pay.hotmart.com/P108615598M?off=0l4hxnj4&amp;checkoutMode=10">Je veux mon gestionnaire à US$ 17,50</a>
   </section>
 </main>
@@ -328,7 +338,7 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
 
 <div class="stick fechado">
   <div><b>Google Ads com Claude</b><span>Ouvrez le coffre pour voir l’offre</span></div>
-  <a href="#oferta">Ouvrir</a>
+  <a href="#bauCena">Ouvrir</a>
 </div>
 <div class="stick revela">
   <div><b>Google Ads com Claude</b><span>US$ 17,50 · garantie de 7 jours</span></div>
@@ -359,7 +369,7 @@ footer{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:30
       frase.textContent="C’est prêt !";
       setTimeout(function(){cena.classList.add('saiu')},500);
       setTimeout(function(){html.classList.add('aberto');guardar();
-        var of=document.querySelector('#oferta .offer');if(of)of.scrollIntoView({behavior:'smooth',block:'start'});},1900);
+        var of=document.querySelector('.bau-preco');if(of)of.scrollIntoView({behavior:'smooth',block:'center'});},1900);
     })(ini);
   }
   document.getElementById('bau').onclick=abrir;btn.onclick=abrir;
