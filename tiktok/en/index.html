@@ -301,6 +301,17 @@ html.aberto body{padding-bottom:0}
 /* raios sem "parede": o corte fica na borda da tela, não na caixa do baú */
 .hero{overflow-x:clip}
 .hero .bau-cena{overflow-x:visible}
+
+/* responsivo: o tamanho do baú aberto vem da altura da tela (--s, calculado no script) */
+.hero .bau-cena{transition:transform .9s cubic-bezier(.3,.9,.3,1),margin-bottom .9s cubic-bezier(.3,.9,.3,1)}
+.aberto .hero .bau-cena{transform:scale(var(--s,.8));margin-bottom:calc(-380px * (1 - var(--s,.8)))}
+.aperta #oferta .offer .sub{display:none}
+.aperta #oferta .offer h3{font-size:16px}
+.aperta #oferta .offer ul{font-size:11px;line-height:1.25;gap:1px;margin:4px 0}
+.aperta #oferta .offer .was{font-size:12px}
+.aperta #oferta .offer .price{font-size:28px}
+.aperta #oferta .offer .buy{padding:10px}
+.vs div{min-width:0;overflow-wrap:break-word;hyphens:auto}
 </style>
 </head>
 <body>
@@ -411,14 +422,30 @@ html.aberto body{padding-bottom:0}
   var html=document.documentElement, cena=document.getElementById('bauCena'), st=document.getElementById('bauStatus'),
       frase=document.getElementById('bauFrase'), carga=document.getElementById('bauCarga'), btn=document.getElementById('bauAbrir'),
       CHAVE='bau-tiktok';
+  function topo(el){var t=0;while(el){t+=el.offsetTop;el=el.offsetParent}return t}
+  function ajustar(rolar){
+    var sec=document.getElementById('oferta'), g=sec&&sec.querySelector('.guar');if(!g)return;
+    var H=window.innerHeight, s=.8, i;
+    html.classList.remove('aperta');
+    for(i=0;i<2;i++){
+      var mb=parseFloat(getComputedStyle(cena).marginBottom)||0, G=topo(sec)-topo(cena)-380-mb, resto=topo(g)+g.offsetHeight-topo(sec);
+      s=Math.max(.4,Math.min(.8,(H-16-G-resto)/336));
+      if(336*s+G+resto<=H-16||i===1)break;
+      html.classList.add('aperta');
+    }
+    cena.style.setProperty('--s',s.toFixed(3));
+    if(rolar)window.scrollTo({top:topo(cena)+44*s-8,behavior:'smooth'});
+  }
+  window.addEventListener('resize',function(){if(html.classList.contains('aberto'))ajustar(false)});
   function guardar(){try{localStorage.setItem(CHAVE,'1')}catch(e){}}
-  function final(){cena.classList.add('aberta','saiu');html.classList.add('aberto')}
+  function final(){cena.style.transition='none';cena.classList.add('aberta','saiu');html.classList.add('aberto');ajustar(false);void cena.offsetWidth;setTimeout(function(){cena.style.transition=''},50)}
   try{if(localStorage.getItem(CHAVE)==='1')return final()}catch(e){}
   var frases=["Generating your TikTok Ads manager…","Loading the commands and knowledge base…","Preparing the installation guide…","Unlocking your offer…"];
   var rodando=false;
   function abrir(){
     if(rodando)return;rodando=true;btn.style.display='none';
     cena.classList.add('carregando');st.classList.add('vis');
+    window.scrollTo({top:Math.max(0,topo(cena)-8),behavior:'smooth'});
     var dur=3800,ini=performance.now();
     (function passo(agora){
       var x=Math.min(1,(agora-ini)/dur);
@@ -429,7 +456,7 @@ html.aberto body{padding-bottom:0}
       frase.textContent="Done!";
       setTimeout(function(){cena.classList.add('saiu')},500);
       setTimeout(function(){html.classList.add('aberto');guardar();
-        window.scrollTo({top:cena.getBoundingClientRect().top+window.scrollY+6,behavior:'smooth'});},1900);
+        ajustar(true);},1900);
     })(ini);
   }
   document.getElementById('bau').onclick=abrir;btn.onclick=abrir;
