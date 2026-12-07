@@ -36,9 +36,6 @@
   header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .logo{font-weight:700;font-size:30px;letter-spacing:-.5px;text-decoration:none}
   .logo span{background:var(--caramel);padding:0 10px;border:4px solid var(--ink);border-radius:18px 22px 16px 24px;margin-left:2px}
-  .lang{display:flex;gap:6px}
-  .lang button{font:600 15px "Fredoka",sans-serif;background:var(--white);border:3px solid var(--ink);border-radius:14px 16px 13px 17px;padding:5px 10px;cursor:pointer;color:var(--ink)}
-  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 
   /* hero */
   .hero{padding:36px 0 70px}
@@ -173,11 +170,6 @@
 <header>
   <div class="wrap">
     <a class="logo" href="#">anima<span>pet</span></a>
-    <div class="lang" role="group" aria-label="Idioma">
-      <button data-set-lang="pt">PT</button>
-      <button data-set-lang="en">EN</button>
-      <button data-set-lang="es">ES</button>
-    </div>
   </div>
 </header>
 
@@ -468,31 +460,49 @@ const T = {
     foot:"dibujos de mascotas hechos con cariño"}
 };
 
-function pickLang(){
-  const q = new URLSearchParams(location.search).get("lang");
-  if (q && T[q]) return q;
-  const saved = localStorage.getItem("animapet-lang");
-  if (saved && T[saved]) return saved;
-  const nav = (navigator.language || "pt").toLowerCase();
-  if (nav.startsWith("pt")) return "pt";
-  if (nav.startsWith("es")) return "es";
-  return "en";
+// ===== idioma e preço pelo país de quem visita (não há escolha manual) =====
+// Brasil: português e reais. Outros países de língua portuguesa: português e dólar.
+// Países de língua espanhola: espanhol e dólar. Resto do mundo: inglês e dólar.
+const PT_COUNTRIES = ["PT","AO","MZ","CV","GW","ST","TL"];
+const ES_COUNTRIES = ["ES","MX","AR","CO","CL","PE","VE","EC","GT","CU","BO","DO","HN","PY","SV","NI","CR","PA","UY","PR","GQ"];
+const PRICES = { BRL:{sym:"R$",std:"20",exp:"100"}, USD:{sym:"US$",std:"20",exp:"100"} };
+
+function fromCountry(cc){
+  cc = (cc || "").toUpperCase();
+  if (cc === "BR") return {lang:"pt", cur:"BRL"};
+  if (PT_COUNTRIES.includes(cc)) return {lang:"pt", cur:"USD"};
+  if (ES_COUNTRIES.includes(cc)) return {lang:"es", cur:"USD"};
+  return {lang:"en", cur:"USD"};
+}
+function guessFromBrowser(){
+  // palpite rápido enquanto o país não chega (ou se a consulta falhar)
+  const nav = (navigator.language || "").toLowerCase();
+  if (nav === "pt-br" || nav === "pt") return {lang:"pt", cur:"BRL"};
+  if (nav.startsWith("pt")) return {lang:"pt", cur:"USD"};
+  if (nav.startsWith("es")) return {lang:"es", cur:"USD"};
+  return {lang:"en", cur:"USD"};
+}
+async function lookupCountry(){
+  const ask = async (url, read) => {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 2500);
+    try { const r = await fetch(url, {signal:ctl.signal, cache:"no-store"}); return read(await r.text()); }
+    finally { clearTimeout(t); }
+  };
+  try { const cc = await ask("https://www.cloudflare.com/cdn-cgi/trace", t => (t.match(/^loc=([A-Z]{2})$/m) || [])[1]); if (cc) return cc; } catch(e){}
+  try { const cc = await ask("https://get.geojs.io/v1/ip/country.json", t => JSON.parse(t).country); if (cc) return cc; } catch(e){}
+  return null;
 }
 
-function setLang(l){
-  const d = T[l];
+function apply(loc){
+  const d = T[loc.lang], pr = PRICES[loc.cur];
   document.documentElement.lang = d._html;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = d[el.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = d[el.dataset.i18nHtml]; });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", d[el.dataset.i18nAria]); });
-  document.getElementById("amount").innerHTML = `<small>${d._sym}</small>${d._val}`;
-  document.getElementById("amount2").innerHTML = `<small>${d._sym}</small>${d._val2}`;
-  document.querySelectorAll("a.checkout").forEach(a => { a.href = CHECKOUT[d._cur][a.dataset.plan]; });
-  document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setLang === l));
-  localStorage.setItem("animapet-lang", l);
+  document.getElementById("amount").innerHTML = `<small>${pr.sym}</small>${pr.std}`;
+  document.getElementById("amount2").innerHTML = `<small>${pr.sym}</small>${pr.exp}`;
+  document.querySelectorAll("a.checkout").forEach(a => { a.href = CHECKOUT[loc.cur][a.dataset.plan]; });
 }
-
-document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
 
 // ===== baú que revela o preço =====
 const chest = document.getElementById("chest");
@@ -532,7 +542,13 @@ function openChest(){
   }, reduce ? 0 : 1300);
 }
 chest.addEventListener("click", openChest);
-setLang(pickLang());
+// ?pais=US (ou outro código) só para testar como a página aparece em outro país
+const testCC = new URLSearchParams(location.search).get("pais");
+if (testCC) apply(fromCountry(testCC));
+else {
+  apply(guessFromBrowser());
+  lookupCountry().then(cc => { if (cc) apply(fromCountry(cc)); });
+}
 
 // troca o bicho do topo a cada visita
 const pets = ["gato-tigrado-miando","cachorro-bandana-floral","chihuahua-caramelo","gatos-linguas-de-fora","gato-carrancudo","cachorro-creme","gato-siames","cachorro-de-capuz"];
