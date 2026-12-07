@@ -151,6 +151,9 @@
   details[open] summary::after{content:"–"}
   details p{margin-top:10px}
 
+  .ig a,.offer li a,footer a{font-weight:700;color:var(--ink);text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:3px}
+  .ig{background:#FDEBC4;border:3px solid var(--ink);border-radius:16px 20px 15px 21px;padding:8px 12px 8px 44px!important}
+  .reels li.ig::before{left:10px;top:10px}
   footer{padding:50px 0 60px;text-align:center;font-size:15px;opacity:.7}
 
   @media (max-width:860px){
@@ -299,6 +302,7 @@
           <li data-i18n="get2">Arquivo vertical 1080 × 1920, pronto para stories e reels</li>
           <li data-i18n="get3">Versão grande do desenho, para imprimir ou usar como quiser</li>
           <li data-i18n="get4">Traço animapet: linha grossa, cor chapada e olhos esbugalhados</li>
+          <li class="ig" data-i18n-html="get5">Bônus: seu pet aparece num story do <a href="https://www.instagram.com/animaseupet/" target="_blank" rel="noopener">@animaseupet</a></li>
         </ul>
       </div>
     </div>
@@ -343,6 +347,7 @@
           <li data-i18n="inc1">Desenho exclusivo do seu bicho</li>
           <li data-i18n="inc2">Arquivo para stories e reels</li>
           <li data-i18n="inc3">Arquivo grande em alta resolução</li>
+          <li data-i18n-html="inc5">Story no <a href="https://www.instagram.com/animaseupet/" target="_blank" rel="noopener">@animaseupet</a></li>
         </ul>
         <a class="btn checkout" data-plan="std" href="#" data-i18n="cta_buy">Comprar agora</a>
       </div>
@@ -355,6 +360,7 @@
           <li data-i18n="inc1">Desenho exclusivo do seu bicho</li>
           <li data-i18n="inc2">Arquivo para stories e reels</li>
           <li data-i18n="inc3">Arquivo grande em alta resolução</li>
+          <li data-i18n-html="inc5">Story no <a href="https://www.instagram.com/animaseupet/" target="_blank" rel="noopener">@animaseupet</a></li>
           <li data-i18n="inc4"><b>Entrega em até 48 horas</b></li>
         </ul>
         <a class="btn checkout" data-plan="exp" href="#" data-i18n="cta_buy2">Quero em 48 horas</a>
@@ -371,6 +377,7 @@
         <details class="blob"><summary data-i18n="q1">Que tipo de foto eu mando?</summary><p data-i18n="a1">Uma foto nítida e bem iluminada, mostrando o rosto e, se der, o corpo inteiro. A pose da foto vira a pose do desenho.</p></details>
         <details class="blob"><summary data-i18n="q2">Desenha qualquer bicho?</summary><p data-i18n="a2">Sim: cachorro, gato, coelho, hamster e o que mais aparecer. Cada compra vale um desenho.</p></details>
         <details class="blob"><summary data-i18n="q3">Dá para pôr dois pets no mesmo desenho?</summary><p data-i18n="a3">Dá. Fale com a gente antes de comprar para combinar.</p></details>
+        <details class="blob"><summary data-i18n="q5">Como funciona o story no Instagram?</summary><p data-i18n="a5"></p></details>
         <details class="blob"><summary data-i18n="q4">Como eu recebo?</summary><p data-i18n="a4">Por e-mail, em arquivo PNG: um vertical para stories e reels e um grande para imprimir.</p></details>
       </div>
     </div>
@@ -378,7 +385,7 @@
 </main>
 
 <footer>
-  <p>animapet · <span data-i18n="foot">desenhos de bicho feitos com carinho</span></p>
+  <p>animapet · <span data-i18n="foot">desenhos de bicho feitos com carinho</span> · <a href="https://www.instagram.com/animaseupet/" target="_blank" rel="noopener">@animaseupet</a></p>
 </footer>
 
 <script>
@@ -413,7 +420,7 @@ const T = {
     q2:"Desenha qualquer bicho?",a2:"Sim: cachorro, gato, coelho, hamster e o que mais aparecer. Cada compra vale um desenho.",
     q3:"Dá para pôr dois pets no mesmo desenho?",a3:"Dá. Fale com a gente antes de comprar para combinar.",
     q4:"Como eu recebo?",a4:"Por e-mail, em arquivo PNG: um vertical para stories e reels e um grande para imprimir.",
-    foot:"desenhos de bicho feitos com carinho"},
+    foot:"desenhos de bicho feitos com carinho",get5:"Bônus: seu pet aparece num story do <a href=\"https://www.instagram.com/animaseupet/\" target=\"_blank\" rel=\"noopener\">@animaseupet</a>",inc5:"Story no <a href=\"https://www.instagram.com/animaseupet/\" target=\"_blank\" rel=\"noopener\">@animaseupet</a>",q5:"Como funciona o story no Instagram?",a5:"Todo desenho comprado ganha um story no perfil @animaseupet, mostrando seu pet antes e depois. Se quiser, mande seu @ junto com a foto que a gente te marca."},
   en:{_cur:"USD",_sym:"US$",_val:"20",_val2:"100",_html:"en",
     hero_title:'Your pet, turned into a <mark>drawing</mark>.',
     hero_lead:"Send us a photo of your pet and get a cute drawing back: thick lines, googly eyes, ready to post.",
@@ -435,7 +442,7 @@ const T = {
     q2:"Do you draw any animal?",a2:"Yes: dogs, cats, bunnies, hamsters and whoever else shows up. Each purchase is one drawing.",
     q3:"Can I have two pets in one drawing?",a3:"Yes. Get in touch before buying so we can sort it out.",
     q4:"How do I receive it?",a4:"By email, as PNG files: a vertical one for stories and reels and a large one for printing.",
-    foot:"pet drawings made with love"},
+    foot:"pet drawings made with love",get5:"Bonus: your pet gets featured in a story on <a href=\"https://www.instagram.com/animaseupet/\" target=\"_blank\" rel=\"noopener\">@animaseupet</a>",inc5:"Story on <a href=\"https://www.instagram.com/animaseupet/\" target=\"_blank\" rel=\"noopener\">@animaseupet</a>",q5:"How does the Instagram story work?",a5:"Every drawing you buy gets a story on the @animaseupet profile, showing your pet before and after. Send your @ along with the photo and we will tag you."},
   es:{_cur:"USD",_sym:"US$",_val:"20",_val2:"100",_html:"es",
     hero_title:'Tu mascota hecha <mark>dibujo</mark>.',
     hero_lead:"Envíanos una foto de tu mascota y recibe un dibujo tierno, de trazo grueso y ojos saltones, listo para publicar.",
@@ -457,7 +464,7 @@ const T = {
     q2:"¿Dibujan cualquier animal?",a2:"Sí: perros, gatos, conejos, hámsters y quien aparezca. Cada compra es un dibujo.",
     q3:"¿Puedo poner dos mascotas en el mismo dibujo?",a3:"Sí. Escríbenos antes de comprar para coordinarlo.",
     q4:"¿Cómo lo recibo?",a4:"Por correo, en archivos PNG: uno vertical para stories y reels y uno grande para imprimir.",
-    foot:"dibujos de mascotas hechos con cariño"}
+    foot:"dibujos de mascotas hechos con cariño",get5:"Bono: tu mascota aparece en un story de <a href=\"https://www.instagram.com/animaseupet/\" target=\"_blank\" rel=\"noopener\">@animaseupet</a>",inc5:"Story en <a href=\"https://www.instagram.com/animaseupet/\" target=\"_blank\" rel=\"noopener\">@animaseupet</a>",q5:"¿Cómo funciona el story en Instagram?",a5:"Cada dibujo comprado gana un story en el perfil @animaseupet, mostrando a tu mascota antes y después. Envía tu @ junto con la foto y te etiquetamos."}
 };
 
 // ===== idioma e preço pelo país de quem visita (não há escolha manual) =====
