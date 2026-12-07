@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>animapet: o desenho do seu pet</title>
+<meta name="description" content="Mande uma foto do seu bicho e receba um desenho fofo, feito no traço animapet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E0708; --paper:#FCFAFD; --white:#FDFBFC;
+    --caramel:#D79B65; --caramel2:#E0B282; --cream:#FBF2E9;
+    --blue:#4479BE; --yellow:#F7BF39; --pink:#E1707A; --pinklt:#FAD6D0;
+    --orange:#CF7E41; --salmon:#F5A278; --line:5px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Fredoka",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.5}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* traço de mão: borda grossa e cantos levemente diferentes */
+  .blob{border:var(--line) solid var(--ink);border-radius:28px 34px 30px 36px / 34px 28px 36px 30px}
+  .btn{display:inline-block;font:600 21px/1 "Fredoka",sans-serif;text-decoration:none;color:var(--ink);
+       background:var(--yellow);padding:18px 30px;border:var(--line) solid var(--ink);
+       border-radius:40px 46px 42px 48px;box-shadow:0 6px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
+  .btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--ink)}
+  .btn:active{transform:translateY(6px);box-shadow:0 0 0 var(--ink)}
+
+  /* topo */
+  header{padding:18px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-weight:700;font-size:30px;letter-spacing:-.5px;text-decoration:none}
+  .logo span{background:var(--caramel);padding:0 10px;border:4px solid var(--ink);border-radius:18px 22px 16px 24px;margin-left:2px}
+  .lang{display:flex;gap:6px}
+  .lang button{font:600 15px "Fredoka",sans-serif;background:var(--white);border:3px solid var(--ink);border-radius:14px 16px 13px 17px;padding:5px 10px;cursor:pointer;color:var(--ink)}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+  /* hero */
+  .hero{padding:36px 0 70px}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:700;letter-spacing:-1.5px}
+  .hero h1 mark{background:none;color:inherit;position:relative;white-space:nowrap}
+  .hero h1 mark::after{content:"";position:absolute;left:-4px;right:-4px;bottom:4px;height:.32em;background:var(--pink);z-index:-1;border-radius:10px 14px 9px 16px}
+  .hero p.lead{font-size:21px;margin:22px 0 30px;max-width:30em}
+  .hero .stage{position:relative;aspect-ratio:1/1;background:var(--cream)}
+  .hero .stage img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain}
+  .tag{position:absolute;white-space:nowrap;font-weight:600;font-size:16px;background:var(--white);border:4px solid var(--ink);padding:6px 14px;border-radius:16px 20px 15px 21px}
+  .tag.t1{top:-18px;left:18px;transform:rotate(-5deg);background:var(--yellow)}
+  .tag.t2{bottom:-16px;right:20px;transform:rotate(4deg);background:var(--pinklt)}
+  .hero .price-hint{margin-top:16px;font-size:16px;opacity:.75}
+
+  section{padding:70px 0}
+  h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;letter-spacing:-1px;line-height:1.08;margin-bottom:34px;text-align:center}
+
+  /* como funciona */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .step{padding:28px 24px;background:var(--white)}
+  .step:nth-child(1){background:var(--cream)}
+  .step:nth-child(2){background:#DCE7F6}
+  .step:nth-child(3){background:#FDEBC4}
+  .step .n{width:54px;height:54px;display:grid;place-items:center;font-weight:700;font-size:26px;background:var(--white);border:var(--line) solid var(--ink);border-radius:50% 46% 52% 48%;margin-bottom:16px}
+  .step h3{font-size:24px;margin-bottom:8px}
+
+  /* galeria */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .card{background:var(--white);padding:18px 14px 14px;text-align:center}
+  .card .pic{aspect-ratio:1/1;display:grid;place-items:center}
+  .card img{max-height:100%;width:auto;object-fit:contain}
+  .card p{font-weight:600;font-size:17px;margin-top:10px}
+  .card:nth-child(odd){transform:rotate(-1.5deg)}
+  .card:nth-child(even){transform:rotate(1.5deg)}
+
+  /* reels */
+  .reels .wrap{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+  .phone{width:250px;aspect-ratio:9/16;background:var(--paper);border:8px solid var(--ink);border-radius:38px 42px 36px 44px;display:grid;place-items:center;position:relative;box-shadow:12px 12px 0 var(--caramel)}
+  .phone img{width:34%}
+  .phone::before{content:"";position:absolute;top:12px;width:64px;height:10px;border-radius:8px;background:var(--ink)}
+  .reels h2{text-align:left;margin-bottom:18px}
+  .reels ul{list-style:none;display:grid;gap:12px}
+  .reels li{padding-left:40px;position:relative;font-size:19px}
+  .reels li::before{content:"";position:absolute;left:0;top:4px;width:24px;height:24px;background:var(--yellow);border:4px solid var(--ink);border-radius:50% 44% 52% 46%}
+
+  /* preço */
+  .offers{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1000px;margin:0 auto;align-items:start}
+  .offer{background:var(--white);padding:40px 34px;text-align:center;position:relative;box-shadow:14px 14px 0 var(--pink)}
+  .offer .badge{position:absolute;top:-22px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--yellow);border:4px solid var(--ink);border-radius:16px 20px 15px 21px;padding:6px 18px;font-weight:600;white-space:nowrap}
+  .offer .amount{font-size:72px;font-weight:700;letter-spacing:-2px;line-height:1;margin:14px 0 4px}
+  .offer .amount small{font-size:30px;vertical-align:top;margin-right:4px}
+  .offer .sub{opacity:.75;margin-bottom:22px}
+  .offer ul{list-style:none;text-align:left;margin:0 auto 28px;max-width:380px;display:grid;gap:10px}
+  .offer li::before{content:"✔";font-weight:700;margin-right:10px}
+  .offer .fine{font-size:14px;opacity:.65;margin-top:18px}
+
+  /* faq */
+  .offer.fast{box-shadow:14px 14px 0 var(--blue)}
+  .offer.fast .badge{background:var(--pinklt)}
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:14px}
+  details{background:var(--white);padding:18px 22px}
+  details[open]{background:var(--cream)}
+  summary{font-weight:600;font-size:20px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:28px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px}
+
+  footer{padding:50px 0 60px;text-align:center;font-size:15px;opacity:.7}
+
+  @media (max-width:860px){
+    .hero .wrap,.reels .wrap{grid-template-columns:1fr}
+    .hero .stage{width:100%;max-width:420px;margin:0 auto}
+    .steps{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .offers{grid-template-columns:1fr;gap:56px}
+    .reels .wrap{justify-items:center}
+    .reels h2{text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">anima<span>pet</span></a>
+    <div class="lang" role="group" aria-label="Idioma">
+      <button data-set-lang="pt">PT</button>
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 data-i18n-html="hero_title">Seu pet virou <mark>desenho</mark>.</h1>
+        <p class="lead" data-i18n="hero_lead">Mande uma foto do seu bicho e receba um desenho fofo, de traço grosso e olhos esbugalhados, pronto para postar.</p>
+        <a class="btn" href="#preco" data-i18n="cta">Quero o desenho do meu pet</a>
+        <p class="price-hint" data-i18n="hero_price">Pagamento único de R$ 20</p>
+      </div>
+      <div class="stage blob">
+        <span class="tag t1" data-i18n="tag1">feito a partir da sua foto</span>
+        <img src="img/terrier-preto-e-caramelo.png" alt="" id="hero-pet">
+        <span class="tag t2" data-i18n="tag2">pronto pro reels</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <h2 data-i18n="how_title">Como funciona</h2>
+      <div class="steps">
+        <div class="step blob"><div class="n">1</div><h3 data-i18n="s1_t">Você compra</h3><p data-i18n="s1_p">Pagamento seguro pela Hotmart. Depois da compra, você recebe as instruções por e-mail.</p></div>
+        <div class="step blob"><div class="n">2</div><h3 data-i18n="s2_t">Manda a foto</h3><p data-i18n="s2_p">Uma foto nítida do seu pet, de corpo inteiro se der. Conte uma mania ou detalhe dele: a gente exagera de propósito.</p></div>
+        <div class="step blob"><div class="n">3</div><h3 data-i18n="s3_t">Recebe o desenho</h3><p data-i18n="s3_p">Você recebe o desenho do seu bicho no estilo animapet, em alta resolução e no formato vertical para stories e reels.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="wrap">
+      <h2 data-i18n="gal_title">Alguns bichos que já viraram desenho</h2>
+      <div class="gallery">
+        <div class="card blob"><div class="pic"><img src="img/terrier-preto-e-caramelo.png" alt="Terrier preto e caramelo desenhado"></div><p data-i18n="pet1">Terrier</p></div>
+        <div class="card blob"><div class="pic"><img src="img/beagle-tricolor.png" alt="Beagle tricolor desenhado"></div><p data-i18n="pet2">Beagle</p></div>
+        <div class="card blob"><div class="pic"><img src="img/coelho-lop-caramelo.png" alt="Coelho caramelo desenhado"></div><p data-i18n="pet3">Coelho</p></div>
+        <div class="card blob"><div class="pic"><img src="img/gatinhos-cinza-e-marrom.png" alt="Dois gatinhos desenhados"></div><p data-i18n="pet4">Gatinhos</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reels">
+    <div class="wrap">
+      <div class="phone"><img src="img/beagle-tricolor.png" alt=""></div>
+      <div>
+        <h2 data-i18n="get_title">O que você recebe</h2>
+        <ul>
+          <li data-i18n="get1">Desenho do seu pet feito a partir da sua foto</li>
+          <li data-i18n="get2">Arquivo vertical 1080 × 1920, pronto para stories e reels</li>
+          <li data-i18n="get3">Versão grande do desenho, para imprimir ou usar como quiser</li>
+          <li data-i18n="get4">Traço animapet: linha grossa, cor chapada e olhos esbugalhados</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="preco">
+    <div class="wrap">
+      <div class="offers">
+      <div class="offer blob">
+        <span class="badge" data-i18n="badge">1 pet, 1 desenho</span>
+        <h2 style="margin-bottom:0;font-size:34px" data-i18n="price_title">Desenho do seu pet</h2>
+        <div class="amount" id="amount"><small>R$</small>20</div>
+        <p class="sub" data-i18n="price_sub">pagamento único</p>
+        <ul>
+          <li data-i18n="inc1">Desenho exclusivo do seu bicho</li>
+          <li data-i18n="inc2">Arquivo para stories e reels</li>
+          <li data-i18n="inc3">Arquivo grande em alta resolução</li>
+        </ul>
+        <a class="btn checkout" data-plan="std" href="#" data-i18n="cta_buy">Comprar agora</a>
+      </div>
+      <div class="offer fast blob">
+        <span class="badge" data-i18n="badge2">entrega em até 48 horas</span>
+        <h2 style="margin-bottom:0;font-size:34px" data-i18n="price_title2">Desenho expresso</h2>
+        <div class="amount" id="amount2"><small>R$</small>100</div>
+        <p class="sub" data-i18n="price_sub">pagamento único</p>
+        <ul>
+          <li data-i18n="inc1">Desenho exclusivo do seu bicho</li>
+          <li data-i18n="inc2">Arquivo para stories e reels</li>
+          <li data-i18n="inc3">Arquivo grande em alta resolução</li>
+          <li data-i18n="inc4"><b>Entrega em até 48 horas</b></li>
+        </ul>
+        <a class="btn checkout" data-plan="exp" href="#" data-i18n="cta_buy2">Quero em 48 horas</a>
+      </div>
+      </div>
+      <p class="fine" style="text-align:center;margin-top:34px;font-size:15px;opacity:.65" data-i18n="fine">Pagamento processado pela Hotmart. Garantia de 7 dias.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 data-i18n="faq_title">Perguntas</h2>
+      <div class="faq">
+        <details class="blob"><summary data-i18n="q1">Que tipo de foto eu mando?</summary><p data-i18n="a1">Uma foto nítida e bem iluminada, mostrando o rosto e, se der, o corpo inteiro. A pose da foto vira a pose do desenho.</p></details>
+        <details class="blob"><summary data-i18n="q2">Desenha qualquer bicho?</summary><p data-i18n="a2">Sim: cachorro, gato, coelho, hamster e o que mais aparecer. Cada compra vale um desenho.</p></details>
+        <details class="blob"><summary data-i18n="q3">Dá para pôr dois pets no mesmo desenho?</summary><p data-i18n="a3">Dá. Fale com a gente antes de comprar para combinar.</p></details>
+        <details class="blob"><summary data-i18n="q4">Como eu recebo?</summary><p data-i18n="a4">Por e-mail, em arquivo PNG: um vertical para stories e reels e um grande para imprimir.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>animapet · <span data-i18n="foot">desenhos de bicho feitos com carinho</span></p>
+</footer>
+
+<script>
+// ===== Links de checkout da Hotmart =====
+// BRL: oferta de R$ 20 (Brasil / português)
+// USD: ofertas em dólar (demais idiomas e países)
+const PAY = "https://pay.hotmart.com/G108840748O?off=";
+const CHECKOUT = {
+  BRL: { std: PAY + "k2cu9hq2", exp: PAY + "bwvwia2d" },  // R$ 20 e R$ 100 (48h)
+  USD: { std: PAY + "c5h91rwn", exp: PAY + "7qo9u554" }   // US$ 20 e US$ 100 (48h)
+};
+
+const T = {
+  pt:{_cur:"BRL",_sym:"R$",_val:"20",_val2:"100",_html:"pt-BR",
+    hero_title:'Seu pet virou <mark>desenho</mark>.',
+    hero_lead:"Mande uma foto do seu bicho e receba um desenho fofo, de traço grosso e olhos esbugalhados, pronto para postar.",
+    cta:"Quero o desenho do meu pet",hero_price:"A partir de R$ 20, pagamento único",
+    tag1:"feito a partir da sua foto",tag2:"pronto pro reels",
+    how_title:"Como funciona",
+    s1_t:"Você compra",s1_p:"Pagamento seguro pela Hotmart. Depois da compra, você recebe as instruções por e-mail.",
+    s2_t:"Manda a foto",s2_p:"Uma foto nítida do seu pet, de corpo inteiro se der. Conte uma mania ou detalhe dele: a gente exagera de propósito.",
+    s3_t:"Recebe o desenho",s3_p:"Você recebe o desenho do seu bicho no estilo animapet, em alta resolução e no formato vertical para stories e reels.",
+    gal_title:"Alguns bichos que já viraram desenho",pet1:"Terrier",pet2:"Beagle",pet3:"Coelho",pet4:"Gatinhos",
+    get_title:"O que você recebe",
+    get1:"Desenho do seu pet feito a partir da sua foto",get2:"Arquivo vertical 1080 × 1920, pronto para stories e reels",
+    get3:"Versão grande do desenho, para imprimir ou usar como quiser",get4:"Traço animapet: linha grossa, cor chapada e olhos esbugalhados",
+    badge:"1 pet, 1 desenho",price_title:"Desenho do seu pet",price_sub:"pagamento único",badge2:"entrega em até 48 horas",price_title2:"Desenho expresso",inc4:"Entrega em até 48 horas",cta_buy2:"Quero em 48 horas",
+    inc1:"Desenho exclusivo do seu bicho",inc2:"Arquivo para stories e reels",inc3:"Arquivo grande em alta resolução",
+    cta_buy:"Comprar agora",fine:"Pagamento processado pela Hotmart. Garantia de 7 dias.",
+    faq_title:"Perguntas",
+    q1:"Que tipo de foto eu mando?",a1:"Uma foto nítida e bem iluminada, mostrando o rosto e, se der, o corpo inteiro. A pose da foto vira a pose do desenho.",
+    q2:"Desenha qualquer bicho?",a2:"Sim: cachorro, gato, coelho, hamster e o que mais aparecer. Cada compra vale um desenho.",
+    q3:"Dá para pôr dois pets no mesmo desenho?",a3:"Dá. Fale com a gente antes de comprar para combinar.",
+    q4:"Como eu recebo?",a4:"Por e-mail, em arquivo PNG: um vertical para stories e reels e um grande para imprimir.",
+    foot:"desenhos de bicho feitos com carinho"},
+  en:{_cur:"USD",_sym:"US$",_val:"20",_val2:"100",_html:"en",
+    hero_title:'Your pet, turned into a <mark>drawing</mark>.',
+    hero_lead:"Send us a photo of your pet and get a cute drawing back: thick lines, googly eyes, ready to post.",
+    cta:"I want my pet's drawing",hero_price:"From US$ 20, one-time payment",
+    tag1:"made from your photo",tag2:"ready for reels",
+    how_title:"How it works",
+    s1_t:"You order",s1_p:"Secure checkout through Hotmart. After your purchase, you get the instructions by email.",
+    s2_t:"Send the photo",s2_p:"A clear photo of your pet, full body if you can. Tell us a quirk or detail: we exaggerate it on purpose.",
+    s3_t:"Get your drawing",s3_p:"You receive your pet's drawing in the animapet style, in high resolution and in vertical format for stories and reels.",
+    gal_title:"Some pets who became drawings",pet1:"Terrier",pet2:"Beagle",pet3:"Bunny",pet4:"Kittens",
+    get_title:"What you get",
+    get1:"A drawing of your pet, made from your photo",get2:"Vertical 1080 × 1920 file, ready for stories and reels",
+    get3:"A large version of the drawing, to print or use however you like",get4:"The animapet look: thick lines, flat colors and googly eyes",
+    badge:"1 pet, 1 drawing",price_title:"Your pet's drawing",price_sub:"one-time payment",badge2:"delivered within 48 hours",price_title2:"Express drawing",inc4:"Delivered within 48 hours",cta_buy2:"I want it in 48 hours",
+    inc1:"A one-of-a-kind drawing of your pet",inc2:"File for stories and reels",inc3:"Large high-resolution file",
+    cta_buy:"Buy now",fine:"Payment processed by Hotmart. 7-day guarantee.",
+    faq_title:"Questions",
+    q1:"What kind of photo should I send?",a1:"A clear, well-lit photo showing the face and, if possible, the whole body. The pose in the photo becomes the pose in the drawing.",
+    q2:"Do you draw any animal?",a2:"Yes: dogs, cats, bunnies, hamsters and whoever else shows up. Each purchase is one drawing.",
+    q3:"Can I have two pets in one drawing?",a3:"Yes. Get in touch before buying so we can sort it out.",
+    q4:"How do I receive it?",a4:"By email, as PNG files: a vertical one for stories and reels and a large one for printing.",
+    foot:"pet drawings made with love"},
+  es:{_cur:"USD",_sym:"US$",_val:"20",_val2:"100",_html:"es",
+    hero_title:'Tu mascota hecha <mark>dibujo</mark>.',
+    hero_lead:"Envíanos una foto de tu mascota y recibe un dibujo tierno, de trazo grueso y ojos saltones, listo para publicar.",
+    cta:"Quiero el dibujo de mi mascota",hero_price:"Desde US$ 20, pago único",
+    tag1:"hecho a partir de tu foto",tag2:"listo para reels",
+    how_title:"Cómo funciona",
+    s1_t:"Compras",s1_p:"Pago seguro con Hotmart. Después de la compra, recibes las instrucciones por correo.",
+    s2_t:"Envías la foto",s2_p:"Una foto nítida de tu mascota, de cuerpo entero si puedes. Cuéntanos una manía o detalle: lo exageramos a propósito.",
+    s3_t:"Recibes el dibujo",s3_p:"Recibes el dibujo de tu mascota en el estilo animapet, en alta resolución y en formato vertical para stories y reels.",
+    gal_title:"Algunas mascotas que ya son dibujo",pet1:"Terrier",pet2:"Beagle",pet3:"Conejo",pet4:"Gatitos",
+    get_title:"Lo que recibes",
+    get1:"Dibujo de tu mascota hecho a partir de tu foto",get2:"Archivo vertical 1080 × 1920, listo para stories y reels",
+    get3:"Versión grande del dibujo, para imprimir o usar como quieras",get4:"El trazo animapet: línea gruesa, color plano y ojos saltones",
+    badge:"1 mascota, 1 dibujo",price_title:"El dibujo de tu mascota",price_sub:"pago único",badge2:"entrega en hasta 48 horas",price_title2:"Dibujo exprés",inc4:"Entrega en hasta 48 horas",cta_buy2:"Lo quiero en 48 horas",
+    inc1:"Dibujo exclusivo de tu mascota",inc2:"Archivo para stories y reels",inc3:"Archivo grande en alta resolución",
+    cta_buy:"Comprar ahora",fine:"Pago procesado por Hotmart. Garantía de 7 días.",
+    faq_title:"Preguntas",
+    q1:"¿Qué tipo de foto envío?",a1:"Una foto nítida y bien iluminada, que muestre la cara y, si se puede, el cuerpo entero. La pose de la foto se vuelve la pose del dibujo.",
+    q2:"¿Dibujan cualquier animal?",a2:"Sí: perros, gatos, conejos, hámsters y quien aparezca. Cada compra es un dibujo.",
+    q3:"¿Puedo poner dos mascotas en el mismo dibujo?",a3:"Sí. Escríbenos antes de comprar para coordinarlo.",
+    q4:"¿Cómo lo recibo?",a4:"Por correo, en archivos PNG: uno vertical para stories y reels y uno grande para imprimir.",
+    foot:"dibujos de mascotas hechos con cariño"}
+};
+
+function pickLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && T[q]) return q;
+  const saved = localStorage.getItem("animapet-lang");
+  if (saved && T[saved]) return saved;
+  const nav = (navigator.language || "pt").toLowerCase();
+  if (nav.startsWith("pt")) return "pt";
+  if (nav.startsWith("es")) return "es";
+  return "en";
+}
+
+function setLang(l){
+  const d = T[l];
+  document.documentElement.lang = d._html;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = d[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = d[el.dataset.i18nHtml]; });
+  document.getElementById("amount").innerHTML = `<small>${d._sym}</small>${d._val}`;
+  document.getElementById("amount2").innerHTML = `<small>${d._sym}</small>${d._val2}`;
+  document.querySelectorAll("a.checkout").forEach(a => { a.href = CHECKOUT[d._cur][a.dataset.plan]; });
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setLang === l));
+  localStorage.setItem("animapet-lang", l);
+}
+
+document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+setLang(pickLang());
+
+// troca o bicho do topo a cada visita
+const pets = ["terrier-preto-e-caramelo","beagle-tricolor","coelho-lop-caramelo","gatinhos-cinza-e-marrom"];
+document.getElementById("hero-pet").src = "img/" + pets[Math.floor(Math.random()*pets.length)] + ".png";
+</script>
+</body>
+</html>
