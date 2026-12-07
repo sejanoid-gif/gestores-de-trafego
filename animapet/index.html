@@ -66,10 +66,10 @@
   .step h3{font-size:24px;margin-bottom:8px}
 
   /* galeria */
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px}
   .card{background:var(--white);padding:18px 14px 14px;text-align:center}
-  .card .pic{aspect-ratio:1/1;display:grid;place-items:center}
-  .card img{max-height:100%;width:auto;object-fit:contain}
+  .card .pic{aspect-ratio:1/1;position:relative}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .card p{font-weight:600;font-size:17px;margin-top:10px}
   .card:nth-child(odd){transform:rotate(-1.5deg)}
   .card:nth-child(even){transform:rotate(1.5deg)}
@@ -145,7 +145,7 @@
       </div>
       <div class="stage blob">
         <span class="tag t1" data-i18n="tag1">feito a partir da sua foto</span>
-        <img src="img/terrier-preto-e-caramelo.png" alt="" id="hero-pet">
+        <img src="img/gato-tigrado-miando.png" alt="" id="hero-pet">
         <span class="tag t2" data-i18n="tag2">pronto pro reels</span>
       </div>
     </div>
@@ -166,17 +166,25 @@
     <div class="wrap">
       <h2 data-i18n="gal_title">Alguns bichos que já viraram desenho</h2>
       <div class="gallery">
-        <div class="card blob"><div class="pic"><img src="img/terrier-preto-e-caramelo.png" alt="Terrier preto e caramelo desenhado"></div><p data-i18n="pet1">Terrier</p></div>
-        <div class="card blob"><div class="pic"><img src="img/beagle-tricolor.png" alt="Beagle tricolor desenhado"></div><p data-i18n="pet2">Beagle</p></div>
-        <div class="card blob"><div class="pic"><img src="img/coelho-lop-caramelo.png" alt="Coelho caramelo desenhado"></div><p data-i18n="pet3">Coelho</p></div>
-        <div class="card blob"><div class="pic"><img src="img/gatinhos-cinza-e-marrom.png" alt="Dois gatinhos desenhados"></div><p data-i18n="pet4">Gatinhos</p></div>
+        <div class="card blob"><div class="pic"><img src="img/gato-tigrado-miando.png" alt="Gato tigrado desenhado" loading="lazy"></div><p data-i18n="pet1">Gato tigrado</p></div>
+        <div class="card blob"><div class="pic"><img src="img/cachorro-bandana-floral.png" alt="Cachorro de bandana desenhado" loading="lazy"></div><p data-i18n="pet2">Cachorro de bandana</p></div>
+        <div class="card blob"><div class="pic"><img src="img/gato-siames.png" alt="Siamês desenhado" loading="lazy"></div><p data-i18n="pet3">Siamês</p></div>
+        <div class="card blob"><div class="pic"><img src="img/chihuahua-caramelo.png" alt="Chihuahua desenhado" loading="lazy"></div><p data-i18n="pet4">Chihuahua</p></div>
+        <div class="card blob"><div class="pic"><img src="img/gatos-linguas-de-fora.png" alt="Dupla de gatos desenhado" loading="lazy"></div><p data-i18n="pet5">Dupla de gatos</p></div>
+        <div class="card blob"><div class="pic"><img src="img/cachorro-de-capuz.png" alt="Cachorro de capuz desenhado" loading="lazy"></div><p data-i18n="pet6">Cachorro de capuz</p></div>
+        <div class="card blob"><div class="pic"><img src="img/gato-carrancudo.png" alt="Gato carrancudo desenhado" loading="lazy"></div><p data-i18n="pet7">Gato carrancudo</p></div>
+        <div class="card blob"><div class="pic"><img src="img/cachorro-creme.png" alt="Cachorro creme desenhado" loading="lazy"></div><p data-i18n="pet8">Cachorro creme</p></div>
+        <div class="card blob"><div class="pic"><img src="img/gato-sphynx.png" alt="Sphynx desenhado" loading="lazy"></div><p data-i18n="pet9">Sphynx</p></div>
+        <div class="card blob"><div class="pic"><img src="img/cachorro-branco.png" alt="Cachorro branco desenhado" loading="lazy"></div><p data-i18n="pet10">Cachorro branco</p></div>
+        <div class="card blob"><div class="pic"><img src="img/gato-branco-pata-levantada.png" alt="Gatinho de pata erguida desenhado" loading="lazy"></div><p data-i18n="pet11">Gatinho de pata erguida</p></div>
+        <div class="card blob"><div class="pic"><img src="img/gato-tigrado-close.png" alt="Gato bochechudo desenhado" loading="lazy"></div><p data-i18n="pet12">Gato bochechudo</p></div>
       </div>
     </div>
   </section>
 
   <section class="reels">
     <div class="wrap">
-      <div class="phone"><img src="img/beagle-tricolor.png" alt=""></div>
+      <div class="phone"><img src="img/cachorro-bandana-floral.png" alt=""></div>
       <div>
         <h2 data-i18n="get_title">O que você recebe</h2>
         <ul>
@@ -259,7 +267,7 @@ const T = {
     s1_t:"Você compra",s1_p:"Pagamento seguro pela Hotmart. Depois da compra, você recebe as instruções por e-mail.",
     s2_t:"Manda a foto",s2_p:"Uma foto nítida do seu pet, de corpo inteiro se der. Conte uma mania ou detalhe dele: a gente exagera de propósito.",
     s3_t:"Recebe o desenho",s3_p:"Você recebe o desenho do seu bicho no estilo animapet, em alta resolução e no formato vertical para stories e reels.",
-    gal_title:"Alguns bichos que já viraram desenho",pet1:"Terrier",pet2:"Beagle",pet3:"Coelho",pet4:"Gatinhos",
+    gal_title:"Alguns bichos que já viraram desenho",pet1:"Gato tigrado",pet2:"Cachorro de bandana",pet3:"Siamês",pet4:"Chihuahua",pet5:"Dupla de gatos",pet6:"Cachorro de capuz",pet7:"Gato carrancudo",pet8:"Cachorro creme",pet9:"Sphynx",pet10:"Cachorro branco",pet11:"Gatinho de pata erguida",pet12:"Gato bochechudo",
     get_title:"O que você recebe",
     get1:"Desenho do seu pet feito a partir da sua foto",get2:"Arquivo vertical 1080 × 1920, pronto para stories e reels",
     get3:"Versão grande do desenho, para imprimir ou usar como quiser",get4:"Traço animapet: linha grossa, cor chapada e olhos esbugalhados",
@@ -281,7 +289,7 @@ const T = {
     s1_t:"You order",s1_p:"Secure checkout through Hotmart. After your purchase, you get the instructions by email.",
     s2_t:"Send the photo",s2_p:"A clear photo of your pet, full body if you can. Tell us a quirk or detail: we exaggerate it on purpose.",
     s3_t:"Get your drawing",s3_p:"You receive your pet's drawing in the animapet style, in high resolution and in vertical format for stories and reels.",
-    gal_title:"Some pets who became drawings",pet1:"Terrier",pet2:"Beagle",pet3:"Bunny",pet4:"Kittens",
+    gal_title:"Some pets who became drawings",pet1:"Tabby cat",pet2:"Dog in a bandana",pet3:"Siamese",pet4:"Chihuahua",pet5:"Cat duo",pet6:"Hooded dog",pet7:"Grumpy cat",pet8:"Cream dog",pet9:"Sphynx",pet10:"White dog",pet11:"Cat with a raised paw",pet12:"Chubby-cheeked cat",
     get_title:"What you get",
     get1:"A drawing of your pet, made from your photo",get2:"Vertical 1080 × 1920 file, ready for stories and reels",
     get3:"A large version of the drawing, to print or use however you like",get4:"The animapet look: thick lines, flat colors and googly eyes",
@@ -303,7 +311,7 @@ const T = {
     s1_t:"Compras",s1_p:"Pago seguro con Hotmart. Después de la compra, recibes las instrucciones por correo.",
     s2_t:"Envías la foto",s2_p:"Una foto nítida de tu mascota, de cuerpo entero si puedes. Cuéntanos una manía o detalle: lo exageramos a propósito.",
     s3_t:"Recibes el dibujo",s3_p:"Recibes el dibujo de tu mascota en el estilo animapet, en alta resolución y en formato vertical para stories y reels.",
-    gal_title:"Algunas mascotas que ya son dibujo",pet1:"Terrier",pet2:"Beagle",pet3:"Conejo",pet4:"Gatitos",
+    gal_title:"Algunas mascotas que ya son dibujo",pet1:"Gato atigrado",pet2:"Perro con pañuelo",pet3:"Siamés",pet4:"Chihuahua",pet5:"Dúo de gatos",pet6:"Perro con capucha",pet7:"Gato gruñón",pet8:"Perro crema",pet9:"Sphynx",pet10:"Perro blanco",pet11:"Gato con la pata en alto",pet12:"Gato cachetón",
     get_title:"Lo que recibes",
     get1:"Dibujo de tu mascota hecho a partir de tu foto",get2:"Archivo vertical 1080 × 1920, listo para stories y reels",
     get3:"Versión grande del dibujo, para imprimir o usar como quieras",get4:"El trazo animapet: línea gruesa, color plano y ojos saltones",
@@ -345,7 +353,7 @@ document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("cl
 setLang(pickLang());
 
 // troca o bicho do topo a cada visita
-const pets = ["terrier-preto-e-caramelo","beagle-tricolor","coelho-lop-caramelo","gatinhos-cinza-e-marrom"];
+const pets = ["gato-tigrado-miando","cachorro-bandana-floral","chihuahua-caramelo","gatos-linguas-de-fora","gato-carrancudo","cachorro-creme","gato-siames","cachorro-de-capuz"];
 document.getElementById("hero-pet").src = "img/" + pets[Math.floor(Math.random()*pets.length)] + ".png";
 </script>
 </body>
