@@ -16,6 +16,7 @@
     --orange:#CF7E41; --salmon:#F5A278; --line:5px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   html{scroll-behavior:smooth}
   body{font-family:"Fredoka",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.5}
   img{max-width:100%;display:block}
@@ -65,14 +66,21 @@
   .step .n{width:54px;height:54px;display:grid;place-items:center;font-weight:700;font-size:26px;background:var(--white);border:var(--line) solid var(--ink);border-radius:50% 46% 52% 48%;margin-bottom:16px}
   .step h3{font-size:24px;margin-bottom:8px}
 
-  /* galeria */
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px}
-  .card{background:var(--white);padding:18px 14px 14px;text-align:center}
-  .card .pic{aspect-ratio:1/1;position:relative}
-  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-  .card p{font-weight:600;font-size:17px;margin-top:10px}
-  .card:nth-child(odd){transform:rotate(-1.5deg)}
-  .card:nth-child(even){transform:rotate(1.5deg)}
+  /* galeria: antes e depois */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 30px}
+  .ba{background:var(--white);padding:18px 18px 14px;margin:0}
+  .ba:nth-child(4n+1),.ba:nth-child(4n+4){transform:rotate(-1deg)}
+  .ba:nth-child(4n+2),.ba:nth-child(4n+3){transform:rotate(1deg)}
+  .ba-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+  .ba-side{position:relative;aspect-ratio:4/5;border:4px solid var(--ink);border-radius:18px 22px 17px 23px;overflow:hidden;background:#EEE8EF}
+  .ba-side:last-child{background:var(--paper)}
+  .ba-photo{width:100%;height:100%;object-fit:contain}
+  .ba-draw{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+  .ba-tag{position:absolute;top:8px;left:8px;z-index:1;font-weight:600;font-size:14px;background:var(--white);border:3px solid var(--ink);border-radius:12px 14px 11px 15px;padding:1px 9px}
+  .ba-tag.after{background:var(--yellow)}
+  .ba-arrow{font-size:30px;font-weight:700}
+  .ba figcaption{font-weight:600;font-size:18px;text-align:center;margin-top:10px}
+  .gal-note{text-align:center;font-size:15px;opacity:.65;margin-top:26px}
 
   /* reels */
   .reels .wrap{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
@@ -95,6 +103,45 @@
   .offer li::before{content:"✔";font-weight:700;margin-right:10px}
   .offer .fine{font-size:14px;opacity:.65;margin-top:18px}
 
+  /* baú */
+  .chest-wrap{text-align:center}
+  .chest-wrap h2{margin-bottom:10px}
+  .chest{position:relative;background:none;border:0;cursor:pointer;width:min(340px,80vw);padding:30px 0 0;display:block;margin:0 auto;-webkit-tap-highlight-color:transparent}
+  .chest svg{width:100%;display:block;overflow:visible;position:relative;z-index:1}
+  .chest:not(.open) svg{animation:wiggle 2.4s ease-in-out infinite;transform-origin:50% 100%}
+  .chest:hover:not(.open) svg{animation-duration:.9s}
+  .chest:focus-visible{outline:5px dashed var(--blue);outline-offset:8px;border-radius:30px}
+  @keyframes wiggle{0%,62%,100%{transform:rotate(0)}68%{transform:rotate(-4deg)}74%{transform:rotate(4deg)}80%{transform:rotate(-3deg)}86%{transform:rotate(2deg)}}
+  .chest .lid{transform-box:view-box;transform-origin:40px 124px;transition:transform .55s cubic-bezier(.3,1.6,.5,1) .25s}
+  .chest .lock{transform-box:view-box;transform-origin:150px 133px;transition:transform .45s ease-in,opacity .45s ease-in}
+  .chest.open .lock{transform:translate(30px,150px) rotate(70deg);opacity:0}
+  .chest.open .lid{transform:rotate(-38deg)}
+  .chest .inside{opacity:0;transition:opacity .2s .3s}
+  .chest.open .inside{opacity:1}
+  .rays{position:absolute;left:50%;top:44%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+        background:repeating-conic-gradient(from 0deg,rgba(247,191,57,.55) 0 10deg,transparent 10deg 24deg);
+        -webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%);
+        transform:scale(0) rotate(0);opacity:0;z-index:0;pointer-events:none}
+  .chest.open .rays{animation:rays 1.6s ease-out .35s forwards}
+  @keyframes rays{0%{transform:scale(0) rotate(0);opacity:0}30%{opacity:1}100%{transform:scale(1.15) rotate(70deg);opacity:0}}
+  .chest-hint{font-weight:600;margin-top:14px;font-size:19px}
+  .chest-hint::before{content:"👆 "}
+  .coin{position:absolute;left:50%;top:48%;width:26px;height:26px;margin:-13px;border-radius:50%;background:var(--yellow);border:4px solid var(--ink);z-index:2;pointer-events:none;
+        animation:coin 1s cubic-bezier(.2,.7,.4,1) forwards}
+  .coin.star{border-radius:0;background:none;border:0;width:auto;height:auto;font-size:26px;line-height:1}
+  @keyframes coin{0%{transform:translate(0,0) scale(.3);opacity:1}60%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1);opacity:0}}
+  .chest-wrap.done{animation:chestout .45s ease-in forwards}
+  @keyframes chestout{to{transform:scale(.6) translateY(30px);opacity:0}}
+  .offers.reveal .offer{animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+  .offers.reveal .offer.fast{animation-delay:.15s}
+  @keyframes pop{0%{transform:translateY(80px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+  .offers.reveal .amount{animation:amount 1s ease-out .35s both}
+  @keyframes amount{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){
+    .chest:not(.open) svg,.chest.open .rays,.coin,.offers.reveal .offer,.offers.reveal .amount{animation:none!important}
+    .chest .lid,.chest .lock{transition:none}
+  }
+
   /* faq */
   .offer.fast{box-shadow:14px 14px 0 var(--blue)}
   .offer.fast .badge{background:var(--pinklt)}
@@ -113,7 +160,7 @@
     .hero .wrap,.reels .wrap{grid-template-columns:1fr}
     .hero .stage{width:100%;max-width:420px;margin:0 auto}
     .steps{grid-template-columns:1fr}
-    .gallery{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:1fr}
     .offers{grid-template-columns:1fr;gap:56px}
     .reels .wrap{justify-items:center}
     .reels h2{text-align:center}
@@ -141,7 +188,7 @@
         <h1 data-i18n-html="hero_title">Seu pet virou <mark>desenho</mark>.</h1>
         <p class="lead" data-i18n="hero_lead">Mande uma foto do seu bicho e receba um desenho fofo, de traço grosso e olhos esbugalhados, pronto para postar.</p>
         <a class="btn" href="#preco" data-i18n="cta">Quero o desenho do meu pet</a>
-        <p class="price-hint" data-i18n="hero_price">Pagamento único de R$ 20</p>
+        <p class="price-hint" data-i18n="hero_price">Abra o baú e descubra o preço</p>
       </div>
       <div class="stage blob">
         <span class="tag t1" data-i18n="tag1">feito a partir da sua foto</span>
@@ -164,20 +211,88 @@
 
   <section id="galeria">
     <div class="wrap">
-      <h2 data-i18n="gal_title">Alguns bichos que já viraram desenho</h2>
+      <h2 data-i18n="gal_title">Antes e depois</h2>
       <div class="gallery">
-        <div class="card blob"><div class="pic"><img src="img/gato-tigrado-miando.png" alt="Gato tigrado desenhado" loading="lazy"></div><p data-i18n="pet1">Gato tigrado</p></div>
-        <div class="card blob"><div class="pic"><img src="img/cachorro-bandana-floral.png" alt="Cachorro de bandana desenhado" loading="lazy"></div><p data-i18n="pet2">Cachorro de bandana</p></div>
-        <div class="card blob"><div class="pic"><img src="img/gato-siames.png" alt="Siamês desenhado" loading="lazy"></div><p data-i18n="pet3">Siamês</p></div>
-        <div class="card blob"><div class="pic"><img src="img/chihuahua-caramelo.png" alt="Chihuahua desenhado" loading="lazy"></div><p data-i18n="pet4">Chihuahua</p></div>
-        <div class="card blob"><div class="pic"><img src="img/gatos-linguas-de-fora.png" alt="Dupla de gatos desenhado" loading="lazy"></div><p data-i18n="pet5">Dupla de gatos</p></div>
-        <div class="card blob"><div class="pic"><img src="img/cachorro-de-capuz.png" alt="Cachorro de capuz desenhado" loading="lazy"></div><p data-i18n="pet6">Cachorro de capuz</p></div>
-        <div class="card blob"><div class="pic"><img src="img/gato-carrancudo.png" alt="Gato carrancudo desenhado" loading="lazy"></div><p data-i18n="pet7">Gato carrancudo</p></div>
-        <div class="card blob"><div class="pic"><img src="img/cachorro-creme.png" alt="Cachorro creme desenhado" loading="lazy"></div><p data-i18n="pet8">Cachorro creme</p></div>
-        <div class="card blob"><div class="pic"><img src="img/gato-sphynx.png" alt="Sphynx desenhado" loading="lazy"></div><p data-i18n="pet9">Sphynx</p></div>
-        <div class="card blob"><div class="pic"><img src="img/cachorro-branco.png" alt="Cachorro branco desenhado" loading="lazy"></div><p data-i18n="pet10">Cachorro branco</p></div>
-        <div class="card blob"><div class="pic"><img src="img/gato-branco-pata-levantada.png" alt="Gatinho de pata erguida desenhado" loading="lazy"></div><p data-i18n="pet11">Gatinho de pata erguida</p></div>
-        <div class="card blob"><div class="pic"><img src="img/gato-tigrado-close.png" alt="Gato bochechudo desenhado" loading="lazy"></div><p data-i18n="pet12">Gato bochechudo</p></div>
+        <figure class="ba blob">
+          <div class="ba-row">
+            <div class="ba-side"><span class="ba-tag" data-i18n="before">antes</span><img class="ba-photo" src="img/fotos/gato-tigrado-miando.jpg" alt="" loading="lazy"></div>
+            <span class="ba-arrow" aria-hidden="true">➜</span>
+            <div class="ba-side"><span class="ba-tag after" data-i18n="after">depois</span><img class="ba-draw" src="img/gato-tigrado-miando.png" alt="" loading="lazy"></div>
+          </div>
+          <figcaption data-i18n="pet1"></figcaption>
+        </figure>
+        <figure class="ba blob">
+          <div class="ba-row">
+            <div class="ba-side"><span class="ba-tag" data-i18n="before">antes</span><img class="ba-photo" src="img/fotos/cachorro-bandana-floral.jpg" alt="" loading="lazy"></div>
+            <span class="ba-arrow" aria-hidden="true">➜</span>
+            <div class="ba-side"><span class="ba-tag after" data-i18n="after">depois</span><img class="ba-draw" src="img/cachorro-bandana-floral.png" alt="" loading="lazy"></div>
+          </div>
+          <figcaption data-i18n="pet2"></figcaption>
+        </figure>
+        <figure class="ba blob">
+          <div class="ba-row">
+            <div class="ba-side"><span class="ba-tag" data-i18n="before">antes</span><img class="ba-photo" src="img/fotos/gatos-linguas-de-fora.jpg" alt="" loading="lazy"></div>
+            <span class="ba-arrow" aria-hidden="true">➜</span>
+            <div class="ba-side"><span class="ba-tag after" data-i18n="after">depois</span><img class="ba-draw" src="img/gatos-linguas-de-fora.png" alt="" loading="lazy"></div>
+          </div>
+          <figcaption data-i18n="pet5"></figcaption>
+        </figure>
+        <figure class="ba blob">
+          <div class="ba-row">
+            <div class="ba-side"><span class="ba-tag" data-i18n="before">antes</span><img class="ba-photo" src="img/fotos/chihuahua-caramelo.jpg" alt="" loading="lazy"></div>
+            <span class="ba-arrow" aria-hidden="true">➜</span>
+            <div class="ba-side"><span class="ba-tag after" data-i18n="after">depois</span><img class="ba-draw" src="img/chihuahua-caramelo.png" alt="" loading="lazy"></div>
+          </div>
+          <figcaption data-i18n="pet4"></figcaption>
+        </figure>
+        <figure class="ba blob">
+          <div class="ba-row">
+            <div class="ba-side"><span class="ba-tag" data-i18n="before">antes</span><img class="ba-photo" src="img/fotos/gato-siames.jpg" alt="" loading="lazy"></div>
+            <span class="ba-arrow" aria-hidden="true">➜</span>
+            <div class="ba-side"><span class="ba-tag after" data-i18n="after">depois</span><img class="ba-draw" src="img/gato-siames.png" alt="" loading="lazy"></div>
+          </div>
+          <figcaption data-i18n="pet3"></figcaption>
+        </figure>
+        <figure class="ba blob">
+          <div class="ba-row">
+            <div class="ba-side"><span class="ba-tag" data-i18n="before">antes</span><img class="ba-photo" src="img/fotos/cachorro-de-capuz.jpg" alt="" loading="lazy"></div>
+            <span class="ba-arrow" aria-hidden="true">➜</span>
+            <div class="ba-side"><span class="ba-tag after" data-i18n="after">depois</span><img class="ba-draw" src="img/cachorro-de-capuz.png" alt="" loading="lazy"></div>
+          </div>
+          <figcaption data-i18n="pet6"></figcaption>
+        </figure>
+        <figure class="ba blob">
+          <div class="ba-row">
+            <div class="ba-side"><span class="ba-tag" data-i18n="before">antes</span><img class="ba-photo" src="img/fotos/cachorro-creme.jpg" alt="" loading="lazy"></div>
+            <span class="ba-arrow" aria-hidden="true">➜</span>
+            <div class="ba-side"><span class="ba-tag after" data-i18n="after">depois</span><img class="ba-draw" src="img/cachorro-creme.png" alt="" loading="lazy"></div>
+          </div>
+          <figcaption data-i18n="pet8"></figcaption>
+        </figure>
+        <figure class="ba blob">
+          <div class="ba-row">
+            <div class="ba-side"><span class="ba-tag" data-i18n="before">antes</span><img class="ba-photo" src="img/fotos/gato-sphynx.jpg" alt="" loading="lazy"></div>
+            <span class="ba-arrow" aria-hidden="true">➜</span>
+            <div class="ba-side"><span class="ba-tag after" data-i18n="after">depois</span><img class="ba-draw" src="img/gato-sphynx.png" alt="" loading="lazy"></div>
+          </div>
+          <figcaption data-i18n="pet9"></figcaption>
+        </figure>
+        <figure class="ba blob">
+          <div class="ba-row">
+            <div class="ba-side"><span class="ba-tag" data-i18n="before">antes</span><img class="ba-photo" src="img/fotos/cachorro-branco.jpg" alt="" loading="lazy"></div>
+            <span class="ba-arrow" aria-hidden="true">➜</span>
+            <div class="ba-side"><span class="ba-tag after" data-i18n="after">depois</span><img class="ba-draw" src="img/cachorro-branco.png" alt="" loading="lazy"></div>
+          </div>
+          <figcaption data-i18n="pet10"></figcaption>
+        </figure>
+        <figure class="ba blob">
+          <div class="ba-row">
+            <div class="ba-side"><span class="ba-tag" data-i18n="before">antes</span><img class="ba-photo" src="img/fotos/gato-tigrado-close.jpg" alt="" loading="lazy"></div>
+            <span class="ba-arrow" aria-hidden="true">➜</span>
+            <div class="ba-side"><span class="ba-tag after" data-i18n="after">depois</span><img class="ba-draw" src="img/gato-tigrado-close.png" alt="" loading="lazy"></div>
+          </div>
+          <figcaption data-i18n="pet12"></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -199,7 +314,34 @@
 
   <section id="preco">
     <div class="wrap">
-      <div class="offers">
+      <div class="chest-wrap" id="chestWrap">
+        <h2 data-i18n="chest_title">Quanto custa?</h2>
+        <button class="chest" id="chest" type="button" aria-controls="offers" data-i18n-aria="chest_aria" aria-label="Abrir o baú e ver o preço">
+          <span class="rays" aria-hidden="true"></span>
+          <svg viewBox="0 0 300 250" aria-hidden="true">
+            <g class="chest-body">
+              <path class="inside" d="M46 118 Q150 92 254 118 L254 132 L46 132 Z" fill="#3A2418"/>
+              <rect x="40" y="118" width="220" height="112" rx="18" fill="#C98A4B" stroke="#0E0708" stroke-width="8"/>
+              <path d="M46 160 H254 M46 196 H254" stroke="#A8692F" stroke-width="5" stroke-linecap="round"/>
+              <rect x="70" y="118" width="26" height="112" fill="#F7BF39" stroke="#0E0708" stroke-width="7"/>
+              <rect x="204" y="118" width="26" height="112" fill="#F7BF39" stroke="#0E0708" stroke-width="7"/>
+            </g>
+            <g class="lid">
+              <path d="M40 124 L40 96 Q40 50 150 50 Q260 50 260 96 L260 124 Z" fill="#D79B65" stroke="#0E0708" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M58 86 Q150 62 242 86" stroke="#E8B985" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M70 124 L70 64 Q83 57 96 55 L96 124 Z" fill="#F7BF39" stroke="#0E0708" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M204 124 L204 55 Q217 57 230 64 L230 124 Z" fill="#F7BF39" stroke="#0E0708" stroke-width="7" stroke-linejoin="round"/>
+            </g>
+            <g class="lock">
+              <rect x="128" y="108" width="44" height="50" rx="12" fill="#F7BF39" stroke="#0E0708" stroke-width="7"/>
+              <circle cx="150" cy="126" r="6" fill="#0E0708"/>
+              <path d="M150 128 V144" stroke="#0E0708" stroke-width="6" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </button>
+        <p class="chest-hint" data-i18n="chest_hint">Toque no baú para descobrir o preço</p>
+      </div>
+      <div class="offers" id="offers" hidden>
       <div class="offer blob">
         <span class="badge" data-i18n="badge">1 pet, 1 desenho</span>
         <h2 style="margin-bottom:0;font-size:34px" data-i18n="price_title">Desenho do seu pet</h2>
@@ -226,7 +368,7 @@
         <a class="btn checkout" data-plan="exp" href="#" data-i18n="cta_buy2">Quero em 48 horas</a>
       </div>
       </div>
-      <p class="fine" style="text-align:center;margin-top:34px;font-size:15px;opacity:.65" data-i18n="fine">Pagamento processado pela Hotmart. Garantia de 7 dias.</p>
+      <p class="fine" id="fine" hidden style="text-align:center;margin-top:34px;font-size:15px;opacity:.65" data-i18n="fine">Pagamento processado pela Hotmart. Garantia de 7 dias.</p>
     </div>
   </section>
 
@@ -261,13 +403,13 @@ const T = {
   pt:{_cur:"BRL",_sym:"R$",_val:"20",_val2:"100",_html:"pt-BR",
     hero_title:'Seu pet virou <mark>desenho</mark>.',
     hero_lead:"Mande uma foto do seu bicho e receba um desenho fofo, de traço grosso e olhos esbugalhados, pronto para postar.",
-    cta:"Quero o desenho do meu pet",hero_price:"A partir de R$ 20, pagamento único",
+    cta:"Quero o desenho do meu pet",hero_price:"Abra o baú e descubra o preço",chest_title:"Quanto custa?",chest_hint:"Toque no baú para descobrir o preço",chest_aria:"Abrir o baú e ver o preço",
     tag1:"feito a partir da sua foto",tag2:"pronto pro reels",
     how_title:"Como funciona",
     s1_t:"Você compra",s1_p:"Pagamento seguro pela Hotmart. Depois da compra, você recebe as instruções por e-mail.",
     s2_t:"Manda a foto",s2_p:"Uma foto nítida do seu pet, de corpo inteiro se der. Conte uma mania ou detalhe dele: a gente exagera de propósito.",
     s3_t:"Recebe o desenho",s3_p:"Você recebe o desenho do seu bicho no estilo animapet, em alta resolução e no formato vertical para stories e reels.",
-    gal_title:"Alguns bichos que já viraram desenho",pet1:"Gato tigrado",pet2:"Cachorro de bandana",pet3:"Siamês",pet4:"Chihuahua",pet5:"Dupla de gatos",pet6:"Cachorro de capuz",pet7:"Gato carrancudo",pet8:"Cachorro creme",pet9:"Sphynx",pet10:"Cachorro branco",pet11:"Gatinho de pata erguida",pet12:"Gato bochechudo",
+    gal_title:"Antes e depois",before:"antes",after:"depois",pet1:"Gato tigrado",pet2:"Cachorro de bandana",pet3:"Siamês",pet4:"Chihuahua",pet5:"Dupla de gatos",pet6:"Cachorro de capuz",pet7:"Gato carrancudo",pet8:"Cachorro creme",pet9:"Sphynx",pet10:"Cachorro branco",pet11:"Gatinho de pata erguida",pet12:"Gato bochechudo",
     get_title:"O que você recebe",
     get1:"Desenho do seu pet feito a partir da sua foto",get2:"Arquivo vertical 1080 × 1920, pronto para stories e reels",
     get3:"Versão grande do desenho, para imprimir ou usar como quiser",get4:"Traço animapet: linha grossa, cor chapada e olhos esbugalhados",
@@ -283,13 +425,13 @@ const T = {
   en:{_cur:"USD",_sym:"US$",_val:"20",_val2:"100",_html:"en",
     hero_title:'Your pet, turned into a <mark>drawing</mark>.',
     hero_lead:"Send us a photo of your pet and get a cute drawing back: thick lines, googly eyes, ready to post.",
-    cta:"I want my pet's drawing",hero_price:"From US$ 20, one-time payment",
+    cta:"I want my pet's drawing",hero_price:"Open the chest to see the price",chest_title:"How much is it?",chest_hint:"Tap the chest to find out the price",chest_aria:"Open the chest and see the price",
     tag1:"made from your photo",tag2:"ready for reels",
     how_title:"How it works",
     s1_t:"You order",s1_p:"Secure checkout through Hotmart. After your purchase, you get the instructions by email.",
     s2_t:"Send the photo",s2_p:"A clear photo of your pet, full body if you can. Tell us a quirk or detail: we exaggerate it on purpose.",
     s3_t:"Get your drawing",s3_p:"You receive your pet's drawing in the animapet style, in high resolution and in vertical format for stories and reels.",
-    gal_title:"Some pets who became drawings",pet1:"Tabby cat",pet2:"Dog in a bandana",pet3:"Siamese",pet4:"Chihuahua",pet5:"Cat duo",pet6:"Hooded dog",pet7:"Grumpy cat",pet8:"Cream dog",pet9:"Sphynx",pet10:"White dog",pet11:"Cat with a raised paw",pet12:"Chubby-cheeked cat",
+    gal_title:"Before and after",before:"before",after:"after",pet1:"Tabby cat",pet2:"Dog in a bandana",pet3:"Siamese",pet4:"Chihuahua",pet5:"Cat duo",pet6:"Hooded dog",pet7:"Grumpy cat",pet8:"Cream dog",pet9:"Sphynx",pet10:"White dog",pet11:"Cat with a raised paw",pet12:"Chubby-cheeked cat",
     get_title:"What you get",
     get1:"A drawing of your pet, made from your photo",get2:"Vertical 1080 × 1920 file, ready for stories and reels",
     get3:"A large version of the drawing, to print or use however you like",get4:"The animapet look: thick lines, flat colors and googly eyes",
@@ -305,13 +447,13 @@ const T = {
   es:{_cur:"USD",_sym:"US$",_val:"20",_val2:"100",_html:"es",
     hero_title:'Tu mascota hecha <mark>dibujo</mark>.',
     hero_lead:"Envíanos una foto de tu mascota y recibe un dibujo tierno, de trazo grueso y ojos saltones, listo para publicar.",
-    cta:"Quiero el dibujo de mi mascota",hero_price:"Desde US$ 20, pago único",
+    cta:"Quiero el dibujo de mi mascota",hero_price:"Abre el cofre y descubre el precio",chest_title:"¿Cuánto cuesta?",chest_hint:"Toca el cofre para descubrir el precio",chest_aria:"Abrir el cofre y ver el precio",
     tag1:"hecho a partir de tu foto",tag2:"listo para reels",
     how_title:"Cómo funciona",
     s1_t:"Compras",s1_p:"Pago seguro con Hotmart. Después de la compra, recibes las instrucciones por correo.",
     s2_t:"Envías la foto",s2_p:"Una foto nítida de tu mascota, de cuerpo entero si puedes. Cuéntanos una manía o detalle: lo exageramos a propósito.",
     s3_t:"Recibes el dibujo",s3_p:"Recibes el dibujo de tu mascota en el estilo animapet, en alta resolución y en formato vertical para stories y reels.",
-    gal_title:"Algunas mascotas que ya son dibujo",pet1:"Gato atigrado",pet2:"Perro con pañuelo",pet3:"Siamés",pet4:"Chihuahua",pet5:"Dúo de gatos",pet6:"Perro con capucha",pet7:"Gato gruñón",pet8:"Perro crema",pet9:"Sphynx",pet10:"Perro blanco",pet11:"Gato con la pata en alto",pet12:"Gato cachetón",
+    gal_title:"Antes y después",before:"antes",after:"después",pet1:"Gato atigrado",pet2:"Perro con pañuelo",pet3:"Siamés",pet4:"Chihuahua",pet5:"Dúo de gatos",pet6:"Perro con capucha",pet7:"Gato gruñón",pet8:"Perro crema",pet9:"Sphynx",pet10:"Perro blanco",pet11:"Gato con la pata en alto",pet12:"Gato cachetón",
     get_title:"Lo que recibes",
     get1:"Dibujo de tu mascota hecho a partir de tu foto",get2:"Archivo vertical 1080 × 1920, listo para stories y reels",
     get3:"Versión grande del dibujo, para imprimir o usar como quieras",get4:"El trazo animapet: línea gruesa, color plano y ojos saltones",
@@ -342,6 +484,7 @@ function setLang(l){
   document.documentElement.lang = d._html;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = d[el.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = d[el.dataset.i18nHtml]; });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", d[el.dataset.i18nAria]); });
   document.getElementById("amount").innerHTML = `<small>${d._sym}</small>${d._val}`;
   document.getElementById("amount2").innerHTML = `<small>${d._sym}</small>${d._val2}`;
   document.querySelectorAll("a.checkout").forEach(a => { a.href = CHECKOUT[d._cur][a.dataset.plan]; });
@@ -350,6 +493,45 @@ function setLang(l){
 }
 
 document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+
+// ===== baú que revela o preço =====
+const chest = document.getElementById("chest");
+const chestWrap = document.getElementById("chestWrap");
+const offersEl = document.getElementById("offers");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function burst(){
+  for (let i = 0; i < 22; i++){
+    const c = document.createElement("span");
+    const star = i % 4 === 0;
+    c.className = "coin" + (star ? " star" : "");
+    if (star) c.textContent = "✨";
+    const ang = (-160 + Math.random()*140) * Math.PI/180;
+    const dist = 140 + Math.random()*160;
+    c.style.setProperty("--dx", Math.cos(ang)*dist + "px");
+    c.style.setProperty("--dy", Math.sin(ang)*dist + "px");
+    c.style.setProperty("--r", (Math.random()*540 - 270) + "deg");
+    c.style.animationDelay = (0.35 + Math.random()*0.25) + "s";
+    chest.appendChild(c);
+    setTimeout(() => c.remove(), 1800);
+  }
+}
+function openChest(){
+  if (chest.classList.contains("open")) return;
+  chest.classList.add("open");
+  chest.setAttribute("aria-expanded", "true");
+  if (!reduce) burst();
+  setTimeout(() => {
+    chestWrap.classList.add("done");
+    setTimeout(() => {
+      chestWrap.hidden = true;
+      offersEl.hidden = false;
+      document.getElementById("fine").hidden = false;
+      offersEl.classList.add("reveal");
+      offersEl.querySelector("a.checkout").focus({preventScroll:true});
+    }, reduce ? 0 : 430);
+  }, reduce ? 0 : 1300);
+}
+chest.addEventListener("click", openChest);
 setLang(pickLang());
 
 // troca o bicho do topo a cada visita
