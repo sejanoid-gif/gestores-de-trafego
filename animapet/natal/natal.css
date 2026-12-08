@@ -164,7 +164,20 @@ header .logo { z-index: 3; }
 .chest-wrap > h2 { position: relative; z-index: 3; }
 #preco > .wrap { position: relative; isolation: isolate; }
 .offers { grid-template-columns: 1fr; max-width: 510px; }
+.offers:has(.offer.fast:not([hidden])) { row-gap: 52px; }
+@media (min-width: 860px) {
+  .offers:has(.offer.fast:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1000px;
+    align-items: stretch;
+  }
+  .offers:has(.offer.fast:not([hidden])) .offer { display: flex; flex-direction: column; }
+  .offers:has(.offer.fast:not([hidden])) .checkout { align-self: center; margin-top: auto; }
+}
 .offer { position: relative; z-index: 1; box-shadow: 12px 12px 0 #e99991; }
+.offer.fast { background: #fff7db; box-shadow: 12px 12px 0 #9fbdab; }
+.offer.fast .badge { background: #c9e3c9; }
+.offer.fast h2 { margin-bottom: 0; font-size: 34px; }
 .offer-status { font-weight: 600; color: #72404b; }
 #faq { background: var(--pine); color: var(--white); }
 #faq details { color: var(--ink); }

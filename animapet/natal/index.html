@@ -193,7 +193,7 @@
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
-<link rel="stylesheet" href="natal.css">
+<link rel="stylesheet" href="natal.css?v=entrega-expressa">
 <link rel="canonical" href="https://grupo8.site/animapet/natal/">
 </head>
 <body>
@@ -443,6 +443,17 @@
         <a class="btn checkout" id="checkout" hidden data-i18n="cta_buy">Comprar agora</a>
         <p class="offer-status" id="checkoutStatus" data-i18n="checkout_status" tabindex="-1">Vendas em breve</p>
       </div>
+      <div class="offer blob fast" id="expressOffer" hidden>
+        <span class="badge">Entrega expressa</span>
+        <h2>Desenho em até 48 horas</h2>
+        <div class="amount"><small>R$</small><span>69,00</span></div>
+        <p class="sub">pagamento único</p>
+        <ul>
+          <li>Mesmo desenho de Natal, com entrega prioritária</li>
+          <li>O prazo começa quando você envia a foto pelo formulário do pedido</li>
+        </ul>
+        <a class="btn checkout" href="https://pay.hotmart.com/H108856038B?off=kuxthaqz">Comprar com entrega expressa</a>
+      </div>
       </div>
       <p class="fine" id="fine" hidden style="text-align:center;margin-top:34px;font-size:15px;opacity:.65" data-i18n="fine">Pagamento processado pela Hotmart. Garantia de 7 dias.</p>
     </div>
@@ -504,6 +515,7 @@ const OFFERS = {
 };
 const checkout = document.getElementById("checkout");
 const checkoutStatus = document.getElementById("checkoutStatus");
+const expressOffer = document.getElementById("expressOffer");
 
 const T = {
   pt:{_html:"pt-BR",
@@ -623,6 +635,7 @@ function apply(loc){
   if (checkout.hidden) checkout.removeAttribute("href");
   else checkout.href = offer.checkout;
   checkoutStatus.hidden = !checkout.hidden;
+  expressOffer.hidden = !SALES_OPEN || loc.currency !== "BRL";
   document.getElementById("fine").hidden = checkout.hidden || document.getElementById("offers").hidden;
 }
 
