@@ -17,25 +17,29 @@
   color: var(--white);
 }
 
+header {
+  background: var(--pine);
+  color: var(--white);
+  border-bottom: 4px solid var(--ink);
+}
+header .wrap { position: relative; min-height: 64px; }
+header .logo { z-index: 3; }
+
 .hero h1 mark { isolation: isolate; }
 .hero h1 mark::after { background: #f0a39a; }
+.hero { background: linear-gradient(135deg, #fff9ee 50%, #f7e1d3); }
 .hero .stage {
   isolation: isolate;
-  background-color: var(--pine);
-  background-image:
-    radial-gradient(circle at 15% 39%, #e7f8df55 0 1px, transparent 2px),
-    radial-gradient(circle at 82% 68%, #e7f8df75 0 1px, transparent 2px),
-    radial-gradient(ellipse at 50% 47%, #397d5e 0%, transparent 72%);
-  background-size: 53px 71px, 87px 63px, 100% 100%;
-  box-shadow: 10px 10px 0 #e6b98b;
+  background: #fffaf1;
+  box-shadow: 10px 10px 0 #e8a39d;
 }
 
 .hero .pet-art {
   position: absolute;
-  height: 76%;
+  height: 82%;
   aspect-ratio: var(--pet-ratio);
   left: 50%;
-  top: 16%;
+  top: 9%;
   transform: translateX(-50%);
   z-index: 1;
 }
@@ -46,7 +50,6 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 5px 0 #122d2390);
 }
 
 .pet-glow {
@@ -78,6 +81,14 @@
   z-index: 2;
 }
 
+.masthead-lights {
+  left: clamp(210px, 23vw, 295px);
+  right: 34px;
+  top: -26px;
+  height: 77px;
+}
+.masthead-lights i { width: clamp(9px, 2.2%, 13px); }
+
 .natal-garland::before {
   content: "";
   position: absolute;
@@ -87,13 +98,12 @@
   height: 72%;
   border-bottom: 3px solid #0e211b;
   border-radius: 0 0 50% 50%;
-  transform: rotate(-4deg);
 }
 
 .natal-garland i {
   position: absolute;
   left: var(--x);
-  top: var(--y);
+  top: calc(var(--y) + 5px);
   transform: rotate(var(--tilt));
   transform-origin: 50% 0;
   width: clamp(8px, 2.9%, 13px);
@@ -148,16 +158,81 @@
 .step:nth-child(1) .n { background: var(--pinklt); }
 .step:nth-child(2) .n { background: var(--white); }
 .step:nth-child(3) .n { background: var(--yellow); }
+#como { border-top: 8px solid transparent; border-image: repeating-linear-gradient(120deg,#bb3d48 0 10px,#fff6eb 10px 20px) 8; }
 #galeria { background: var(--mint); }
 .ba-stage { background: #e7e7da; }
 .ba-after { background: #fff4df; }
+.reels { background: #fff5e6; }
 .phone { background: #e5eee3; }
-.offer { box-shadow: 14px 14px 0 #e99991; }
-.offer.fast { box-shadow: 14px 14px 0 #86b49b; }
-.chest-body > rect:first-child { fill: #b73445; }
-.chest-body > path { stroke: #922b39; }
-.chest .lid > path:first-child { fill: #d95055; }
-.chest .lid > path:nth-child(2) { stroke: #ef9c8c; }
+#preco {
+  background: radial-gradient(circle at 50% 35%, #fff3c9 0%, transparent 58%), #f6ded5;
+  overflow: clip;
+}
+.chest-wrap { isolation: isolate; }
+.chest-wrap > h2 { position: relative; z-index: 3; }
+.offers { grid-template-columns: 1fr; max-width: 510px; }
+.offer { box-shadow: 12px 12px 0 #e99991; }
+.offer-status { font-weight: 600; color: #72404b; }
+#faq { background: var(--pine); color: var(--white); }
+#faq details { color: var(--ink); }
+footer { background: #12362c; color: var(--white); opacity: 1; }
+footer a { color: inherit; }
+
+.festive-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: var(--cranberry);
+  font-size: 17px;
+  line-height: 1;
+  margin: -17px auto 24px;
+  pointer-events: none;
+}
+.festive-divider::before, .festive-divider::after {
+  content: "";
+  display: block;
+  width: min(60px, 12vw);
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .45;
+}
+.festive-divider span:nth-child(2) { color: #dd9b28; font-size: 24px; }
+#faq .festive-divider { color: #f3c179; }
+
+.coin.xmas-confetti { background: var(--particle); box-shadow: none; }
+.coin.xmas-star {
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 63%, 50% 100%, 36% 63%, 0 50%, 36% 36%);
+}
+.coin.xmas-bulb {
+  width: 19px;
+  height: 27px;
+  margin: -13px 0 0 -9px;
+  border-radius: 38% 38% 55% 55%;
+  box-shadow: 0 0 14px var(--particle);
+}
+.coin.xmas-bulb::before {
+  position: absolute;
+  top: -6px;
+  left: 2px;
+  right: 2px;
+  height: 5px;
+  content: "";
+  background: var(--ink);
+  border-radius: 2px;
+}
+.coin.xmas-gift {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, transparent 36%, #ffd575 36% 62%, transparent 62%),
+    linear-gradient(transparent 36%, #ffd575 36% 62%, transparent 62%), var(--particle);
+}
 
 @keyframes natal-glow {
   0%, 100% { opacity: .14; }
@@ -179,6 +254,7 @@
 }
 
 @media (max-width: 420px) {
-  .hero .stage { box-shadow: 6px 6px 0 #e6b98b; }
-  .hero .natal-garland { height: 21%; }
+  header .wrap { display: block; min-height: 90px; }
+  .masthead-lights { left: 24px; right: 28px; top: 43px; height: 58px; }
+  .hero .stage { box-shadow: 6px 6px 0 #e8a39d; }
 }
