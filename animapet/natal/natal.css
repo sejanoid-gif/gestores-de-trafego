@@ -52,21 +52,6 @@ header .logo { z-index: 3; }
   object-fit: contain;
 }
 
-.pet-glow {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: 18%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, var(--light) 0%, transparent 68%);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  animation: natal-glow 3.4s ease-in-out infinite;
-  animation-delay: var(--delay);
-  opacity: .24;
-}
-
 .hero .tag { z-index: 3; }
 .hero .tag.t1 { background: var(--cranberry); color: var(--white); }
 .hero .tag.t2 { background: var(--yellow); }
@@ -336,9 +321,74 @@ footer a { color: inherit; }
     linear-gradient(transparent 36%, #ffd575 36% 62%, transparent 62%), var(--particle);
 }
 
-@keyframes natal-glow {
-  0%, 100% { opacity: .14; }
-  44%, 64% { opacity: .58; }
+.santa-flyby {
+  position: fixed;
+  top: var(--flight-top, 18vh);
+  left: 0;
+  width: 156px;
+  height: 101px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.santa-sleigh {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--flight-facing, 1));
+  filter: drop-shadow(3px 5px 0 #28121730);
+}
+
+.santa-spark { position: absolute; color: #efad3d; font-size: 20px; line-height: 1; }
+.santa-spark-one { left: 1px; top: 45px; }
+.santa-spark-two { left: 12px; top: 65px; font-size: 12px; }
+.santa-sack {
+  position: absolute; left: 28px; top: 36px; width: 45px; height: 45px;
+  border: 4px solid var(--ink); border-radius: 47% 54% 40% 45%;
+  background: #e3ae70; transform: rotate(-13deg);
+}
+.santa-sack::before {
+  content: ""; position: absolute; left: 12px; top: -10px; width: 15px; height: 12px;
+  border: 3px solid var(--ink); border-radius: 7px 6px 3px 3px; background: #e3ae70;
+}
+.santa-rider { position: absolute; left: 76px; top: 24px; width: 49px; height: 58px; transform: rotate(8deg); }
+.santa-rider::before {
+  content: ""; position: absolute; left: 3px; bottom: 0; width: 43px; height: 27px;
+  border: 4px solid var(--ink); border-radius: 11px; background: #df4551;
+}
+.santa-face {
+  position: absolute; left: 9px; top: 5px; width: 35px; height: 32px;
+  border: 3px solid var(--ink); border-radius: 48% 51% 45% 43%; background: #f4bd9c;
+}
+.santa-face::before {
+  content: ""; position: absolute; left: 10px; top: 10px; width: 3px; height: 5px;
+  border-radius: 50%; background: var(--ink); box-shadow: 11px 0 0 var(--ink);
+}
+.santa-face::after {
+  content: ""; position: absolute; right: 2px; top: 15px; width: 9px; height: 6px;
+  border-radius: 50%; background: #ed8d86; z-index: 2;
+}
+.santa-beard {
+  position: absolute; left: 9px; top: 27px; width: 34px; height: 23px;
+  border: 3px solid var(--ink); border-radius: 27% 35% 58% 62%; background: #fff8e6;
+}
+.santa-hat {
+  position: absolute; z-index: 2; left: 5px; top: -17px; width: 35px; height: 31px;
+  border: 3px solid var(--ink); border-radius: 75% 69% 20% 20%; background: #df4551;
+  transform: rotate(-12deg) skewX(10deg);
+}
+.santa-hat::before, .santa-hat::after { content: ""; position: absolute; border: 3px solid var(--ink); background: #fff8e6; }
+.santa-hat::before { left: -4px; right: -5px; bottom: -4px; height: 10px; border-radius: 8px; }
+.santa-hat::after { left: -7px; top: -5px; width: 13px; height: 13px; border-radius: 50%; }
+.santa-basket {
+  position: absolute; left: 26px; top: 64px; width: 121px; height: 28px;
+  border: 4px solid var(--ink); border-radius: 8px 12px 30px 16px;
+  background: linear-gradient(#ed6870 0 32%, #bd3447 32%); transform: rotate(-5deg);
+}
+.santa-runner {
+  position: absolute; z-index: -1; bottom: 0; left: 36px; width: 113px; height: 23px;
+  border-right: 5px solid #b5762b; border-bottom: 5px solid #b5762b; border-radius: 0 0 48px 12px;
+  filter: drop-shadow(0 2px 0 var(--ink));
 }
 
 @keyframes natal-bulb {
@@ -352,7 +402,8 @@ footer a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .natal-garland i, .natal-star, .pet-glow { animation: none; }
+  .natal-garland i, .natal-star { animation: none; }
+  .santa-flyby { display: none; }
 }
 
 @media (max-width: 610px) {
@@ -368,4 +419,5 @@ footer a { color: inherit; }
   .masthead-lights { left: 24px; right: 28px; top: 43px; height: 58px; }
   .hero .stage { box-shadow: 6px 6px 0 #e8a39d; }
   .footer-lights { left: 7%; right: 7%; height: 59px; }
+  .santa-sleigh { transform: scaleX(var(--flight-facing, 1)) scale(.78); }
 }
