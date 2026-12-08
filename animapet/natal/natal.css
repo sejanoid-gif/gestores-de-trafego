@@ -1,0 +1,184 @@
+:root {
+  --paper: #fdf5e9;
+  --white: #fffdf7;
+  --cream: #f9e7d1;
+  --caramel: #b73445;
+  --blue: #2d6c56;
+  --pink: #e98b87;
+  --pinklt: #f7d7cd;
+  --yellow: #ffca4e;
+  --pine: #19493b;
+  --mint: #dcecdf;
+  --cranberry: #b73445;
+}
+
+.logo span {
+  background: var(--cranberry);
+  color: var(--white);
+}
+
+.hero h1 mark { isolation: isolate; }
+.hero h1 mark::after { background: #f0a39a; }
+.hero .stage {
+  isolation: isolate;
+  background-color: var(--pine);
+  background-image:
+    radial-gradient(circle at 15% 39%, #e7f8df55 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 68%, #e7f8df75 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 47%, #397d5e 0%, transparent 72%);
+  background-size: 53px 71px, 87px 63px, 100% 100%;
+  box-shadow: 10px 10px 0 #e6b98b;
+}
+
+.hero .pet-art {
+  position: absolute;
+  height: 76%;
+  aspect-ratio: var(--pet-ratio);
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.hero .pet-art img {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 0 #122d2390);
+}
+
+.pet-glow {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 18%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, var(--light) 0%, transparent 68%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: natal-glow 3.4s ease-in-out infinite;
+  animation-delay: var(--delay);
+  opacity: .24;
+}
+
+.hero .tag { z-index: 3; }
+.hero .tag.t1 { background: var(--cranberry); color: var(--white); }
+.hero .tag.t2 { background: var(--yellow); }
+
+.natal-garland {
+  position: absolute;
+  top: 0;
+  left: 2%;
+  right: 2%;
+  height: 19%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.natal-garland::before {
+  content: "";
+  position: absolute;
+  left: -2%;
+  top: -18%;
+  width: 104%;
+  height: 72%;
+  border-bottom: 3px solid #0e211b;
+  border-radius: 0 0 50% 50%;
+  transform: rotate(-4deg);
+}
+
+.natal-garland i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 0;
+  width: clamp(8px, 2.9%, 13px);
+  aspect-ratio: .65;
+  border: 2px solid #142920;
+  border-radius: 40% 40% 50% 50% / 24% 24% 70% 70%;
+  background: var(--light);
+  color: var(--light);
+  box-shadow: 0 0 10px .5px currentColor;
+  animation: natal-bulb 3.8s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.natal-garland i::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: -4px;
+  height: 4px;
+  border-radius: 2px;
+  background: #102d23;
+}
+
+.natal-garland i::after {
+  content: "";
+  position: absolute;
+  top: 24%;
+  left: 23%;
+  width: 32%;
+  height: 35%;
+  background: #fffce2;
+  border-radius: 50%;
+  opacity: .8;
+}
+
+.natal-star {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  color: #ffda78;
+  font-size: var(--size);
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 0 12px #ffca4e80;
+  animation: natal-stars 4.6s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.step:nth-child(2) { background: var(--mint); }
+.step:nth-child(3) { background: var(--pinklt); }
+.step:nth-child(1) .n { background: var(--pinklt); }
+.step:nth-child(2) .n { background: var(--white); }
+.step:nth-child(3) .n { background: var(--yellow); }
+#galeria { background: var(--mint); }
+.ba-stage { background: #e7e7da; }
+.ba-after { background: #fff4df; }
+.phone { background: #e5eee3; }
+.offer { box-shadow: 14px 14px 0 #e99991; }
+.offer.fast { box-shadow: 14px 14px 0 #86b49b; }
+.chest-body > rect:first-child { fill: #b73445; }
+.chest-body > path { stroke: #922b39; }
+.chest .lid > path:first-child { fill: #d95055; }
+.chest .lid > path:nth-child(2) { stroke: #ef9c8c; }
+
+@keyframes natal-glow {
+  0%, 100% { opacity: .14; }
+  44%, 64% { opacity: .58; }
+}
+
+@keyframes natal-bulb {
+  0%, 100% { box-shadow: 0 0 5px currentColor; filter: brightness(.84); }
+  45%, 65% { box-shadow: 0 0 14px 2px currentColor; filter: brightness(1.13); }
+}
+
+@keyframes natal-stars {
+  0%, 100% { opacity: .3; transform: scale(.82); }
+  42%, 60% { opacity: 1; transform: scale(1.07); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .natal-garland i, .natal-star, .pet-glow { animation: none; }
+}
+
+@media (max-width: 420px) {
+  .hero .stage { box-shadow: 6px 6px 0 #e6b98b; }
+  .hero .natal-garland { height: 21%; }
+}
